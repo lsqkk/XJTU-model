@@ -4,7 +4,7 @@ A detailed Blender reconstruction of the Xingqing campus of Xi'an Jiaotong Unive
 
 The current scene is the **X5** revision. It is built for Blender 4.5.3 LTS, uses metres, places north on +Y, and keeps the original 432-frame camera timeline. All 171 textures are packed into the main file, which has no external library dependencies.
 
-> **Model files:** `xingqing-campus.blend` (213 MB) and `xingqing-campus.glb` (1.1 GB) are release assets and are excluded from version control. Download them from the repository's Releases page and place them at the repository root. See [docs/large-files.md](docs/large-files.md) for the policy and for the raw-footage storage plan.
+> **Model files:** `xingqing-campus.blend` (213 MB) and `xingqing-campus.glb` (1.1 GB) are release assets and are excluded from version control. Download them from the [Releases page](https://github.com/lsqkk/XJTU-model/releases/latest) and place them at the repository root. See [docs/large-files.md](docs/large-files.md) for the policy and for the raw-footage storage plan.
 
 ## Preview
 
@@ -44,6 +44,7 @@ The reference photos, video sources and working files are intentionally kept out
 
 | Document | Purpose |
 | --- | --- |
+| [AGENTS.md](AGENTS.md) | Modeling, reference-photo, verification and release rules for contributors and AI agents |
 | [Project notes](docs/project-notes.md) | Version history, review status and remaining checks |
 | [Production and review](docs/production-and-review.md) | Build stages, script organization and review workflow |
 | [History, texture and photogrammetry](docs/history-texture-photogrammetry.md) | H2 heritage work, COLMAP experiments and limits |

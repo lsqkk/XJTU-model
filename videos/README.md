@@ -4,7 +4,8 @@ All material is kept locally in the working tree. Raw footage and the 360-degree
 large and are excluded from Git by default; see [docs/large-files.md](../docs/large-files.md).
 
 Photos are grouped directly by scene under `photos/`. New photos go into the matching scene folder; no
-date-based intermediate folders are used.
+date-based intermediate folders are used. See [AGENTS.md](../AGENTS.md) for the full placement and
+reference workflow, and use `raw/` footage to supplement missing ground photos.
 
 ## Raw footage
 
