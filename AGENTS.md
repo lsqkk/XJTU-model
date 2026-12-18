@@ -82,8 +82,16 @@
 - 当前默认分支 `main`；远端为 `https://github.com/lsqkk/XJTU-model`。
 - 大二进制通过 GitHub Releases 发布：`xingqing-campus.blend`、`xingqing-campus.glb`。
 - 不要 force-push，不要重写已发布的 Git 历史。
+- 仓库当前为私有；改为公开前必须核对参考照片、raw 视频和全景的再分发权限，并得到用户明确指示。
 - 发布前核对 `.gitignore`、核验记录、README 的下载链接和 Release 资产名称。
 - 更新主文件后同步更新 `docs/large-files.md` 中的 SHA-256 和 `engineering/verification/x5.json`。
+
+## 开源与协作
+
+- `README.md`（英文）与 `README.zh-CN.md`（中文）必须同步更新，内容保持一致。
+- 代码/脚本用 MIT（`LICENSE`）；原始模型、项目渲染与项目文档用 CC BY 4.0（`LICENSE-MODEL`）；CC0 资产保持 CC0；OSM 衍生数据适用 ODbL 1.0；参考照片、raw 视频、全景与截图不重新许可。详见 `NOTICE.md`。
+- 欢迎 issue 与 PR，流程和模板见 `CONTRIBUTING.md` 与 `.github/`。贡献者默认按上述许可提交自己的代码和内容。
+- 发布使用 GitHub Releases；Release 前核对 tag、资产名称、README 下载链接、许可证文件和 `engineering/verification/` 核验记录。
 
 ## 禁止事项
 

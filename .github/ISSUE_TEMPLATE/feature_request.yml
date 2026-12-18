@@ -1,0 +1,39 @@
+name: Reference photo or improvement request
+description: Suggest a new reference, a location correction or a realism improvement
+title: "[Request] "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        English or 中文 is welcome. For a new photo, state where it was taken and where the source came from.
+  - type: input
+    id: location
+    attributes:
+      label: Location
+      description: Which building, monument, road, garden or camera?
+      placeholder: e.g. Tengfei Tower, west side; Kangqiao Canteen, east facade
+    validations:
+      required: true
+  - type: textarea
+    id: request
+    attributes:
+      label: What should be added or changed?
+      description: Describe the improvement and the visible evidence.
+    validations:
+      required: true
+  - type: textarea
+    id: reference
+    attributes:
+      label: Reference material
+      description: Attach or link photos, aerial footage, map corrections or documents.
+      placeholder: File path, URL, video clip + timecode, or photo index number.
+  - type: textarea
+    id: acceptance
+    attributes:
+      label: How should we check it?
+      description: e.g. same-camera render comparison, new texture, improved contact shadow.
+  - type: textarea
+    id: notes
+    attributes:
+      label: Constraints or known limitations
+      description: Season, lighting, privacy, rights or anything that could affect the reference.

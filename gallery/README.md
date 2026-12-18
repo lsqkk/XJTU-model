@@ -4,6 +4,7 @@ Final renders and comparison boards, separated from the working scripts and sour
 
 | Folder | Contents |
 | --- | --- |
+| [`hero-en.jpg`](hero-en.jpg), [`hero-zh.jpg`](hero-zh.jpg) | README banners for the English and Chinese landing pages |
 | [`x5/`](x5/) | 32 final X5 renders, including the default `YifuAir` view |
 | [`x4/`](x4/) | 32-camera X4 gallery with reference photos, catalog and notes |
 | [`heritage/`](heritage/) | H2 heritage comparison figures |

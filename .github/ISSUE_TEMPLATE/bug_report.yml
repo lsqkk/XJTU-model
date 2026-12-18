@@ -1,0 +1,46 @@
+name: Model issue or bug report
+description: Report a geometry, texture, lighting, documentation or tooling problem
+title: "[Bug] "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for helping improve the model. You can write in English or 中文.
+
+        Please include a reference image or render where possible.
+  - type: input
+    id: location
+    attributes:
+      label: Location
+      description: Building, monument, camera, collection, file or render.
+      placeholder: e.g. Main building E, north facade; gallery/x5/doneYifu.png
+    validations:
+      required: true
+  - type: textarea
+    id: problem
+    attributes:
+      label: What is wrong?
+      description: Describe what you see and why it differs from the reference.
+    validations:
+      required: true
+  - type: textarea
+    id: reference
+    attributes:
+      label: Reference material
+      description: Attach or link the original photo, aerial clip, map or timestamp.
+      placeholder: File path, URL, screenshot, or video clip + timecode.
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected result
+      description: What should the model show, and what evidence supports it?
+  - type: input
+    id: version
+    attributes:
+      label: Version or commit
+      placeholder: v0.1.0 / commit hash / release asset
+  - type: textarea
+    id: environment
+    attributes:
+      label: Environment
+      placeholder: Blender version, OS, render engine, browser (if relevant).

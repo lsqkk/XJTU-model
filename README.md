@@ -1,10 +1,53 @@
-# Xi'an Jiaotong University · Xingqing Campus 3D Model
+<p align="center">
+  <img src="gallery/hero-en.jpg" alt="Xingqing Campus X5 render collage" width="100%">
+</p>
 
-A detailed Blender reconstruction of the Xingqing campus of Xi'an Jiaotong University: the Qian Xuesen Library, main building E, the gates, the Four Inventions Plaza, the Tengfei Tower, gardens, sports grounds, street furniture, trees, vehicles and people.
+<h1 align="center">XJTU · Xingqing Campus 3D Model</h1>
 
-The current scene is the **X5** revision. It is built for Blender 4.5.3 LTS, uses metres, places north on +Y, and keeps the original 432-frame camera timeline. All 171 textures are packed into the main file, which has no external library dependencies.
+<p align="center">
+  A detailed Blender reconstruction of Xi'an Jiaotong University's Xingqing campus — buildings, monuments, gardens, roads, vegetation, vehicles and people.
+</p>
 
-> **Model files:** `xingqing-campus.blend` (213 MB) and `xingqing-campus.glb` (1.1 GB) are release assets and are excluded from version control. Download them from the [Releases page](https://github.com/lsqkk/XJTU-model/releases/latest) and place them at the repository root. See [docs/large-files.md](docs/large-files.md) for the policy and for the raw-footage storage plan.
+<p align="center">
+  <a href="https://www.blender.org/"><img src="https://img.shields.io/badge/Blender-4.5.3_LTS-orange?logo=blender&logoColor=white" alt="Blender 4.5.3 LTS"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/Code-MIT-yellow.svg" alt="Code: MIT"></a>
+  <a href="LICENSE-MODEL"><img src="https://img.shields.io/badge/Model-CC_BY_4.0-blue.svg" alt="Model: CC BY 4.0"></a>
+  <a href="https://github.com/lsqkk/XJTU-model/releases/latest"><img src="https://img.shields.io/github/v/release/lsqkk/XJTU-model?label=release" alt="Latest release"></a>
+  <a href="https://github.com/lsqkk/XJTU-model/issues"><img src="https://img.shields.io/github/issues/lsqkk/XJTU-model" alt="Issues"></a>
+  <a href="https://github.com/lsqkk/XJTU-model/pulls"><img src="https://img.shields.io/badge/PRs-welcome-brightgreen.svg" alt="PRs welcome"></a>
+  <a href="https://github.com/lsqkk/XJTU-model/stargazers"><img src="https://img.shields.io/github/stars/lsqkk/XJTU-model?style=social" alt="GitHub stars"></a>
+</p>
+
+<p align="center">
+  <strong>English</strong> · <a href="README.zh-CN.md">简体中文</a>
+</p>
+
+<p align="center">
+  <a href="https://github.com/lsqkk/XJTU-model/releases/latest">
+    <img src="https://img.shields.io/badge/Download-X5%20release-orange?style=for-the-badge&logo=github&logoColor=white" alt="Download the X5 release">
+  </a>
+</p>
+
+The current scene is the **X5** revision, built for Blender 4.5.3 LTS, in metres, with north on +Y and the original 432-frame camera timeline. All 171 textures are packed into the main `.blend`; it has no external library dependencies. The model is an evidence-based visual reconstruction rather than a survey-grade digital twin; known limits and review items are tracked in the project notes.
+
+## Contents
+
+- [Highlights](#highlights)
+- [Preview](#preview)
+- [Quick start](#quick-start)
+- [Repository layout](#repository-layout)
+- [Documentation](#documentation)
+- [Contributing](#contributing)
+- [License](#license)
+- [Acknowledgements](#acknowledgements)
+
+## Highlights
+
+- **Self-contained model** — 171 packed textures, no external libraries; open `xingqing-campus.blend` in Blender 4.5.3 LTS with no scripts required.
+- **Built for review** — 39 X5 cameras, 944 X5 objects, 9.4M X5 mesh vertices and the original 432-frame timeline.
+- **Visual evidence** — 32 final X5 renders, a 32-camera X4 gallery with reference photos, and heritage/photo-pass comparison boards.
+- **Source-aware** — OpenStreetMap-derived campus geometry, CC0 PBR materials, vegetation and people; COLMAP data and verification records are retained.
+- **Reproducible** — modeling scripts, a scene-based reference-photo index, verification records, release assets and a large-file policy are documented.
 
 ## Preview
 
@@ -22,12 +65,12 @@ More views: [32-camera X4 gallery with reference photos](gallery/x4/gallery.html
 
 ## Quick start
 
-1. Download `xingqing-campus.blend` and, if needed, `xingqing-campus.glb` from the Releases page and put them in the repository root.
+1. Download `xingqing-campus.blend` and, if needed, `xingqing-campus.glb` from the [Releases page](https://github.com/lsqkk/XJTU-model/releases/latest) and place them in the repository root.
 2. Open `xingqing-campus.blend` with Blender 4.5.3 LTS. No scripts are required; textures are packed.
 3. For a web or real-time viewer, use `xingqing-campus.glb`.
-4. To inspect a historical stage, open the corresponding file under `archive/historical-projects/`.
+4. To inspect a historical stage, open the corresponding file under [`archive/historical-projects/`](archive/historical-projects/).
 
-The reference photos, video sources and working files are intentionally kept outside the `.blend`; the main scene remains self-contained.
+The main `.blend` and `.glb` are release assets and are intentionally excluded from Git. Raw footage, panorama originals and historical `.blend` snapshots are also outside the repository; see [docs/large-files.md](docs/large-files.md).
 
 ## Repository layout
 
@@ -39,12 +82,14 @@ The reference photos, video sources and working files are intentionally kept out
 | `videos/` | Raw footage (excluded from Git) and reference photos grouped by scene |
 | `archive/` | Historical project snapshots, legacy scripts and original documents |
 | `docs/` | Detailed project notes, build records, photo-pass review and large-file policy |
+| `AGENTS.md` | Modeling, reference-photo, verification and release rules |
 
 ## Documentation
 
 | Document | Purpose |
 | --- | --- |
 | [AGENTS.md](AGENTS.md) | Modeling, reference-photo, verification and release rules for contributors and AI agents |
+| [CONTRIBUTING.md](CONTRIBUTING.md) | How to report issues, propose changes and contribute reference material |
 | [Project notes](docs/project-notes.md) | Version history, review status and remaining checks |
 | [Production and review](docs/production-and-review.md) | Build stages, script organization and review workflow |
 | [History, texture and photogrammetry](docs/history-texture-photogrammetry.md) | H2 heritage work, COLMAP experiments and limits |
@@ -55,10 +100,33 @@ The reference photos, video sources and working files are intentionally kept out
 | [Engineering source](engineering/README.md) | Source, reference and verification folders |
 | [Asset libraries](assets/README.md) | CC0 people, surfaces and trees |
 
-The detailed project notes are written in Chinese; the asset and source notes are kept next to the files they describe.
+Detailed project records are written in Chinese; asset and source notes are kept next to the files they describe.
 
-## Data and licenses
+## Contributing
 
-Roads, building footprints and water bodies contain [© OpenStreetMap contributors](https://www.openstreetmap.org/copyright) data under [ODbL 1.0](https://opendatacommons.org/licenses/odbl/1-0/).
+Issues and pull requests are welcome, in English or Chinese.
 
-Third-party assets are CC0: see [materials](assets/surfaces/README.md), [trees](assets/trees/README.md) and [people](assets/people/SOURCES.md). The aerial footage, panoramas, calligraphy photos and sand-table photos were provided by the project owner. The project-level license has not been selected yet.
+- **Found a mismatch?** Open an issue with the location, the reference photo or aerial clip, and a render or screenshot showing the problem. Use the [bug template](https://github.com/lsqkk/XJTU-model/issues/new/choose).
+- **Have new reference material?** Place originals under `videos/photos/<scene>/`, update `videos/README.md` and `videos/photo-index.md`, and state where the material came from.
+- **Ready to change the model?** Read [AGENTS.md](AGENTS.md) and [CONTRIBUTING.md](CONTRIBUTING.md) first. Keep the main file self-contained, avoid large binaries in pull requests, and attach a verification result or comparison render.
+- **Questions or ideas?** A feature request or general issue is the best place to start.
+
+[Open an issue](https://github.com/lsqkk/XJTU-model/issues/new/choose) · [Submit a pull request](https://github.com/lsqkk/XJTU-model/pulls)
+
+## License
+
+| Material | License |
+| --- | --- |
+| Source code and scripts | [MIT](LICENSE) |
+| Original 3D model, project renders and project documentation | [CC BY 4.0](LICENSE-MODEL) |
+| CC0 asset libraries | CC0 — see [assets/](assets/) and their source notes |
+| OpenStreetMap-derived geographic data | [ODbL 1.0](https://opendatacommons.org/licenses/odbl/1-0/) |
+| Reference photos, raw footage, panoramas and screenshots | Original rights; not relicensed by this project — see [NOTICE.md](NOTICE.md) |
+
+The model and documentation are © 2026 lsqkk unless a file says otherwise. Reuse under CC BY 4.0 should credit “Xingqing Campus 3D Model” by lsqkk and indicate changes. The OpenStreetMap-derived parts remain under ODbL; see [NOTICE.md](NOTICE.md) for third-party details.
+
+## Acknowledgements
+
+Thanks to [OpenStreetMap contributors](https://www.openstreetmap.org/copyright) for the geographic base, and to [Poly Haven](https://polyhaven.com/), [Tevy](https://tevy.dev/), and [Mint](https://mint.gg/) for the CC0 materials, tree models and figure models. Built with [Blender](https://www.blender.org/).
+
+Created and maintained by [lsqkk](https://github.com/lsqkk). If this model is useful to you, a star, an issue or a pull request is always welcome.
