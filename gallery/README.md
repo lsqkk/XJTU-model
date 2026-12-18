@@ -11,5 +11,5 @@ Final renders and comparison boards, separated from the working scripts and sour
 | [`photo-pass/`](photo-pass/) | Library photo-realism comparison figures |
 | [`review/`](review/) | Zone boards, single comparisons and Sheng Xuanhuai review renders |
 
-The main [README](../README.md) shows a selection of X5 images. The X4 gallery is the HTML view at
+The main [README](../README.md) shows a selection of X4 and X5 images. The X4 gallery is the HTML view at
 [`x4/gallery.html`](x4/gallery.html).

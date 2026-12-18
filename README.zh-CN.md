@@ -5,7 +5,7 @@
 <h1 align="center">西安交通大学 · 兴庆校区三维模型</h1>
 
 <p align="center">
-  西安交通大学兴庆校区的精细 Blender 重建：建筑、纪念物、园林、道路、植被、车辆与人物。
+  西安交通大学兴庆校区的精细 Blender 三维重建：从地标建筑、园林校门到日常校园生活，全部装进一个可以自由探索的场景。
 </p>
 
 <p align="center">
@@ -28,7 +28,7 @@
   </a>
 </p>
 
-当前场景为 **X5**，使用 Blender 4.5.3 LTS，单位为米，北向为 +Y，保留原始 432 帧相机时间轴。171 张贴图已全部打包进主 `.blend`，不依赖外部库。模型是依据影像证据的视觉重建，不是测绘级数字孪生；已知限制与复核项记录在项目记录中。
+当前 **X5** 版本基于 Blender 4.5.3 LTS，171 张贴图全部打包在一个 `.blend` 里——39 个机位、原始 432 帧相机时间轴，以及一座可以步行、航拍、任意角度渲染的校园。
 
 ## 目录
 
@@ -43,34 +43,35 @@
 
 ## 项目亮点
 
-- **自包含模型** — 171 张贴图已打包，无外部库；用 Blender 4.5.3 LTS 直接打开 `xingqing-campus.blend`，无需执行脚本。
-- **为复核而建** — 39 个 X5 相机、944 个 X5 对象、约 940 万顶点，并保留原始 432 帧时间轴。
-- **视觉证据齐全** — 32 张 X5 最终渲染、带实拍对照的 32 机位 X4 图集，以及 H2 与 PR 的专题对比图。
-- **来源清晰** — 路网与建筑轮廓含 OpenStreetMap 数据，材质、植被和人物来自 CC0 资源；COLMAP 数据与核验记录均有保留。
-- **可复现** — 建模脚本、按场景归档的参考照片索引、核验记录、Release 资产与大文件策略均有说明。
+- **一个文件，打开即看** — `xingqing-campus.blend` 自带全部 171 张贴图，无需脚本、插件或外部库；另提供 `.glb`，可用于网页与实时展示。
+- **熟悉的地标，逐处细化** — 钱学森图书馆的钟楼与退台、主楼 E 的挑空顶层、逸夫科学馆的玻璃中庭、西迁博物馆、北门/南门/东南门、腾飞塔、四大发明广场以及东西花园。
+- **有生活气的校园** — 行人、共享单车、停放的车辆、食堂档口、图书馆里的读者与书刊，还有台阶磨损、墙面雨痕与屋顶补漏，让场景真正活起来。
+- **像电影一样看校园** — 39 个机位覆盖航拍、街景与室内，保留原始 432 帧相机时间轴；图库另有 32 张 X5 成片，以及 32 个机位与实拍并排的 X4 对照图集。
+- **细节都有依据** — 航拍与地面照片、OpenStreetMap 的建筑轮廓和道路、CC0 植被与人物，以及局部 COLMAP 与照片投影；参考素材按场景归档。
+- **开放，可自由扩展** — 脚本 MIT，模型与文档 CC BY 4.0，通用资产为 CC0；建模脚本、核验记录和图库都在仓库里，方便在此基础上继续完善。
 
 ## 预览
 
-| **校园鸟瞰** | **逸夫科学馆** | **东南门** | **南门** |
+| **校园鸟瞰** | **主楼 E** | **逸夫科学馆** | **南门** |
 | --- | --- | --- | --- |
-| ![校园鸟瞰](gallery/x5/doneCampus.png) | ![逸夫科学馆](gallery/x5/doneYifuAir.png) | ![东南门](gallery/x5/doneEast.png) | ![南门](gallery/x5/doneSouth.png) |
-| **钱学森图书馆** | **腾飞塔与水池** | **腾飞塔 · 女神像** | **彭康像（西花园）** |
-| ![钱学森图书馆](gallery/x5/doneLibrary.png) | ![腾飞塔与水池](gallery/x5/donePool.png) | ![腾飞塔 · 女神像](gallery/x5/doneGoddess.png) | ![彭康像](gallery/x5/donePeng.png) |
-| **四大发明广场 · 指南针** | **四大发明广场 · 火药** | **四大发明广场 · 造纸术** | **四大发明广场 · 印刷术** |
-| ![四大发明广场 · 指南针](gallery/x5/doneCompass.png) | ![四大发明广场 · 火药](gallery/x5/doneFire.png) | ![四大发明广场 · 造纸术](gallery/x5/donePaper.png) | ![四大发明广场 · 印刷术](gallery/x5/donePrint.png) |
-| **数学楼** | **东花园** | **西花园** | **东花园桥** |
-| ![数学楼](gallery/x5/doneMath.png) | ![东花园](gallery/x5/doneEastPark.png) | ![西花园](gallery/x5/doneWestPark.png) | ![东花园桥](gallery/x5/doneBridge.png) |
+| ![校园鸟瞰](gallery/x5/doneCampus.png) | ![主楼 E](gallery/x5/doneSpine.png) | ![逸夫科学馆](gallery/x5/doneYifuAir.png) | ![南门](gallery/x5/doneSouth.png) |
+| **钱学森图书馆 · 南馆** | **钱学森图书馆 · 北馆** | **西迁博物馆** | **腾飞塔与水池** |
+| ![钱学森图书馆 · 南馆](gallery/x4/doneLib.png) | ![钱学森图书馆 · 北馆](gallery/x4/doneFront.png) | ![西迁博物馆](gallery/x4/doneMuseum.png) | ![腾飞塔与水池](gallery/x5/donePool.png) |
+| **主楼 E · 台阶** | **数学楼** | **东花园** | **西花园** |
+| ![主楼 E · 台阶](gallery/x5/doneStairs.png) | ![数学楼](gallery/x5/doneMath.png) | ![东花园](gallery/x5/doneEastPark.png) | ![西花园](gallery/x5/doneWestPark.png) |
+| **东花园石桥** | **四大发明广场 · 造纸术** | **四大发明广场 · 印刷术** | **东南门** |
+| ![东花园石桥](gallery/x5/doneBridge.png) | ![四大发明广场 · 造纸术](gallery/x5/donePaper.png) | ![四大发明广场 · 印刷术](gallery/x5/donePrint.png) | ![东南门](gallery/x5/doneEast.png) |
 
-更多视图：[32 机位 X4 实拍对照图集](gallery/x4/gallery.html) · [X4 图录](gallery/x4/catalog.md) · [X5 最终渲染](gallery/x5/) · [图库总览](gallery/README.md)
+以上为 X4 与 X5 图库精选。更多视图：[32 机位 X4 实拍对照图集](gallery/x4/gallery.html) · [X4 图录](gallery/x4/catalog.md) · [X5 最终渲染](gallery/x5/) · [图库总览](gallery/README.md)
 
 ## 快速开始
 
-1. 从 [Releases](https://github.com/lsqkk/XJTU-model/releases/latest) 下载 `xingqing-campus.blend`，如需网页或实时查看，再下载 `xingqing-campus.glb`，放到仓库根目录。
-2. 用 Blender 4.5.3 LTS 打开 `xingqing-campus.blend`。无需执行脚本，贴图已打包。
-3. 网页或实时查看器使用 `xingqing-campus.glb`。
+1. 从 [Releases](https://github.com/lsqkk/XJTU-model/releases/latest) 下载 `xingqing-campus.blend`；如需网页或实时查看，再下载 `xingqing-campus.glb`，一起放到仓库根目录。
+2. 用 Blender 4.5.3 LTS 打开 `xingqing-campus.blend`。贴图已打包，无需运行脚本。场景单位为米，北向为 +Y。
+3. 网页、游戏或实时查看器使用 `xingqing-campus.glb`。
 4. 回看历史版本时，打开 `archive/historical-projects/` 下对应阶段的 `.blend`。
 
-主 `.blend` 与 `.glb` 属于 Release 资产，不进入 Git。raw 航拍、全景原图和历史 `.blend` 也不在仓库中，详见 [docs/large-files.md](docs/large-files.md)。
+主 `.blend` 与 `.glb` 通过 Releases 发布，让仓库保持轻量；raw 航拍、全景原图和历史 `.blend` 同理，详见 [docs/large-files.md](docs/large-files.md)。
 
 ## 仓库结构
 
@@ -88,19 +89,19 @@
 
 | 文档 | 用途 |
 | --- | --- |
-| [AGENTS.md](AGENTS.md) | 建模、参考照片、核验与发布规则，供贡献者与 AI 使用 |
+| [AGENTS.md](AGENTS.md) | 建模、参考照片与发布规范，供贡献者与 AI 使用 |
 | [CONTRIBUTING.md](CONTRIBUTING.md) | 如何提交 issue、PR 与参考素材 |
-| [项目记录](docs/project-notes.md) | 版本演进、复核状态与后续检查项 |
+| [项目记录](docs/project-notes.md) | 版本演进与各轮改动 |
 | [制作与复核](docs/production-and-review.md) | 建模阶段、脚本组织与复核流程 |
-| [历史质感与摄影测量](docs/history-texture-photogrammetry.md) | H2 历史质感、COLMAP 试验与限制 |
-| [照片真实感复核](docs/photo-pass.md) | 图书馆 PR 照片真实感处理：方法、指标与差距 |
-| [大文件与 Git](docs/large-files.md) | 模型为何不放进普通 Git 历史；Release 与 LFS 方案 |
+| [历史质感与摄影测量](docs/history-texture-photogrammetry.md) | 历史细节处理、COLMAP 试验与照片纹理记录 |
+| [照片真实感复核](docs/photo-pass.md) | 图书馆照片真实感处理：方法、结果与经验 |
+| [大文件与 Git](docs/large-files.md) | Release 资产的发布方式 |
 | [视频与照片](videos/README.md) | 航拍素材与参考照片索引 |
 | [图库说明](gallery/README.md) | 各图库目录内容 |
 | [工程资料](engineering/README.md) | 脚本、参考、核验目录说明 |
 | [资产库](assets/README.md) | CC0 人物、材质与植物资产 |
 
-项目详细记录以中文撰写；资产与源码说明放在对应文件旁。
+详细项目记录以中文撰写；资产与源码说明放在对应文件旁。
 
 ## 参与贡献
 

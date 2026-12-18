@@ -5,7 +5,7 @@
 <h1 align="center">XJTU · Xingqing Campus 3D Model</h1>
 
 <p align="center">
-  A detailed Blender reconstruction of Xi'an Jiaotong University's Xingqing campus — buildings, monuments, gardens, roads, vegetation, vehicles and people.
+  A detailed Blender reconstruction of Xi'an Jiaotong University's Xingqing campus — its landmarks, gardens, gates and everyday campus life, ready to explore from any angle.
 </p>
 
 <p align="center">
@@ -28,7 +28,7 @@
   </a>
 </p>
 
-The current scene is the **X5** revision, built for Blender 4.5.3 LTS, in metres, with north on +Y and the original 432-frame camera timeline. All 171 textures are packed into the main `.blend`; it has no external library dependencies. The model is an evidence-based visual reconstruction rather than a survey-grade digital twin; known limits and review items are tracked in the project notes.
+The current **X5** release is built for Blender 4.5.3 LTS and packs 171 textures into a single `.blend` — 39 cameras, the original 432-frame camera timeline, and a campus you can walk, fly or render through.
 
 ## Contents
 
@@ -43,34 +43,35 @@ The current scene is the **X5** revision, built for Blender 4.5.3 LTS, in metres
 
 ## Highlights
 
-- **Self-contained model** — 171 packed textures, no external libraries; open `xingqing-campus.blend` in Blender 4.5.3 LTS with no scripts required.
-- **Built for review** — 39 X5 cameras, 944 X5 objects, 9.4M X5 mesh vertices and the original 432-frame timeline.
-- **Visual evidence** — 32 final X5 renders, a 32-camera X4 gallery with reference photos, and heritage/photo-pass comparison boards.
-- **Source-aware** — OpenStreetMap-derived campus geometry, CC0 PBR materials, vegetation and people; COLMAP data and verification records are retained.
-- **Reproducible** — modeling scripts, a scene-based reference-photo index, verification records, release assets and a large-file policy are documented.
+- **Open it and explore** — `xingqing-campus.blend` is fully self-contained: 171 textures are packed, with no scripts, add-ons or external libraries required. A `.glb` export is available for web and real-time viewers.
+- **Landmarks in detail** — the clock tower and terraces of the Qian Xuesen Library, Main Building E with its open crown, Yifu Science Building's glass atrium, the Westward Migration Museum, the north, south and southeast gates, Tengfei Tower, Four Inventions Plaza, and the East and West Gardens.
+- **A campus with a pulse** — pedestrians, shared bikes, parked cars, canteen storefronts, readers and books in the library, plus worn steps, rain streaks and roof repairs that bring the scene to life.
+- **A camera-ready tour** — 39 cameras cover aerial, street-level and interior views, with the original 432-frame camera timeline intact. The gallery adds 32 final X5 renders and a 32-camera X4 set paired with reference photos.
+- **Grounded in real references** — aerial and ground photography, OpenStreetMap footprints and roads, CC0 foliage and people, and local COLMAP and photo-projection work. Reference material is indexed scene by scene.
+- **Open by design** — MIT-licensed scripts, a CC BY 4.0 model and documentation, and CC0 asset libraries. Modeling scripts, verification records and galleries are all here to build on.
 
 ## Preview
 
-| **Campus aerial** | **Yifu Science Building** | **Southeast Gate** | **South Gate** |
+| **Campus aerial** | **Main Building E** | **Yifu Science Building** | **South Gate** |
 | --- | --- | --- | --- |
-| ![Campus aerial](gallery/x5/doneCampus.png) | ![Yifu Science Building](gallery/x5/doneYifuAir.png) | ![Southeast Gate](gallery/x5/doneEast.png) | ![South Gate](gallery/x5/doneSouth.png) |
-| **Qian Xuesen Library** | **Tengfei Tower and pool** | **Tengfei Tower · Goddess statue** | **Peng Kang statue, West Garden** |
-| ![Qian Xuesen Library](gallery/x5/doneLibrary.png) | ![Tengfei Tower and pool](gallery/x5/donePool.png) | ![Tengfei Tower · Goddess statue](gallery/x5/doneGoddess.png) | ![Peng Kang statue](gallery/x5/donePeng.png) |
-| **Four Inventions Plaza · Compass** | **Four Inventions Plaza · Gunpowder** | **Four Inventions Plaza · Papermaking** | **Four Inventions Plaza · Printing** |
-| ![Four Inventions Plaza · Compass](gallery/x5/doneCompass.png) | ![Four Inventions Plaza · Gunpowder](gallery/x5/doneFire.png) | ![Four Inventions Plaza · Papermaking](gallery/x5/donePaper.png) | ![Four Inventions Plaza · Printing](gallery/x5/donePrint.png) |
-| **Math building** | **East Garden** | **West Garden** | **East Garden bridge** |
-| ![Math building](gallery/x5/doneMath.png) | ![East Garden](gallery/x5/doneEastPark.png) | ![West Garden](gallery/x5/doneWestPark.png) | ![East Garden bridge](gallery/x5/doneBridge.png) |
+| ![Campus aerial](gallery/x5/doneCampus.png) | ![Main Building E](gallery/x5/doneSpine.png) | ![Yifu Science Building](gallery/x5/doneYifuAir.png) | ![South Gate](gallery/x5/doneSouth.png) |
+| **Qian Xuesen Library · South** | **Qian Xuesen Library · North** | **Westward Migration Museum** | **Tengfei Tower and pool** |
+| ![Qian Xuesen Library · South](gallery/x4/doneLib.png) | ![Qian Xuesen Library · North](gallery/x4/doneFront.png) | ![Westward Migration Museum](gallery/x4/doneMuseum.png) | ![Tengfei Tower and pool](gallery/x5/donePool.png) |
+| **Main Building E · steps** | **Math Building** | **East Garden** | **West Garden** |
+| ![Main Building E · steps](gallery/x5/doneStairs.png) | ![Math Building](gallery/x5/doneMath.png) | ![East Garden](gallery/x5/doneEastPark.png) | ![West Garden](gallery/x5/doneWestPark.png) |
+| **East Garden bridge** | **Four Inventions Plaza · Papermaking** | **Four Inventions Plaza · Printing** | **Southeast Gate** |
+| ![East Garden bridge](gallery/x5/doneBridge.png) | ![Four Inventions Plaza · Papermaking](gallery/x5/donePaper.png) | ![Four Inventions Plaza · Printing](gallery/x5/donePrint.png) | ![Southeast Gate](gallery/x5/doneEast.png) |
 
-More views: [32-camera X4 gallery with reference photos](gallery/x4/gallery.html) · [X4 catalog](gallery/x4/catalog.md) · [X5 final renders](gallery/x5/) · [All galleries](gallery/README.md)
+Selected views from the X4 and X5 galleries. More: [32-camera X4 gallery with reference photos](gallery/x4/gallery.html) · [X4 catalog](gallery/x4/catalog.md) · [X5 final renders](gallery/x5/) · [All galleries](gallery/README.md)
 
 ## Quick start
 
-1. Download `xingqing-campus.blend` and, if needed, `xingqing-campus.glb` from the [Releases page](https://github.com/lsqkk/XJTU-model/releases/latest) and place them in the repository root.
-2. Open `xingqing-campus.blend` with Blender 4.5.3 LTS. No scripts are required; textures are packed.
-3. For a web or real-time viewer, use `xingqing-campus.glb`.
-4. To inspect a historical stage, open the corresponding file under [`archive/historical-projects/`](archive/historical-projects/).
+1. Download `xingqing-campus.blend` — plus `xingqing-campus.glb` if you want a web or real-time view — from the [Releases page](https://github.com/lsqkk/XJTU-model/releases/latest) and place them in the repository root.
+2. Open `xingqing-campus.blend` in Blender 4.5.3 LTS. Textures are packed, so no scripts are required. The scene is in metres with north on +Y.
+3. For web, game or real-time viewers, load `xingqing-campus.glb`.
+4. To look back at an earlier stage, open the matching file under [`archive/historical-projects/`](archive/historical-projects/).
 
-The main `.blend` and `.glb` are release assets and are intentionally excluded from Git. Raw footage, panorama originals and historical `.blend` snapshots are also outside the repository; see [docs/large-files.md](docs/large-files.md).
+The main `.blend` and `.glb` are published on the Releases page to keep the repository light; raw footage, panorama originals and historical snapshots are handled the same way. See [docs/large-files.md](docs/large-files.md).
 
 ## Repository layout
 
@@ -88,19 +89,19 @@ The main `.blend` and `.glb` are release assets and are intentionally excluded f
 
 | Document | Purpose |
 | --- | --- |
-| [AGENTS.md](AGENTS.md) | Modeling, reference-photo, verification and release rules for contributors and AI agents |
+| [AGENTS.md](AGENTS.md) | Modeling, reference and release guidelines for contributors and AI agents |
 | [CONTRIBUTING.md](CONTRIBUTING.md) | How to report issues, propose changes and contribute reference material |
-| [Project notes](docs/project-notes.md) | Version history, review status and remaining checks |
+| [Project notes](docs/project-notes.md) | Version history and what changed in each pass |
 | [Production and review](docs/production-and-review.md) | Build stages, script organization and review workflow |
-| [History, texture and photogrammetry](docs/history-texture-photogrammetry.md) | H2 heritage work, COLMAP experiments and limits |
-| [Photo-pass review](docs/photo-pass.md) | Library photo-realism pass: method, metrics and remaining gaps |
-| [Large files and Git](docs/large-files.md) | Why the model is not stored in normal Git history; release and LFS options |
+| [History, texture and photogrammetry](docs/history-texture-photogrammetry.md) | Heritage-detail work, COLMAP experiments and photo-texture notes |
+| [Photo-pass review](docs/photo-pass.md) | The library's photo-realism pass: method, results and lessons |
+| [Large files and Git](docs/large-files.md) | How the release assets are published |
 | [Videos and photos](videos/README.md) | Footage and reference-photo index |
 | [Gallery map](gallery/README.md) | What is in each gallery folder |
 | [Engineering source](engineering/README.md) | Source, reference and verification folders |
 | [Asset libraries](assets/README.md) | CC0 people, surfaces and trees |
 
-Detailed project records are written in Chinese; asset and source notes are kept next to the files they describe.
+Detailed project notes are written in Chinese; source and license notes live beside the files they describe.
 
 ## Contributing
 
