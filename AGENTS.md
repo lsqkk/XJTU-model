@@ -82,7 +82,7 @@
 - 当前默认分支 `main`；远端为 `https://github.com/lsqkk/XJTU-model`。
 - 大二进制通过 GitHub Releases 发布：`xingqing-campus.blend`、`xingqing-campus.glb`。
 - 不要 force-push，不要重写已发布的 Git 历史。
-- 仓库当前为私有；改为公开前必须核对参考照片、raw 视频和全景的再分发权限，并得到用户明确指示。
+- 仓库现已公开；新增参考照片、raw 视频、全景或截图前必须确认再分发权限，不要导入受限第三方素材。现有参考媒体的许可状态见 `NOTICE.md`。
 - 发布前核对 `.gitignore`、核验记录、README 的下载链接和 Release 资产名称。
 - 更新主文件后同步更新 `docs/large-files.md` 中的 SHA-256 和 `engineering/verification/x5.json`。
 
