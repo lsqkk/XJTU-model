@@ -1,0 +1,139 @@
+﻿原材质,原始面面积合计约 m²（含隐蔽面、透明卡片）,原有图像,底色输入,检查结论
+lawn,42902399.1,grass_ground_diff_1k.jpg / grass_ground_rough_1k.jpg / grass_ground_disp_1k.jpg,MIX_RGB,地表与屋面 · 远距色差和接触
+lit,7707643.8,,VALTORGB,玻璃 · 分片响应，lit 兼用于远景
+tile,2349817.2,granite_tile_03_diff_4k.jpg / granite_tile_03_rough_4k.jpg / granite_tile_03_disp_4k.jpg,MIX_RGB,墙面与构件 · 遮蔽及雨痕，通用灰材质跨用途需拆分
+beige,2068830.1,,TEX_BRICK,墙面与构件 · 遮蔽及雨痕，通用灰材质跨用途需拆分
+grey,1994216.9,,VALTORGB,墙面与构件 · 遮蔽及雨痕，通用灰材质跨用途需拆分
+plane_leaves_lod2,1560483.1,plane_leaves_color_512 / plane_leaves_normal.002,MIX_RGB,树冠 · 叶色及透射检查
+stone,1427923.7,,VALTORGB,墙面与构件 · 遮蔽及雨痕，通用灰材质跨用途需拆分
+roof,1406531.5,asphalt_02_diff_1k.jpg / asphalt_02_rough_1k.jpg / asphalt_02_disp_1k.jpg,MIX_RGB,地表与屋面 · 远距色差和接触
+leaf0,1132629.4,,常量或其他着色器,树冠 · 叶色及透射检查
+road,1123003.1,asphalt_01_diff_1k.jpg / asphalt_01_rough_1k.jpg / asphalt_01_disp_1k.jpg,MIX_RGB,地表与屋面 · 远距色差和接触
+chestnut_leaves,1097437.2,chestnut_leaves_color / chestnut_leaves_normal,MIX_RGB,树冠 · 叶色及透射检查
+plane_leaves,1050703.4,plane_leaves_color / plane_leaves_normal,MIX_RGB,树冠 · 叶色及透射检查
+leaf5,1020115.7,,常量或其他着色器,树冠 · 叶色及透射检查
+leaf4,1000277.5,,常量或其他着色器,树冠 · 叶色及透射检查
+leaf1,906414.7,,常量或其他着色器,树冠 · 叶色及透射检查
+leaf15,642878.7,,常量或其他着色器,树冠 · 叶色及透射检查
+leaf16,526812.0,,常量或其他着色器,树冠 · 叶色及透射检查
+brick,387039.7,,VALTORGB,墙面与构件 · 遮蔽及雨痕，通用灰材质跨用途需拆分
+alder_leaves_0,353345.2,alder_leaves_color_1024 / alder_leaves_normal_512,MIX_RGB,树冠 · 叶色及透射检查
+water,283293.3,,VALTORGB,保留 · 缺少湖面波纹和反光校准视角
+beech_leaves,272073.1,beech_leaves_color / beech_leaves_normal,MIX_RGB,树冠 · 叶色及透射检查
+pave,228337.4,concrete_pavement_02_diff_1k.jpg / concrete_pavement_02_rough_1k.jpg / concrete_pavement_02_disp_1k.jpg,MIX_RGB,地表与屋面 · 远距色差和接触
+win,207895.1,,VALTORGB,玻璃 · 分片响应，lit 兼用于远景
+bark,203735.6,,常量或其他着色器,保留 · 未在本批机位单独校准
+grass,121924.3,leafy_grass_diff_1k.jpg / leafy_grass_rough_1k.jpg / leafy_grass_disp_1k.jpg,MIX_RGB,地表与屋面 · 远距色差和接触
+cap,65956.8,,常量或其他着色器,墙面与构件 · 遮蔽及雨痕，通用灰材质跨用途需拆分
+red,53743.1,,常量或其他着色器,保留 · 未在本批机位单独校准
+chestnut_flowers,50897.0,chestnut_flowers_color / chestnut_flowers_normal,MIX_RGB,保留 · 未在本批机位单独校准
+plane_bark_lod2,48933.2,plane_bark_color_256 / plane_bark_normal_256,MIX,保留 · 未在本批机位单独校准
+leaf2,43059.1,,常量或其他着色器,树冠 · 叶色及透射检查
+leaf6,41281.9,,常量或其他着色器,树冠 · 叶色及透射检查
+frame,40508.0,,常量或其他着色器,构件 · 反射和色差
+deepglass,34117.7,,常量或其他着色器,玻璃 · 分片响应，lit 兼用于远景
+chestnut_bark,34027.1,chestnut_bark_color / chestnut_bark_normal,MIX,保留 · 未在本批机位单独校准
+plane_bark,30611.1,plane_bark_color / plane_bark_normal,MIX,保留 · 未在本批机位单独校准
+leaf17,28573.2,,常量或其他着色器,树冠 · 叶色及透射检查
+nightglass,21875.1,,常量或其他着色器,玻璃 · 分片响应，lit 兼用于远景
+skyglass,21063.9,,VALTORGB,玻璃 · 分片响应，lit 兼用于远景
+drygrass,19223.2,,VALTORGB,地表与屋面 · 远距色差和接触
+white,18915.1,,常量或其他着色器,构件 · 反射和色差
+ridge,17128.9,,VALTORGB,保留 · 未在本批机位单独校准
+blue,16702.3,,VALTORGB,构件 · 反射和色差
+turf,13842.2,,VALTORGB,地表与屋面 · 远距色差和接触
+glass,13478.1,,VALTORGB,玻璃 · 分片响应，lit 兼用于远景
+coolglass,12977.5,,VALTORGB,玻璃 · 分片响应，lit 兼用于远景
+rose,11866.6,,常量或其他着色器,保留 · 未在本批机位单独校准
+WillowBark,11685.3,,常量或其他着色器,保留 · 未在本批机位单独校准
+rubber,10688.9,,VALTORGB,保留 · 未在本批机位单独校准
+斑驳梧桐皮,9825.2,,VALTORGB,保留 · 未在本批机位单独校准
+metal,8375.6,,VALTORGB,构件 · 反射和色差
+pile,8074.6,,VALTORGB,保留 · 未在本批机位单独校准
+WillowLeaf1,6887.3,,常量或其他着色器,树冠 · 叶色及透射检查
+WillowLeaf3,6676.0,,常量或其他着色器,树冠 · 叶色及透射检查
+WillowLeaf2,6557.8,,常量或其他着色器,树冠 · 叶色及透射检查
+ivory,6027.8,,TEX_BRICK,墙面与构件 · 遮蔽及雨痕，通用灰材质跨用途需拆分
+slate,5795.1,,VALTORGB,保留 · 未在本批机位单独校准
+poplar_leaves,5560.5,poplar_leaves_color / poplar_leaves_normal,MIX_RGB,树冠 · 叶色及透射检查
+court,5450.3,,VALTORGB,保留 · 未在本批机位单独校准
+travertine,4882.7,,常量或其他着色器,墙面与构件 · 遮蔽及雨痕，通用灰材质跨用途需拆分
+chestnut_twig,4721.6,chestnut_bark_color / chestnut_bark_normal,MIX,保留 · 未在本批机位单独校准
+soil,4686.8,sedum.jpg,MIX_RGB,仅南馆中央种植面做实拍映射
+alder_twig_0,4401.9,alder_bark_color / alder_bark_normal,MIX,保留 · 未在本批机位单独校准
+shade,4237.0,,VALTORGB,保留 · 未在本批机位单独校准
+beech_bark,3883.1,beech_bark_color / beech_bark_normal,MIX,保留 · 未在本批机位单独校准
+晚秋 · c6973d,3861.1,,常量或其他着色器,保留 · 未在本批机位单独校准
+晚秋 · d3ae57,3823.4,,常量或其他着色器,保留 · 未在本批机位单独校准
+晚秋 · cc7833,3807.2,,常量或其他着色器,保留 · 未在本批机位单独校准
+晚秋 · b85729,3780.1,,常量或其他着色器,保留 · 未在本批机位单独校准
+cage,3726.5,,常量或其他着色器,保留 · 未在本批机位单独校准
+晚秋 · a7943a,3709.1,,常量或其他着色器,保留 · 未在本批机位单独校准
+晚秋 · 885034,3702.5,,常量或其他着色器,保留 · 未在本批机位单独校准
+alder_bark_0,3332.0,alder_bark_color / alder_bark_normal,MIX,保留 · 未在本批机位单独校准
+晚秋 · b5713b,3139.9,,常量或其他着色器,保留 · 未在本批机位单独校准
+晚秋 · c88a52,3108.8,,常量或其他着色器,保留 · 未在本批机位单独校准
+晚秋 · ddae63,3098.0,,常量或其他着色器,保留 · 未在本批机位单独校准
+晚秋 · af6635,3078.4,,常量或其他着色器,保留 · 未在本批机位单独校准
+晚秋 · db974e,3072.9,,常量或其他着色器,保留 · 未在本批机位单独校准
+晚秋 · 7d4b2f,3068.9,,常量或其他着色器,保留 · 未在本批机位单独校准
+晚秋 · dd9a79,2844.9,,常量或其他着色器,保留 · 未在本批机位单独校准
+晚秋 · 91552f,2818.9,,常量或其他着色器,保留 · 未在本批机位单独校准
+晚秋 · a28843,2813.2,,常量或其他着色器,保留 · 未在本批机位单独校准
+晚秋 · 9c6638,2787.6,,常量或其他着色器,保留 · 未在本批机位单独校准
+晚秋 · b27a50,2780.7,,常量或其他着色器,保留 · 未在本批机位单独校准
+晚秋 · bc6d3d,2733.2,,常量或其他着色器,保留 · 未在本批机位单独校准
+silver,2725.5,,VALTORGB,构件 · 反射和色差
+ink,1971.1,,常量或其他着色器,保留 · 未在本批机位单独校准
+beech_twig,1696.7,beech_bark_color / beech_bark_normal,MIX,保留 · 未在本批机位单独校准
+basalt,1653.2,,VALTORGB,保留 · 未在本批机位单独校准
+terracotta4,1451.4,,常量或其他着色器,保留 · 未在本批机位单独校准
+clay,1406.6,,VALTORGB,保留 · 未在本批机位单独校准
+WillowLeaf4,1319.1,,常量或其他着色器,树冠 · 叶色及透射检查
+lotus,1290.2,,VALTORGB,保留 · 未在本批机位单独校准
+interior,1053.7,,VALTORGB,保留 · 未在本批机位单独校准
+chalk,528.9,,常量或其他着色器,墙面与构件 · 遮蔽及雨痕，通用灰材质跨用途需拆分
+shadeglass,526.4,,VALTORGB,玻璃 · 分片响应，lit 兼用于远景
+porphyry,502.4,,VALTORGB,保留 · 局部或专用材质
+shrub_02,419.4,shrub_02_alpha.png / shrub_02_nor_gl.png / shrub_02_rough.png / shrub_02_diff.png / shrub_02_mask.png,常量或其他着色器,保留 · 局部或专用材质
+poplar_bark,341.2,poplar_bark_color / poplar_bark_normal,MIX,保留 · 局部或专用材质
+champagne,268.8,,VALTORGB,保留 · 局部或专用材质
+jasper,244.0,,VALTORGB,保留 · 局部或专用材质
+pool,233.0,,常量或其他着色器,保留 · 局部或专用材质
+paint,216.1,,VALTORGB,仅校门车架局部
+bronze,206.7,,VALTORGB,保留 · 局部或专用材质
+hallglass,204.3,,VALTORGB,玻璃 · 分片响应，lit 兼用于远景
+mistjet,181.8,,常量或其他着色器,保留 · 局部或专用材质
+entrytile,150.8,,TEX_BRICK,墙面与构件 · 遮蔽及雨痕，通用灰材质跨用途需拆分
+sandred,133.2,,VALTORGB,保留 · 局部或专用材质
+gold,87.1,,常量或其他着色器,保留 · 局部或专用材质
+walking-pedestrian-man,71.6,walking-pedestrian-man_4 / walking-pedestrian-man_5 / walking-pedestrian-man_6,TEX_IMAGE,保留 · 局部或专用材质
+poplar_twig,60.9,poplar_bark_color / poplar_bark_normal,MIX,保留 · 局部或专用材质
+student-with-backpack,53.6,student-with-backpack_4 / student-with-backpack_5 / student-with-backpack_6,TEX_IMAGE,保留 · 局部或专用材质
+chinese-woman-in-casual-clothes,50.5,chinese-woman-in-casual-clothes_4 / chinese-woman-in-casual-clothes_5 / chinese-woman-in-casual-clothes_6,TEX_IMAGE,保留 · 局部或专用材质
+striplight,44.3,,VALTORGB,保留 · 局部或专用材质
+young-woman-in-white-t-shirt,44.2,young-woman-in-white-t-shirt_4 / young-woman-in-white-t-shirt_5 / young-woman-in-white-t-shirt_6,TEX_IMAGE,保留 · 局部或专用材质
+walking-pedestrian-woman,42.7,walking-pedestrian-woman_4 / walking-pedestrian-woman_5 / walking-pedestrian-woman_6,TEX_IMAGE,保留 · 局部或专用材质
+chinese-man-in-casual-clothes,39.7,chinese-man-in-casual-clothes_4 / chinese-man-in-casual-clothes_5 / chinese-man-in-casual-clothes_6,TEX_IMAGE,保留 · 局部或专用材质
+young-man-in-white-t-shirt,38.5,young-man-in-white-t-shirt_4 / young-man-in-white-t-shirt_5 / young-man-in-white-t-shirt_6,TEX_IMAGE,保留 · 局部或专用材质
+spray,38.2,,常量或其他着色器,保留 · 局部或专用材质
+cut,35.9,,VALTORGB,保留 · 局部或专用材质
+woman-in-jeans,32.1,woman-in-jeans_4 / woman-in-jeans_5 / woman-in-jeans_6,TEX_IMAGE,保留 · 局部或专用材质
+man-in-varsity-jacket,31.7,man-in-varsity-jacket_4 / man-in-varsity-jacket_5 / man-in-varsity-jacket_6,TEX_IMAGE,保留 · 局部或专用材质
+realistic-young-woman-in-hoodie,31.6,realistic-young-woman-in-hoodie_4 / realistic-young-woman-in-hoodie_5 / realistic-young-woman-in-hoodie_6,TEX_IMAGE,保留 · 局部或专用材质
+skin4,23.2,,常量或其他着色器,保留 · 局部或专用材质
+leaf7,21.8,,常量或其他着色器,树冠 · 叶色及透射检查
+leaf3,21.5,,常量或其他着色器,树冠 · 叶色及透射检查
+leafgold,20.7,,常量或其他着色器,树冠 · 叶色及透射检查
+patina,15.6,,常量或其他着色器,保留 · 局部或专用材质
+garnet,14.8,,VALTORGB,保留 · 局部或专用材质
+盛宣怀 / 氧化铸铜,13.5,,VALTORGB,保留 · 局部或专用材质
+cast,13.3,,VALTORGB,保留 · 局部或专用材质
+blackbronze,13.0,,VALTORGB,保留 · 局部或专用材质
+cyan,10.5,,VALTORGB,仅校门车架局部
+盛宣怀 / 阴刻深铜,9.0,,VALTORGB,保留 · 局部或专用材质
+inscription,6.6,,VALTORGB,保留 · 局部或专用材质
+newgold,6.5,,常量或其他着色器,保留 · 局部或专用材质
+flag,6.1,,VALTORGB,保留 · 局部或专用材质
+盛宣怀 / 磨亮棱线,0.7,,VALTORGB,保留 · 局部或专用材质
+staryellow,0.1,,VALTORGB,保留 · 局部或专用材质

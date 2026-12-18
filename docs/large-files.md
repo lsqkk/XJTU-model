@@ -1,0 +1,93 @@
+# Large files and Git
+
+The cleanup was completed and the ignore rules were confirmed before Git was initialized. The `.gitignore`
+and `.gitattributes` files are part of the initial `main` commit and keep large binaries out from the very
+first commit. There is no earlier Git history to rewrite.
+
+## Why `.blend` is a problem for normal Git
+
+`.blend` and `.glb` are binary files. Git stores a complete new blob for every changed version. A normal
+Git workflow therefore stores the full 200 MB model again on each save, even though the visible diff is
+small. A single 1.1 GB `.glb` also exceeds GitHub's 100 MB per-file limit for normal Git objects. Raw drone
+video is about 25 GB.
+
+Deleting a file later does not remove earlier blobs. History has to be rewritten (for example with
+`git filter-repo` or BFG) or the repository has to be recreated. This cleanup keeps the current directory
+free of the big binaries from the start.
+
+## Default policy used here
+
+The following large files stay in the working directory but are excluded from Git:
+
+| Path | Size | Handling |
+| --- | ---: | --- |
+| `xingqing-campus.blend` | 213.3 MB | GitHub Release asset |
+| `xingqing-campus.glb` | 1.1 GB | GitHub Release asset |
+| `archive/historical-projects/*.blend` | 1.9 GB (13 files) | historical snapshots; optional archive release |
+| `videos/raw/` | about 25.7 GB | local source footage / external archive |
+| `videos/photos/panoramas/` | 267.5 MB | local source panoramas / external archive |
+| `.venv/`, `.python/` | about 1.1 GB | local Python environment |
+
+Small CC0 asset libraries remain tracked, including `assets/people/people.blend`, `assets/trees/trees.blend`,
+`assets/trees/extra.blend`, `assets/trees/willow.blend` and `assets/trees/polyhaven/shrub_02/shrub_02_1k.blend`.
+The source `.glb` files and texture maps under the asset directories are also tracked.
+
+Current main-file checksums:
+
+- `xingqing-campus.blend` — SHA-256 `88DE92511185A48B942B3243EC030FD29144791696D35AFFE83ACDC9644B5A4E`
+- `xingqing-campus.glb` — SHA-256 `6FD2FD22D644F556ABA45BC58A5C0A3A9B8DC65370F268B09EFD86F6D7B19A4C`
+
+## Recommended publication workflow
+
+1. Create the GitHub repository and push the cleaned Git history.
+2. Create a release (for example `v0.1.0`) and attach `xingqing-campus.blend` and `xingqing-campus.glb`.
+3. Optionally attach an archive ZIP containing the historical `.blend` snapshots, the 360-degree panoramas
+   and the raw footage. GitHub Releases accepts individual assets up to 2 GB; the 25 GB raw footage is
+   better kept in a separate object store or local archive.
+4. Put the download link in the repository description and release notes. For clone users, download the
+   release assets and place `xingqing-campus.blend` and `xingqing-campus.glb` back at the repository root.
+
+The GitHub CLI can upload assets once it is installed:
+
+```powershell
+gh release create v0.1.0 --title "X5 campus model" --notes "First public release"
+gh release upload v0.1.0 xingqing-campus.blend xingqing-campus.glb
+```
+
+## If you need versioned `.blend` files
+
+Use Git LFS only for the files you really want in the repository:
+
+```powershell
+git lfs install
+git lfs track "*.blend"
+git add .gitattributes
+# remove the corresponding .gitignore rule, then add the model
+git add xingqing-campus.blend
+git commit -m "Add model via Git LFS"
+```
+
+GitHub's free LFS quota is 1 GB of storage and 1 GB of monthly bandwidth (subject to change). A 213 MB
+model uses a large part of that quota, and every edit adds another full snapshot. The 1.1 GB `.glb` does
+not fit the free quota. For frequent edits, a dedicated model repository, a release-asset workflow or
+DVC/object storage is usually cheaper and simpler.
+
+## If a Git history already contains the big blobs
+
+This directory had no `.git` folder when it was cleaned, but another copy might. Before pushing that copy,
+rewrite the history with `git filter-repo` (recommended; install it separately):
+
+```powershell
+git filter-repo --strip-blobs-bigger-than 50M
+```
+
+or BFG:
+
+```powershell
+java -jar bfg.jar --strip-blobs-bigger-than 50M
+git reflog expire --expire=now --all
+git gc --prune=now --aggressive
+```
+
+A force-push is then required, and every collaborator has to re-clone. Do this before the first public
+push, not after.

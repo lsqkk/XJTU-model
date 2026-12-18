@@ -1,0 +1,36 @@
+# Local environments and tool caches
+.venv/
+.python/
+.cache/
+__pycache__/
+*.py[cod]
+*.pyd
+node_modules/
+assets/trees/.cache/
+assets/trees/node_modules/
+
+# Logs (none are kept in the cleaned repository)
+*.log
+
+# Large binary models: distributed via GitHub Releases (see docs/large-files.md)
+*.blend
+*.blend1
+# Keep the small CC0 asset libraries; their large source blends stay ignored.
+!assets/people/people.blend
+!assets/trees/trees.blend
+!assets/trees/extra.blend
+!assets/trees/willow.blend
+!assets/trees/polyhaven/shrub_02/shrub_02_1k.blend
+
+# Main web export (1.1 GB)
+/xingqing-campus.glb
+
+# Raw source media kept locally
+/videos/raw/
+/videos/photos/panoramas/
+
+# OS / editor files
+.DS_Store
+Thumbs.db
+desktop.ini
+*.swp

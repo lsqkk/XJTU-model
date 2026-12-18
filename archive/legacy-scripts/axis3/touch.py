@@ -1,0 +1,21 @@
+from pathlib import Path
+p=Path('axis3/prep.py');t=p.read_text(encoding='utf8')
+t=t.replace('np.clip(264+2.12*d+abs(X)*.78,110,301)','np.clip(247+2.08*d-.61*abs(X),108,334)').replace('np.clip(48+(z-43)*2.17,105,458)','np.clip(49+(z-43)*2.12,74,458)').replace('side=blend(side,rear,(z-220)/30)','side=blend(side,rear,(z-224)/30)\nside=blend(side,rear,(abs(u)-1.44)/.38)').replace('p=blend(p,side,(z-244)/11)','p=blend(p,side,(z-244)/11)').replace('np.clip(240+X*1.95,166,285)','np.clip(230+X*1.95,166,284)').replace('p=p[:,:,None]',"p=p[:,:,None]")
+p.write_text(t,encoding='utf8')
+p=Path('axis3/build.py');t=p.read_text(encoding='utf-8-sig')
+t=t.replace('(.328+.025','(.327-.038*u+.022').replace('-.045*a**10','-.018*a**10').replace('Y+.113-.084*u','Y+.102-.067*u').replace('(.52+.398*u-.12*v,.5+.465*v)','(.52+.39*u-.094*v,.5+.455*v)').replace('.145*v','.15*v')
+t=t.replace('front(0,Y-.391,5.685',"""front(0,Y-.3904,4.56,.778,1.43,'红麻石正面','red')
+front(0,Y-.391,5.685""").replace('1.43,red','1.43,red')
+t=t.replace('9*g(32,156','7*g(32,156').replace('-.16*i,stone','-.16*i,stone').replace("trim('E03 ·',lambda i,x,y,z:False)","")
+i=t.index('for i in range(0):');j=t.index(' for i in range(4):',i);t=t[:i]+'for a in (-1,1):\n'+t[j:]
+t=t.replace('box(0,-225.09,92.32','box(0,-225.09,91.13').replace('1.24,.58,1.95','1.24,1.48,2.96').replace('-.38+1.02','-.38+1.02')
+t=t.replace('def walk(a,b,w=2.4,m=trail,h=.035):','def walk(a,b,w=2.4,m=trail,h=.035):').replace(' part([(xx+i*w*sin',' x-=.09*cos(t);y-=.09*sin(t);X+=.09*cos(t);Y+=.09*sin(t)\n part([(xx+i*w*sin')
+t=t.replace('for i in range(24):\n def bridge','for i in range(24):\n def bridge').replace('box(0,231.1','box(0,231.1').replace('(.39,.4)','(.39,.4)')
+t=t.replace("flush('女神 · 灰石座与未经雕琢的下部',.012)","""o=flush('女神 · 灰石座与未经雕琢的下部',.012)
+mod=o.modifiers.new('细分石面','SUBSURF');mod.subdivision_type='SIMPLE';mod.levels=mod.render_levels=3
+mod=o.modifiers.new('凿痕','DISPLACE');mod.texture=b.data.textures.new('石刻 · 断口','CLOUDS');mod.texture.noise_scale=.126;mod.strength=.095""")
+t=t.replace("for j in range(3):\n for i in range(-1,2):cyl","for j in range(3):\n for i in range(-1,2):cyl")
+p.write_text(t,encoding='utf8')
+p=Path('axis3/render3.py');t=p.read_text(encoding='utf-8-sig')
+t=t.replace('(-2.2,-45.4,6.59)','(-2.86,-44.52,6.49)').replace('6.75),70','6.75),65').replace('(.06,-46.9,6.39)','(.06,-47.1,6.73)').replace('43.7,6),28','43.7,5.94),27').replace('16 if tag','12 if tag').replace('1100 if tag','1000 if tag').replace('views={',"views={'Crown':((8,-110,9),(0,-239,76),105,1,1),'Pool':((0,132,6),(0,205,11),45,4,3),'Bridge':((82,146,18),(96,165,-1.6),38,4,3),")
+p.write_text(t,encoding='utf8')

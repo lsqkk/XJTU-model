@@ -1,0 +1,85 @@
+# 项目记录与复核状态
+
+[返回 README](../README.md)
+
+本文件保留版本演进、逐轮复核状态和后续核对范围。构建流程与脚本说明见 [制作与复核](production-and-review.md)，H2 细节见 [历史质感与摄影测量](history-texture-photogrammetry.md)，PR 照片真实感复核见 [照片真实感复核](photo-pass.md)。
+
+**直接打开 [xingqing-campus.blend](../xingqing-campus.blend) 查看当前模型。** 场景已打包贴图，无需执行脚本。早期版本效果见 [32 个机位与实拍对照](../gallery/x4/gallery.html) 或 [图录](../gallery/x4/catalog.md)。早期 15 秒演示片 `Xingqing.mp4` 及其制作中间素材未随本次整理保留。工程保留原有 432 帧相机时间轴。
+
+[早期分区导览，供定位](../gallery/review/zone-guide.jpg)
+
+## 当前版本 · X5 地标建筑、雕塑与使用痕迹
+
+从根目录主文件续改，默认相机为 `X5 · YifuAir`。已重新打开核验，X5 有 39 个机位，全场景 171 张贴图已打包。[核验记录](../engineering/verification/x5.json) · [X4 备份](../archive/historical-projects/xingqing-campus_x4-final.blend)
+
+### 本轮改动
+
+- 对照航拍和地面照片细化四大发明广场、四座雕塑及基座，下沉方形草坪。调整腾飞塔下“不挂女神”、北馆两侧雕塑和东西花园，补入彭康像。
+- 细化逸夫科学馆尖角与屋面污迹、教一楼网信中心、数学楼中一楼门廊和康桥苑东西立面。康桥苑西侧招牌改为逐字立体建模，北馆门厅补了闸机、服务台、书刊和读者。
+- 补建东南门和逸夫工程馆东北圆厅。校门沿用项目毛体字样，工程馆铜字用华文行楷近似，补了幕墙分缝、雨篷挂灰、字下雨痕和错落停放的自行车。
+
+### 下轮优先复核
+
+最后一轮只做了文件校验，未完成渲染复核。机位名均带 `X5 · ` 前缀。
+
+1. 先看工程馆 `EEntrance`、`Engineering`、`ENorth` 和东南门 `East`。对照 `videos/photos/yifu-engineering` 与 `videos/photos/southeast-gate`、`videos/photos/math-building`、`videos/photos/kangqiao-canteen` 等场景目录，检查字形、玻璃反射、檐下明暗、自行车接地及树木遮挡。
+2. 近看四大发明基座风化与草坪高差、康桥苑西侧 `WestFood` 字距和比例、数学楼 `Math` 门廊进深与磨损、北馆 `Inside` 人物和家具是否穿插。
+3. 用多角度航拍交叉核对东南门落位、科学馆与教一楼的屋顶轮廓。彭康像暂按西花园西侧朝东放置，朝向待确认。
+
+## 历史版本 · X4 校园景观与日常使用痕迹
+
+X4 默认相机为 X3 · Pool，朝向腾飞塔。主楼 E、钱学森像、图书馆南北馆、腾飞塔广场和东西花园已更新。两座校门及其他重点建筑补充表面风化，校内增添了行人和共享网格的车辆。请从根目录主文件续改。
+
+[更新与局限](../gallery/x4/notes.md) · [精选](../gallery/x4/featured.jpg) · [主文件核验](../engineering/verification/x4.json) · [改动前备份](../archive/historical-projects/xingqing-campus_h2-final.blend)
+
+## 历史版本 · H2 南北轴历史质感与摄影测量
+
+**后续请从根目录 [xingqing-campus.blend](../xingqing-campus.blend) 续改。** 本版合并图书馆 PR 增强和南北轴 H2 修订。[archive/historical-projects/xingqing-campus_pr-after.blend](../archive/historical-projects/xingqing-campus_pr-after.blend) 是历史底稿。H2 当时的默认渲染机位为饮水思源碑正面，海棠池默认停泵。旧导览和影片均早于本次修改。
+
+[本轮工程记录和接续方法](history-texture-photogrammetry.md) · [七组三联图](../gallery/heritage/overview.jpg) · [碑体近景](../gallery/heritage/Stone.png) · [开泵斜侧](../gallery/heritage/Pool.png) · [前一轮图书馆](photo-pass.md) · [主文件核验](../engineering/verification/heritage.json)
+
+本轮覆盖饮水思源碑、北门、活动中心、西迁博物馆与主楼局部。活动中心航拍已完成局部 COLMAP 配准和四坡屋面投影。碑体照片未建成稳定点云，改用分面取样和几何接缝。原件、喷泉、摄影测量和复核机位在 H2 集合中分开管理。
+
+## 上一阶段 · 盛宣怀坐像
+
+对照 [9 号正面](../videos/photos/sheng-xuanhuai/09-sheng-xuanhuai-front.jpg)、[13 号斜前方](../videos/photos/sheng-xuanhuai/13-sheng-xuanhuai-oblique.jpg) 和 [14 号铭牌](../videos/photos/sheng-xuanhuai/14-sheng-xuanhuai-plaque.jpg)，重塑面部、耳廓、立领对襟、宽袖、手指和翻开的书。外袍在膝前分开，下层袍摆延至鞋面。铜材增加灰绿氧化斑、细粒表面与边缘磨亮的差异。保留原有黑石基座、金色铭文和林下甬道。
+
+[实拍核对](../gallery/review/sheng-xuanhuai-photo-check.jpg) · [三组同机位新旧对照](../gallery/review/sheng-xuanhuai-comparison.jpg) · [正面](../gallery/review/sheng-xuanhuai/afterShengFront.png) · [侧面](../gallery/review/sheng-xuanhuai/afterShengSide.png) · [局部](../gallery/review/sheng-xuanhuai/afterShengDetail.png)
+
+人物五官、手部与衣纹为照片近似复原，后背和椅背仍需补拍。金色小字沿用旧版轮廓，放大后不能保证逐字可读。重开主工程后核验了五组铜像网格、84 张打包贴图和 72 个保留对象的几何与位置，详见 [核验记录](../engineering/verification/statue-verification.txt)。
+
+## 已经重点推进的区域
+
+| 区域 | 当前进度 | 看图与精度限制 |
+| --- | --- | --- |
+| 钱学森图书馆 | 中央书库、退台、室外楼梯、钟塔、玻璃肋、雨篷、屋顶绿化及设备。南馆门楣按实拍提取题字和落款，区分北馆踏步与南侧平台。 | [门楣近景](../gallery/review/single-comparisons/Library.jpg) · [南广场](../gallery/review/zone-renders/afterTree.png)。内部只做了局部可见空间。 |
+| 北门与中轴纪念物 | 北门弧梁、端部、毛体题字、英文、晚秋梧桐。补建饮水思源碑、齿轮铁砧、海棠池、百年树人暗红石体和浮雕校徽、四级圆阶与题碑平台。 | [饮水思源](../gallery/review/zone-renders/afterNorth.png) · [百年树人](../gallery/review/zone-renders/afterTablet.png)。北门侧墙浮雕为浅浮雕近似，周总理题碑小字受源图限制。 |
+| 四大发明广场至主楼 | 处理北向降坡和广场南端分段楼梯，文治路桥下留车行净空，桥面接 A、B 和 E 的二层平台。主 E 有双向门框、顶部挑空圆厅、幕墙、设备带及门厅。 | [跨路桥](../gallery/review/single-comparisons/Bridge.jpg) · [主 E](../gallery/review/single-comparisons/E.jpg) · [顶部](../gallery/review/single-comparisons/Crown.jpg)。地势和层高由航拍推算。 |
+| 主 E 南庭与 C、D | 二层穿过 E 后接弧形环廊，圆凸下设咖啡店。一层东西向过道、中庭开口和南侧双梯已检查通行关系。 | [航拍核对](../gallery/review/ring-aerial-check.jpg) · [六组对照](../gallery/review/main-building-ring-comparison.jpg)。店面、楼梯级数与室内布局仍有推定。 |
+| 南门与思源广场 | 南门校名墙、标准毛体、齿轮徽、闸机，环池与喷头、弧形看台、停车平台，活动中心四坡屋顶、交叉桁架、入口和实拍题字。 | [南轴七组对照](../gallery/review/south-axis-comparison.jpg)。水柱为静态几何，旗杆遮挡的笔画和后立面需要更清晰素材。 |
+| 交大西迁博物馆 | 以新装修照片为准重做西入口、偏置玻璃门、坡道及馆名，按航拍区分主馆和南伸低翼。 | [新门头](../gallery/review/zone-renders/afterMuseum.png) · [字体核对](../gallery/review/museum-name-lettering.png)。华文行楷按字形比对选用，尚无官方字体确认。 |
+| 东南运动区 | 修正成矩形人造草足球场，补网架、围栏、球门、篮球场及网球场，保留北侧田径场。细化南洋书院东 7、8 舍、部分东区宿舍和青年教师公寓。 | [五组对照](../gallery/review/southeast-district-comparison.jpg)。部分楼栋沿用重复开间，配楼用途和背立面仍需核对。 |
+
+各组对照展示对应批次的修改，左图为当时的上一版。跨批次查看时，优先采用较新的区域图。模型同时参考了夏季与晚秋影像，植被季相尚未全校统一。
+
+## 可继续核对的范围
+
+| 建议顺序 | 范围 | 下一步可以核对的内容 |
+| --- | --- | --- |
+| 1 | 腾飞塔、北馆前池与四大发明广场 | 已按照片和航拍重做塔冠、塔身、女神、喷池和广场。塔身浮雕、雕像背面和池缘细节仍可用近景校准。腾飞塔位于图书馆北侧，南侧是百年树人。 |
+| 2 | 中轴东西两侧的教学、实验、行政建筑及各校门支路 | 除表内重点建筑外，多数依靠轮廓、估高和通用立面。先核对入口、连廊、屋顶和树冠下道路，再补窗型和设备。 |
+| 3 | 西区生活区、其余书院宿舍、食堂及运动场馆 | 尚未逐栋核准楼号、层数、阳台、围墙与沿街底层。北侧田径场保留了原形体，跑道和看台还需专项复核。 |
+| 4 | 教三楼及周边施工区域 | 现有造型来自用户拍摄的校方模型，代表规划方案。待竣工影像可用后再核对实际立面和场地。 |
+| 5 | 兴庆宫、兴庆湖、校外街区及天际线 | 主要服务远景。湖岸、园林、临街商铺及城市建筑未做近景级精修。 |
+| 持续 | 全校材质和环境 | 主干道以外的树种、绿篱、路灯、车辆、行人仍有重复。建议沿同一航线校准季节、光线、空气透视，并检查近景闪烁与穿插。 |
+
+## 文件与复核入口
+
+- [gallery](../gallery/) 保留 X5 最终渲染、X4 32 机位对照、H2 与 PR 对比图、专题对照和分区渲染。
+- [videos](../videos/) 保留原航拍、全景和照片。[素材目录说明](../videos/README.md) · [26 张照片索引](../videos/photo-index.md)。
+- [engineering](../engineering/) 包含建模参考、脚本、网格数据、地图、历史核验与素材索引。技术说明见 [制作与复核](production-and-review.md)。
+- [archive](../archive/) 保存历史工程、历史脚本与原始说明。旧的测试图、日志、抽帧、视频制作中间素材与重复工程已在 2026-12-18 清理中移除，详见 [archive 说明](../archive/README.md)。需要回看铜像修改前的状态，打开 [铜像前备份](../archive/historical-projects/xingqing-campus_before-statue.blend)。
+- [assets](../assets/) 保留三组 CC0 资源和授权信息：[材质](../assets/surfaces/README.md) · [树木](../assets/trees/README.md) · [人物](../assets/people/SOURCES.md)。
+- [docs]() 收录生产与复核记录、H2 质感与摄影测量、PR 照片真实感复核和大文件策略。本地 Python 环境 `.venv`、`.python` 保留原位，不纳入版本控制。
+
+路网、建筑轮廓及水域包含 [© OpenStreetMap contributors](https://www.openstreetmap.org/copyright) 数据，遵循 [ODbL 1.0](https://opendatacommons.org/licenses/odbl/1-0/)。[原始地图](../engineering/maps/area.osm) 与 [转换脚本](../engineering/scripts/geo.py) 已随项目保留。航拍、全景、题字及沙盘照片由用户提供。

@@ -1,0 +1,256 @@
+Composite [('Image', 'Mix')]
+Render Layers []
+Reroute [('Input', 'Render Layers')]
+Viewer [('Image', 'Reroute')]
+Mix [('Fac', 'Blur'), ('Image', '伽玛'), ('Image', '<bpy_float[4], NodeSocketColor.default_value>')]
+Blur [('Image', 'Render Layers'), ('Size', '<bpy_float[2], NodeSocketVector2D.default_value>'), ('Extend Bounds', 'False'), ('Separable', 'True')]
+伽玛 [('Image', 'Render Layers'), ('Gamma', '0.8399999737739563')]
+12.0 1680.0 AgX - Medium High Contrast 48
+[('tree12', 2886), ('tree02', 2810), ('tree42', 1507), ('Plane2', 830), ('tree01', 331), ('tree11', 312), ('Plane0', 255), ('Alder', 208), ('Beech', 199), ('tree41', 164), ('tree40', 144), ('Chestnut', 128), ('Shrubd', 58), ('Shruba', 56), ('Shrubb', 49), ('Shrubc', 48), ('Willow', 48), ('tree10', 38), ('tree00', 32), ('chinese-woman-in-casual-clothes', 26), ('young-woman-in-white-t-shirt', 25), ('walking-pedestrian-man', 24), ('student-with-backpack', 22), ('woman-in-jeans', 20), ('young-man-in-white-t-shirt', 19), ('realistic-young-woman-in-hoodie', 19), ('梧桐 · 北门 1', 19), ('chinese-man-in-casual-clothes', 18), ('梧桐 · 北门 0', 16), ('walking-pedestrian-woman', 15), ('man-in-varsity-jacket', 15), ('梧桐 · 北门 2', 13), ('Poplar', 12), ('01 钱学森图书馆 / 中央书库与幕墙', 1), ('02 退台书库 / 西1', 1)]
+01 钱学森图书馆 / 中央书库与幕墙 2190 tile,roof,glass,metal,lit,shadeglass,cap,win,blue
+02 退台书库 / 西1 3564 tile,roof,lit,shadeglass,cap,metal,win
+03 室外疏散楼梯 4036 grey,tile,red,pave,metal,cap,ink
+02 退台书库 / 西2 3576 tile,roof,win,shadeglass,cap,metal,lit
+02 退台书库 / 西3 2424 tile,roof,win,shadeglass,cap,metal,lit
+02 退台书库 / 西4 410 tile,roof,win,cap,ink,metal
+04 东西阅览翼 / 种植屋面 5564 tile,soil,cap,win,shadeglass,metal,lit
+02 退台书库 / 东1 3564 tile,roof,lit,shadeglass,cap,metal,win
+02 退台书库 / 东2 3576 tile,roof,win,shadeglass,cap,metal,lit
+02 退台书库 / 东3 2424 tile,roof,lit,shadeglass,cap,metal,win
+02 退台书库 / 东4 410 tile,roof,win,cap,ink,metal
+05 后勤屋面与冷却机组 3434 grey,metal,ink,beige,roof
+06 塔冠 / 四面钟 750 tile,glass,metal,roof,win,shadeglass,cap,white,ink
+07 门厅 / 入口玻璃肋与雨篷 732 tile,soil,cap,glass,metal,win,shadeglass,lit,pave
+08 环形天桥 / 栏杆 5582 pave,metal,grey,stone,red,ink
+09 北馆 / 回廊 21126 tile,roof,win,shadeglass,cap,metal,lit,glass,grey,beige
+10 四大发明广场 / 铺装与雕塑 702 pave,grey,grass,ink,red,stone
+11 车道与停车场 2518 grey,road,white,win,ink,blue
+15 东南田径场（北侧）与西区球场 8542 red,grass,white,blue
+19 兴庆 / 道路 27408 road,white,pave
+20 兴庆宫 / 兴庆湖 1489 water,grass
+17 校园建筑 / 电子与信息学部 3424 grey,brick,win,lit
+17 校园建筑 / 附楼 10222 beige,brick,grey,lit,win,roof,stone,tile
+17 校园建筑 / 中心三楼 3364 stone,brick,grey,win,lit
+17 校园建筑 / 中心一楼 3160 stone,brick,grey,lit,win
+17 校园建筑 / 中心二楼 3292 tile,brick,grey,lit,win
+17 校园建筑 / 理学院 数学与统计学院 2328 grey,brick,win,lit
+17 校园建筑 / 东二楼 5908 beige,brick,grey,lit,win
+17 校园建筑 / 西二楼 7780 tile,brick,grey,win,lit
+17 校园建筑 / 东一楼 4048 beige,brick,grey,lit,win
+17 校园建筑 / 东三楼 8554 tile,roof,grey,win,lit
+17 校园建筑 / 康桥苑餐厅 2932 tile,roof,grey,win,lit
+17 校园建筑 / 彭康楼 3010 stone,roof,grey,lit,win
+17 校园建筑 / 逸夫科学馆 4474 beige,roof,grey,lit,win
+17 校园建筑 / 信息与网络中心 1648 beige,roof,grey,lit,win
+17 校园建筑 / 教一楼 3604 tile,roof,grey,win,lit
+17 校园建筑 / 教二楼 3970 beige,roof,grey,win,lit
+17 校园建筑 / 逸夫工程馆 3148 stone,roof,grey,win,lit
+17 校园建筑 / 工程坊 6890 grey,roof,win,lit,stone
+17 校园建筑 / 管理学院 3406 grey,brick,lit,win
+17 校园建筑 / 外国语学院 2568 beige,brick,grey,lit,win
+17 校园建筑 / 青年之家 1528 stone,brick,grey,win,lit
+17 校园建筑 / 彭康书院 东17舍 1408 tile,brick,grey,win,lit
+17 校园建筑 / 南洋书院 东9舍 1668 tile,brick,grey,lit,win
+17 校园建筑 / 励志书院 东6舍 1608 stone,brick,grey,win,lit
+17 校园建筑 / 崇实书院 西16舍 1968 tile,brick,grey,lit,win
+17 校园建筑 / 崇实书院 西17舍 1968 tile,brick,grey,win,lit
+17 校园建筑 / 仲英书院 东3舍 1492 tile,roof,grey,win,lit
+17 校园建筑 / 仲英书院 东2舍 2548 grey,roof,lit,win
+17 校园建筑 / 仲英书院 东1舍 1684 beige,roof,grey,win,lit
+17 校园建筑 / 仲英书院 东21舍 2644 grey,roof,win,lit
+17 校园建筑 / 梧桐苑 2692 grey,roof,win,lit
+17 校园建筑 / 西13舍 876 tile,brick,grey,lit,win
+17 校园建筑 / 西1舍 1488 tile,brick,grey,win,lit
+17 校园建筑 / 西5舍 1356 tile,brick,grey,win,lit
+17 校园建筑 / 西6舍 1308 beige,brick,grey,win,lit
+17 校园建筑 / 西4舍 1668 stone,brick,grey,lit,win
+17 校园建筑 / 西3舍 1548 tile,brick,grey,win,lit
+17 校园建筑 / 西2舍 1548 tile,brick,grey,lit,win
+17 校园建筑 / 西14舍 1908 tile,brick,grey,win,lit
+17 校园建筑 / 西15舍 1908 tile,brick,grey,lit,win
+17 校园建筑 / 青年教师公寓1# 1668 grey,brick,win,lit
+17 校园建筑 / 励志书院 东26舍 1668 stone,brick,grey,lit,win
+17 校园建筑 / 温泉浴室 1108 tile,brick,grey,win,lit
+17 校园建筑 / 西安交通大学医院 2788 stone,roof,grey,win,lit
+17 校园建筑 / 南二楼 1192 tile,roof,grey,win,lit
+17 校园建筑 / 东14舍 1882 tile,brick,grey,win,lit
+17 校园建筑 / 东16舍 1488 beige,brick,grey,win,lit
+17 校园建筑 / 东11舍 1366 grey,brick,lit,win
+17 校园建筑 / 东12舍 2200 stone,brick,grey,lit,win
+17 校园建筑 / 体育部 2920 tile,roof,grey,lit,win
+17 校园建筑 / 大学生文体教育中心 4420 tile,roof,grey,win,lit
+17 校园建筑 / 西12舍 1204 stone,roof,grey,win,lit
+17 校园建筑 / 西11舍 1552 beige,roof,grey,lit,win
+17 校园建筑 / 西7 8 9 10舍 2968 stone,brick,grey,win,lit
+17 校园建筑 / 材料学院 强度楼 2884 grey,roof,lit,win
+17 校园建筑 / 交大出版大厦 1852 tile,roof,grey,win,lit
+17 校园建筑 / 北二楼 3196 grey,roof,win,lit
+17 校园建筑 / 启光大厦 1432 beige,roof,grey,win,lit
+17 校园建筑 / 北三楼 1984 stone,roof,grey,win,lit
+17 校园建筑 / 旭邦大厦 2050 stone,roof,grey,lit,win
+17 校园建筑 / 能源馆 2524 beige,roof,grey,lit,win
+17 校园建筑 / 交大电脑城 3592 tile,brick,grey,win,lit
+17 校园建筑 / 多相流国家重点实验室 1822 beige,roof,grey,win,lit
+17 校园建筑 / 西迁纪念馆 1444 stone,roof,grey,win,lit
+17 校园建筑 / 气动实验室 1924 stone,roof,grey,win,lit
+17 校园建筑 / 电力中心 校卫队 1756 tile,roof,grey,lit,win
+17 校园建筑 / 电气绝缘楼 1638 stone,brick,grey,win,lit
+17 校园建筑 / 唐仲英艺术庭院 2938 stone,roof,grey,lit,win
+17 校园建筑 / 焊接楼 1732 beige,roof,grey,win,lit
+17 校园建筑 / 化学楼 2212 beige,roof,grey,win,lit
+17 校园建筑 / 锅炉房 2086 beige,roof,grey,lit,win
+17 校园建筑 / 西区水房 592 grey,roof,win,lit
+17 校园建筑 / 饮食中心面屋 580 tile,roof,grey,win,lit
+17 校园建筑 / 教二100 952 beige,roof,grey,lit,win
+17 校园建筑 / 中三1300 940 tile,brick,grey,win,lit
+17 校园建筑 / 中二1200 828 stone,brick,grey,win,lit
+17 校园建筑 / 软件学院北小楼 1060 stone,brick,grey,win,lit
+17 校园建筑 / 西安交通大学招生办公室 1188 beige,brick,grey,win,lit
+17 校园建筑 / 体育教室 532 stone,roof,grey,lit,win
+17 校园建筑 / 国防教育中心 708 grey,brick,win,lit
+17 校园建筑 / 团委 1116 tile,brick,grey,win,lit
+18 西安 / 城市远景 181802 stone,roof,lit,tile,grey,beige
+17 校园建筑 / 高电压教研室（北楼） 1816 grey,roof,win,lit
+17 校园建筑 / 仲英楼 3952 grey,roof,lit,win
+17 校园建筑 / 研究生宿舍 2356 grey,roof,win,lit
+17 校园建筑 / 软件学院西小楼 1546 beige,brick,grey,lit,win
+17 校园建筑 / 数学教学实验中心 766 grey,brick,win,lit
+17 校园建筑 / 高电压教研室（南楼） 1102 beige,roof,grey,win,lit
+17 校园建筑 / 励志书院 东23舍 1168 grey,brick,win,lit
+17 校园建筑 / 励志书院 东22舍 1474 grey,brick,win,lit
+17 校园建筑 / 东5号楼B座 1114 tile,brick,grey,lit,win
+17 校园建筑 / 东5号楼A座 1474 grey,brick,win,lit
+17 校园建筑 / 文治书院 西18舍 2700 stone,brick,grey,lit,win
+17 校园建筑 / 文治书院 西19舍 2524 tile,brick,grey,lit,win
+17 校园建筑 / 文治书院 西20舍 2796 beige,brick,grey,win,lit
+17 校园建筑 / 动模楼 972 stone,brick,grey,lit,win
+17 校园建筑 / 小北二楼（动力工程多相流油气水 1336 beige,roof,grey,win,lit
+21 屋顶景天 / 草簇 4536 leaf7,soil,leaf3,grass,leaf17
+22 教三楼 / 规划效果 · 依据校方模型照片 1962 pave,glass,cap,grey,tile,metal,lit
+23 中轴景观 / 路灯与梧桐 2872 ink,white,brick,gold
+24 入口柱廊 / 阴影缝与连廊 1216 grey,win,metal,lit,glass,blue,grass
+26 书库连廊与入口细部 3312 tile,grey,lit,shadeglass,cap,metal,win,red
+27 周边屋面 / 天沟与风机 16112 stone,grey,ink
+28 南广场挡墙与南北馆高差 2223 stone,pave,metal,shade
+30 北门 / 内凹环扇与白瓷面 3332 ivory,roof,ridge,metal,glass
+31 北门 / 毛体 · 学 471 cut
+32 北门 / 双排英文字 1114 cut
+33 北门 / 浮雕墙 48480 ridge,roof,stone,tile,metal,bronze
+34 北门 / 伸缩门与岗亭 1008 metal,cap,ink,glass
+35 咸宁西路 / 北门广场 3038 road,white,paint,grey,metal
+36 兴庆宫 / 南门与仪门 5604 red,brick,ridge,grey,tile,pave,stone,water
+37 北门 / 飘旗 1108 flag,staryellow
+38 校门 / 停车带与自行车 9756 lawn,grey,ink,metal,blue,cyan,paint
+39 中一中二中三 / 瓦屋面 13088 brick,beige,stone,red
+42 门厅 / 通透幕墙与门禁 1108 entrytile,metal,grey,pave,interior,win,striplight,champagne,white,hallglass,blue,red
+43 环桥 / 桥头铺装与扶手 696 metal,stone
+图 17160 gold
+书 12194 gold
+馆 19846 gold
+41 门楣题字 / 钱 535 inscription
+41 门楣题字 / 森 475 inscription
+41 门楣题字 / 圖 495 inscription
+41 门楣题字 / 館 536 inscription
+E02 · 顶部挑空 / 悬吊圆厅 4324 silver,metal,frame,tile,deepglass,cap,grey,ink
+主楼B座 · 北翼 4012 tile,roof,deepglass,stone,coolglass,metal,win,cap,silver,frame
+主楼A座 · 北翼 4012 tile,roof,deepglass,stone,coolglass,metal,win,cap,silver,frame
+E01 · 双向门框与核心筒 3294 tile,skyglass,deepglass,frame,metal
+E03 · 分层幕墙与设备带 7944 coolglass,frame,silver,tile,skyglass,grey,cap,deepglass,metal,champagne
+主楼C座 · 弧庭 6622 tile,roof,deepglass,stone,coolglass,metal,win,skyglass,cap,silver
+主楼D座 · 弧庭 6622 tile,roof,deepglass,stone,coolglass,metal,win,skyglass,cap,silver
+百年树人 · 四级同心石阶 6780 grey,pave,stone,beige
+百年树人 · 暗红石体 1227 garnet,cut
+百年树人 · 浮雕校徽 8203 blackbronze,cast,patina
+百年树人 · 周总理题字 5664 basalt,frame,leafgold
+饮水思源 · 海棠池 11122 pave,pool,porphyry,metal,spray
+饮水思源 · 花岗岩基座与题字 3244 porphyry,ivory,patina,gold,cut
+饮水思源 · 齿轮铁砧与书卷 3298 cast,blackbronze,patina
+盛宣怀 · 黑石座与金铭 10249 basalt,patina,gold,metal
+盛宣怀 · 林下甬道 938 pave,grass,shade
+盛宣怀 · 木椅铜铸与布鞋 5596 盛宣怀 / 氧化铸铜,盛宣怀 / 阴刻深铜,盛宣怀 / 磨亮棱线
+盛宣怀 · 双层长袍与膝部衣褶 3308 盛宣怀 / 氧化铸铜,盛宣怀 / 阴刻深铜,盛宣怀 / 磨亮棱线
+盛宣怀 · 立领对襟与宽袖 17056 盛宣怀 / 氧化铸铜,盛宣怀 / 阴刻深铜,盛宣怀 / 磨亮棱线
+盛宣怀 · 翻页典籍与双手 23600 盛宣怀 / 氧化铸铜,盛宣怀 / 阴刻深铜,盛宣怀 / 磨亮棱线
+盛宣怀 · 面部与耳廓 21088 盛宣怀 / 氧化铸铜,盛宣怀 / 阴刻深铜,盛宣怀 / 磨亮棱线
+文治路02 · 红阶与中央石带 1824 rose,stone,grey,frame,silver
+文治路03 · 跨路桥面与墩柱 948 road,pave,white,paint,tile,grey,stone,metal,shade,rose
+文治路06 · 门廊收边与花台 688 tile,cap,shade,metal,rose,stone
+文治路05 · 主A主B主E二层连通平台 2304 rose,tile,grey,coolglass,silver,deepglass,champagne,stone,pave,skyglass,red
+南门 · 西安交通大学原迹及英文 5396 leafgold
+南门 · 校徽 2590 leafgold
+南门 · 投光灯与道闸 2100 frame,metal,ivory,white,blue,red,grey,deepglass,cap,silver,ink,gold
+思源学生活动中心 · 玻璃大厅 8434 nightglass,frame,rose,champagne,silver,white,coolglass
+思源学生活动中心 · 阶形门楣 726 ivory,grey
+思源学生活动中心 · 题字与江泽民落款 3334 cut
+思源学生活动中心 · 弧形腰线与交叉桁架 6004 cap,frame,grey,metal,silver
+思源学生活动中心 · 四坡瓦顶与出檐 10376 beige,tile,grey,slate,frame,roof
+思源广场 · 抬高车场及弧形看台 4126 pave,tile,grey,stone,cap,white,shade,deepglass,ivory,lawn,silver,flag
+思源广场 · 环池与绿带 4960 road,pave,grass,basalt,lotus,tile,brick,lawn
+思源广场 · 喷泉管环与喷头 13280 silver,metal,champagne
+思源广场 · 喷泉水柱 47712 mistjet
+西迁博物馆 · 主馆玻璃及遮阳竖梃 582 nightglass,frame,metal
+西迁博物馆 · 干挂石材 4350 ivory,travertine,ink
+西迁博物馆 · 金属折坡屋面 1216 cap,grey,tile,silver
+西迁博物馆 · 南伸低翼 1806 nightglass,cap,tile,grey,silver,frame,ivory,travertine
+西迁博物馆 · 新门头与玻璃入口 750 ivory,travertine,tile,nightglass,frame,blackbronze,silver,deepglass,bronze,pave,grey
+西迁博物馆 · 华文行楷与英文馆名 7663 newgold
+西迁博物馆 · 前庭与侧梯 524 road,grey,stone,white,silver,tile
+东南足球场 · 矩形人造草皮与标线 1992 frame,turf,pile,chalk
+东南足球场 · 球门与挂网 3776 white,chalk
+东南足球场 · 深绿围网与高杆灯 20668 cage,silver,frame,ivory,blue,metal
+东南足球场 · 南侧草坪与训练网架 11864 drygrass,court,cage,frame,silver
+东南足球场 · 场上训练 7082 white,ivory,ink,skin4,blue
+东南球场 · 西侧篮球场 2452 rubber,court,chalk,white,cap,red
+东南球场 · 东侧网球场 12806 rubber,clay,chalk,white,cage,cap,court
+东南球场 · 路侧停放车辆 3540 grey,nightglass,frame,ink,white,red,silver,metal
+南洋书院 · 东7舍 13406 tile,roof,cap,drygrass,grey,metal,coolglass,white,ivory,deepglass,silver,win,skyglass
+南洋书院 · 东8舍 12818 tile,roof,cap,drygrass,grey,metal,skyglass,white,win,ivory,deepglass,silver,coolglass
+青年教师公寓 · 3号楼错台住宅 50240 grey,roof,cap,tile,terracotta4,deepglass,white,silver,frame,coolglass,ivory,skyglass,win
+彭康书院 · 东18至20舍围合楼群 33194 tile,roof,cap,drygrass,grey,metal,coolglass,white,win,ivory,deepglass,silver,skyglass
+东区宿舍 · 东10东13东15舍 31908 tile,roof,cap,grey,beige,coolglass,white,skyglass,ivory,deepglass,silver,win
+东区配楼 · 东区水房 1212 beige,roof,deepglass,silver,tile,win,shadeglass,cap,metal,lit,grey
+东区配楼 · 东南角低楼 1212 beige,roof,deepglass,silver,tile,lit,shadeglass,cap,metal,win,grey
+主E环廊 · 二层贯通门厅 618 tile,pave,ivory,coolglass,silver,striplight,stone,beige,champagne,frame
+主E环廊 · 一层中庭与轴线铺装 894 pave,stone,grey,ivory,tile,beige,lawn,grass,shade
+主E环廊 · 玉佩形中空平台 23488 tile,rose,cap,silver,frame,stone,pave,grey
+主E环廊 · 主C主D双侧下行阶梯 4656 pave,stone,metal,silver,deepglass,ivory
+主E环廊 · 瑞幸圆弧店面 3309 nightglass,frame,basalt,silver,tile,coolglass,champagne,metal,striplight,blue,ivory
+主E环廊 · 架空通道与花池 1600 striplight,ivory,stone,shade,deepglass,silver,coolglass,grey,lawn
+[('lawn', 42902400), ('lit', 7707642), ('tile', 2349810), ('beige', 2068834), ('grey', 1994216), ('stone', 1427923), ('roof', 1406535), ('road', 1123004), ('brick', 387044), ('water', 283292), ('pave', 228338), ('win', 207893), ('grass', 121925), ('cap', 65958), ('red', 53742), ('frame', 40508), ('deepglass', 34118), ('nightglass', 21875), ('skyglass', 21066), ('drygrass', 19224), ('white', 18915), ('ridge', 17129), ('blue', 16702), ('turf', 13842), ('glass', 13478), ('coolglass', 12980), ('rose', 11866), ('rubber', 10688), ('metal', 8374), ('pile', 8075), ('ivory', 6026), ('slate', 5795), ('court', 5450), ('travertine', 4883), ('soil', 4687), ('shade', 4237), ('cage', 3726), ('silver', 2726), ('ink', 1970), ('basalt', 1654), ('terracotta4', 1451), ('clay', 1407), ('lotus', 1290), ('interior', 1054), ('chalk', 529), ('shadeglass', 524), ('porphyry', 503), ('champagne', 268), ('jasper', 244), ('pool', 233), ('paint', 216), ('bronze', 206), ('hallglass', 204), ('mistjet', 182), ('entrytile', 151), ('sandred', 133), ('gold', 87), ('striplight', 44), ('spray', 38), ('cut', 35), ('skin4', 23), ('leaf7', 22), ('leaf3', 22), ('leaf17', 21), ('leafgold', 21), ('garnet', 15), ('patina', 15), ('cast', 14), ('盛宣怀 / 氧化铸铜', 14), ('blackbronze', 13), ('cyan', 11), ('盛宣怀 / 阴刻深铜', 9), ('flag', 6), ('inscription', 6), ('newgold', 6), ('盛宣怀 / 磨亮棱线', 1), ('staryellow', 0)]
+乔木.283 Chestnut [8.098681449890137, 8.098681449890137, 8.273727416992188] [-32.06364822387695, 80.29613494873047, -0.9687017202377319]
+乔木.284 Chestnut [13.421233177185059, 13.421233177185059, 15.9580078125] [-36.33621597290039, 81.01671600341797, -0.9777089357376099]
+乔木.285 Beech [10.245796203613281, 10.245796203613281, 12.294902801513672] [-31.965593338012695, 79.5081787109375, -0.958852231502533]
+乔木.286 Chestnut [16.881858825683594, 16.881858825683594, 16.783510208129883] [-44.01240921020508, 76.81013488769531, -0.9251266717910767]
+乔木.287 Chestnut [10.064157485961914, 10.064157485961914, 12.577728271484375] [-37.817745208740234, 79.54287719726562, -0.9592859745025635]
+乔木.288 Shrubb [2.2853915691375732, 2.2853915691375732, 2.770557403564453] [-29.0, 2.6500000953674316, 0.0018749999580904841]
+win
+Principled BSDF [('Base Color', 'Color Ramp'), ('Metallic', 0.5799999833106995), ('Roughness', 0.0860000029206276), ('IOR', 1.5)] 
+Color Ramp [('Fac', 'Noise Texture')] [[0.021784693002700806, 0.03930643945932388, 0.044573381543159485, 1.0], [0.034492433071136475, 0.06223519518971443, 0.07057452201843262, 1.0]]
+glass
+Principled BSDF [('Base Color', 'Color Ramp'), ('Metallic', 0.5799999833106995), ('Roughness', 0.0860000029206276), ('IOR', 1.5)] 
+Color Ramp [('Fac', 'Noise Texture')] [[0.048761703073978424, 0.11782128363847733, 0.13215528428554535, 1.0], [0.07720603048801422, 0.18655036389827728, 0.20924586057662964, 1.0]]
+roof
+Principled BSDF [('Base Color', 'Mix (Legacy)'), ('Metallic', 0.0), ('Roughness', 'Image Texture.001'), ('IOR', 1.5)] 
+Color Ramp [('Fac', 'Noise Texture')] [[0.16078349947929382, 0.15001894533634186, 0.12970389425754547, 1.0], [0.25457385182380676, 0.23753000795841217, 0.20536449551582336, 1.0]]
+Mix (Legacy) [('Fac', 0.4699999988079071), ('Color1', 'Brick Texture'), ('Color2', 'Image Texture')] 
+tile
+Principled BSDF [('Base Color', 'Mix (Legacy).001'), ('Metallic', 0.0), ('Roughness', 'Image Texture.001'), ('IOR', 1.5)] 
+Color Ramp [('Fac', 'Noise Texture')] [[0.4126743972301483, 0.37252897024154663, 0.34284764528274536, 1.0], [0.6534011363983154, 0.5898375511169434, 0.5428420901298523, 1.0]]
+Mix (Legacy) [('Fac', 1.0), ('Color1', 'Image Texture'), ('Color2', [4.199999809265137, 4.449999809265137, 4.800000190734863, 1.0])] 
+Mix (Legacy).001 [('Fac', 0.20999999344348907), ('Color1', 'Brick Texture'), ('Color2', 'Mix (Legacy)')] 
+soil
+Principled BSDF [('Base Color', 'Mix (Legacy)'), ('Metallic', 0.0), ('Roughness', 0.6600000262260437), ('IOR', 1.5)] 
+Color Ramp [('Fac', 'Noise Texture')] [[0.04300735518336296, 0.05863064527511597, 0.006958999205380678, 1.0], [0.32722988724708557, 0.44610273838043213, 0.052948907017707825, 1.0]]
+Mix (Legacy) [('Fac', 0.6600000262260437), ('Color1', 'Color Ramp'), ('Color2', 'Image Texture')] 
+plane_leaves
+Principled BSDF [('Base Color', 'Mix (Legacy).001'), ('Metallic', 0.0), ('Roughness', 0.6000000238418579), ('IOR', 1.5)] 
+Color Ramp [('Fac', 'Object Info')] [[0.6600000262260437, 0.8100000023841858, 0.6299999952316284, 1.0], [1.4600000381469727, 1.2400000095367432, 0.8899999856948853, 1.0]]
+Mix (Legacy) [('Fac', 1.0), ('Color1', 'Mix'), ('Color2', 'Color Ramp')] 
+Mix (Legacy).001 [('Fac', 1.0), ('Color1', 'Mix (Legacy)'), ('Color2', [1.409999966621399, 1.3200000524520874, 1.4199999570846558, 1.0])] 
+leaf1
+Principled BSDF [('Base Color', [0.08241420239210129, 0.11926401406526566, 0.017936432734131813, 1.0]), ('Metallic', 0.0), ('Roughness', 0.6600000262260437), ('IOR', 1.5)] 
+alder_leaves_0
+Principled BSDF [('Base Color', 'Mix (Legacy).001'), ('Metallic', 0.0), ('Roughness', 0.7200000286102295), ('IOR', 1.5)] 
+Color Ramp [('Fac', 'Object Info')] [[0.6600000262260437, 0.8100000023841858, 0.6299999952316284, 1.0], [1.4600000381469727, 1.2400000095367432, 0.8899999856948853, 1.0]]
+Mix (Legacy) [('Fac', 1.0), ('Color1', 'Mix'), ('Color2', 'Color Ramp')] 
+Mix (Legacy).001 [('Fac', 1.0), ('Color1', 'Mix (Legacy)'), ('Color2', [1.409999966621399, 1.3200000524520874, 1.4199999570846558, 1.0])] 

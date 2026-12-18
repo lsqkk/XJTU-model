@@ -1,0 +1,18 @@
+packed 84 missing [] frames 432
+
+盛宣怀 · 木椅铜铸与布鞋 5596
+
+盛宣怀 · 双层长袍与膝部衣褶 3308
+
+盛宣怀 · 立领对襟与宽袖 17056
+
+盛宣怀 · 翻页典籍与双手 23600
+
+盛宣怀 · 面部与耳廓 21088
+
+preserved meshes 72 OK
+
+Blender 4.5.3 LTS (hash 67807e1800cc built 2025-09-09 01:33:33)
+Read blend: "xingqing-campus.blend"
+
+Blender quit

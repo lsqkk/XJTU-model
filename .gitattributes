@@ -1,0 +1,24 @@
+* text=auto
+
+# Binary model, image and media files
+*.blend binary
+*.glb binary
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.webp binary
+*.exr binary
+*.mp4 binary
+*.mov binary
+*.wav binary
+*.bin binary
+*.dat binary
+*.ply binary
+
+# Windows scripts
+*.ps1 text eol=crlf
+
+# Optional Git LFS setup (see docs/large-files.md). Uncomment only if you
+# decide to version the large model files in Git LFS.
+# *.blend filter=lfs diff=lfs merge=lfs -text
+# *.glb filter=lfs diff=lfs merge=lfs -text
