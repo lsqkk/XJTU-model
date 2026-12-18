@@ -34,7 +34,7 @@ The source `.glb` files and texture maps under the asset directories are also tr
 
 Current main-file checksums:
 
-- `xingqing-campus.blend` — SHA-256 `88DE92511185A48B942B3243EC030FD29144791696D35AFFE83ACDC9644B5A4E`
+- `xingqing-campus.blend` — SHA-256 `278248B3ADDEBE46030BAC7F5774EF859AB5000A461B118AA17A7E2F996E313B`
 - `xingqing-campus.glb` — SHA-256 `6FD2FD22D644F556ABA45BC58A5C0A3A9B8DC65370F268B09EFD86F6D7B19A4C`
 
 ## Recommended publication workflow
