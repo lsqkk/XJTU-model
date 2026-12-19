@@ -10,15 +10,15 @@ from film_score import score
 work = Path("engineering/film-work")
 film = Path("gallery/film")
 archive = Path("archive/film-frames")
-frames = archive / "solid"
+frames = archive / "solid-v2"
 frames.mkdir(exist_ok=True, parents=True)
 cut = json.loads((film / "motion-cut.json").read_text("utf8"))
 count = sum(q["frames"] for q in cut)
 fps = 24
-assert count == 1980
+assert count > 0 and cut[-1]["start"] + cut[-1]["frames"] == count + 1
 for k in range(1, count + 1):
     dest = frames / f"{k:04}.png"
-    source = work / "solid" / dest.name
+    source = work / "solid-v2" / dest.name
     if source.is_file():
         shutil.copyfile(source, dest)
     if not dest.is_file() or dest.stat().st_size < 1024:
@@ -26,27 +26,34 @@ for k in range(1, count + 1):
 shutil.copyfile(film / "motion-cut.json", frames / "index.json")
 work.mkdir(exist_ok=True, parents=True)
 music = work / "music.wav"
-if not music.exists():
-    score(
-        music,
-        count / fps + 4,
-        [
-            (q["start"] - 1) / fps
-            for q in cut
-            if q["name"]
-            in [
-                "north",
-                "west",
-                "front",
-                "science",
-                "atrium",
-                "court",
-                "passage",
-                "hill",
-                "south",
-            ]
-        ],
-    )
+score(
+    music,
+    count / fps + 4,
+    [
+        (q["start"] - 1) / fps
+        for q in cut
+        if q["name"]
+        in [
+            "roofline",
+            "libturn",
+            "teach3",
+            "steps",
+            "lift",
+            "ringdrop",
+            "cdwest",
+            "skyexit",
+            "north",
+            "west",
+            "front",
+            "science",
+            "atrium",
+            "court",
+            "passage",
+            "hill",
+            "south",
+        ]
+    ],
+)
 with wave.open(str(music)) as snd:
     assert snd.getnframes() / snd.getframerate() == count / fps + 4
 end = archive / "end.png"
@@ -110,7 +117,7 @@ while True:
     ok, im = cap.read()
     if not ok:
         break
-    if ok_frames < count and im.std() < 2:
+    if ok_frames < count and cv2.meanStdDev(cv2.cvtColor(im, cv2.COLOR_BGR2GRAY))[1].item() < 2:
         raise RuntimeError(f"Blank frame {ok_frames + 1}")
     ok_frames += 1
 assert ok_frames == count + 96

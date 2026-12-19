@@ -2,7 +2,7 @@
 
 ## Blender 实体运镜样片
 
-本地打开 [分镜审看页](review.html) 或 `xingqing-solid.mp4`。对应相机工程是 `xingqing-motion.blend`。25 个镜头共 1,980 帧，24 fps，另有 4 秒片尾。主楼群环绕从 00:53 开始，顶部穿越从 00:58 到 01:08。使用固定镜头焦距和逐帧相机变换。人物没有绑定动作，地面镜头用于检查沿路运动与近景视差。白模预览按各镜头范围隐藏部分远景和窗格细节。
+本地打开 [分镜审看页](review.html) 或 `xingqing-solid.mp4`。对应相机工程是 `xingqing-motion.blend`。新版共 49 镜，3,924 帧，24 fps，加 4 秒片尾共 02:47.5。南馆从 00:31 开始，教三楼规划示意从 00:54.5 开始，主楼 E 穿越从 01:59.5 开始。详见[交接文档与全片时间码](../../docs/film-handoff.md)。使用固定镜头焦距和逐帧相机变换。人物没有绑定动作，地面镜头用于检查沿路运动与近景视差。白模预览按各镜头范围隐藏部分远景和窗格细节。
 
 从项目根目录重渲样片，在现有相机工程上运行以下命令。更新轨迹时先从主文件用 motion.py 的 `-- 1920 16 save` 生成新的独立相机工程，同步 cut.json 与分镜页。
 
@@ -11,13 +11,13 @@
 .\.venv\Scripts\python.exe -B engineering/scripts/solid-edit.py
 ```
 
-图片归档位于本地 `archive/film-frames/`。solid 是白模全帧，按 Blender 帧号从 0001 起排。first-cut 是首版成片解码后的选帧，从 0000 起排，无法恢复原始未裁切画面。cycles 和 scout 分别保留本机试渲与机位检查图。查看 [GPU 重渲说明](motion.md) 了解云端版本。
+图片归档位于本地 `archive/film-frames/`。solid-v2 是新版白模全帧，solid 是上一版全帧，按 Blender 帧号从 0001 起排。first-cut 是首版成片解码后的选帧，从 0000 起排，无法恢复原始未裁切画面。cycles 和 scout 分别保留本机试渲与机位检查图。查看 [GPU 重渲说明](motion.md) 了解云端版本。
 
 ## 早期剪辑版
 
 本地成片为 `gallery/film/xingqing.mp4`。宽银幕 1280 × 544，24 fps，H.264 与双声道 AAC。MP4 和中间帧不进入 Git。片尾显示 github.com/lsqkk/XJTU-model。视频只用模型渲染和程序合成的音乐，航拍用于核对场地。
 
-## 更新影片
+## 复现早期剪辑版（不用于新版）
 
 在仓库根目录使用 Windows PowerShell 和现有虚拟环境。依赖 Blender 4.5.3、OpenCV、NumPy、Pillow、imageio-ffmpeg 和 Consolas 字体。
 

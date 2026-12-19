@@ -327,8 +327,297 @@ shots = [
 ]
 
 
+# The up vector of a true nadir view is defined by the yaw, never by a
+# nearly vertical look-at vector. Pitch is measured from the horizon.
+from mathutils import Quaternion
+
+
+def rig(path, yaw, pitch, bank=lambda u: 0):
+    def run(t):
+        u = ease(t)
+        a = path(u)
+        q = Quaternion((0, 0, 1), radians(yaw(u))) @ Quaternion(
+            (1, 0, 0), radians(90 + pitch(u))
+        )
+        return a, q @ Quaternion((0, 0, 1), radians(bank(u)))
+
+    return run
+
+
+def ramp(t):
+    t = min(1, max(0, t))
+    return t * t * (3 - 2 * t)
+
+
+def cd(side):
+    # Landings at y=-311.576 and -313.276. Track the inner balustrade.
+    def run(t):
+        u = ease(t) if side < 0 else 1 - ease(t)
+        d = -2 + 19 * u
+        h = (
+            9.36
+            - 5.41 * (min(6.336, max(0, d)) + min(6.336, max(0, d - 8.036))) / 12.672
+        )
+        a = Vector(
+            (
+                side * (11.35 + 1.65 * sin(pi * u)),
+                -305.24 - d,
+                h + 1.18 + 0.44 * abs(2 * u - 1),
+            )
+        )
+        if side < 0:
+            return a, a + Vector(
+                (1.8 * sin(pi * u), -9, -3.7 + 4 * ramp((u - 0.55) / 0.45))
+            )
+        return a, a + Vector(
+            (-4 * ramp((0.5 - u) / 0.5), 9, 3.1 + 3.2 * ramp((0.45 - u) / 0.45))
+        )
+
+    return run
+
+
+def south_turn(t):
+    # Reverse from the east roof corner, tracing a quarter-circle around the stacks.
+    u = ease(t)
+    theta = radians(8 - 94 * u)
+    a = Vector((62 * cos(theta), -3 + 62 * sin(theta), 59 - 34 * u))
+    return a, Vector((0, -6, 23 - 2 * u))
+
+
+def ring_dive(t):
+    u = ease(t)
+    a = Vector((0.4 + 2 * sin(pi * u), -286 + 10 * u, 88 - 69 * u))
+    # Rotate out of a plumb view, facing north into the inner court.
+    q = Quaternion((1, 0, 0), radians(68 * ramp((u - 0.31) / 0.69)))
+    return a, q
+
+
+original = {q[0]: q for q in shots}
+new = [
+    (
+        "axis",
+        4,
+        32,
+        540,
+        rig(
+            lambda u: (7 - 14 * u, 264 - 174 * u, 330 - 122 * u),
+            lambda u: 0,
+            lambda u: -90,
+        ),
+    ),
+    (
+        "roofline",
+        3.5,
+        30,
+        410,
+        rig(
+            lambda u: (-54 + 100 * u, 5 - 14 * u, 158 - 35 * u),
+            lambda u: 90 * (1 - ramp(u)),
+            lambda u: -90,
+        ),
+    ),
+    (
+        "letters",
+        3,
+        24,
+        115,
+        track(
+            (-8, -52, 8.5),
+            (-2, -48, 11.5),
+            (8, -47, 14.5),
+            (-3, -38.7, 12.1),
+            (4, -38.7, 13.3),
+        ),
+    ),
+    (
+        "stacks",
+        4,
+        20,
+        270,
+        rig(
+            lambda u: (4 * sin(pi * u), -43 + 35 * u, 16 + 48 * u),
+            lambda u: 0,
+            lambda u: 34 - 82 * ramp(u),
+        ),
+    ),
+    ("libturn", 6, 29, 335, south_turn),
+    (
+        "reverse",
+        3,
+        24,
+        370,
+        rig(
+            lambda u: (-4 + 9 * u, -6 - 46 * u, 54 + 17 * u),
+            lambda u: 180,
+            lambda u: -70 + 54 * ramp(u),
+        ),
+    ),
+    (
+        "cross",
+        3,
+        19,
+        165,
+        track(
+            (-26, -154.8, 5.38),
+            (-1, -154.1, 5.04),
+            (23, -152.2, 5.9),
+            (-4, -153.4, 6.1),
+            (44, -153.4, 6.3),
+        ),
+    ),
+    (
+        "steps",
+        4,
+        19,
+        190,
+        rig(
+            lambda u: (
+                -1.7 + 3.4 * u,
+                -119 - 52 * u,
+                5.37 + 4.83 * ramp((u - 0.06) / 0.52) + 1.1 * u,
+            ),
+            lambda u: 180,
+            lambda u: 9 - 13 * sin(pi * u) + 13 * ramp((u - 0.64) / 0.36),
+        ),
+    ),
+    (
+        "spine",
+        3,
+        30,
+        410,
+        rig(lambda u: (0, -125 - 97 * u, 177 - 66 * u), lambda u: 180, lambda u: -90),
+    ),
+    (
+        "lift",
+        4,
+        19,
+        355,
+        rig(
+            lambda u: (-3 + 5 * u, -213 - 7 * u, 11.8 + 68.4 * u),
+            lambda u: 180,
+            lambda u: 65 - 73 * ramp(u),
+        ),
+    ),
+    ("crown", 4, 27, 390, arc((0, -239), (59, 48), (10, 103), (111, 83), (73, 76))),
+    ("ringdrop", 4, 21, 300, ring_dive),
+    ("cdwest", 3, 20, 132, cd(-1)),
+    ("cdeast", 3, 20, 173, cd(1)),
+    (
+        "colonnade",
+        3,
+        19,
+        115,
+        track(
+            (21, -255, 5.7),
+            (0, -255, 5.48),
+            (-21, -255, 6.15),
+            (1, -255, 6.2),
+            (-41, -255, 6.4),
+        ),
+    ),
+    (
+        "tracktop",
+        3,
+        22,
+        480,
+        rig(lambda u: (108 + 101 * u, -46, 371 - 32 * u), lambda u: 0, lambda u: -90),
+    ),
+    (
+        "skyexit",
+        4,
+        30,
+        560,
+        rig(
+            lambda u: (-4 + 8 * u, -606 + 82 * u, 23 + 194 * u),
+            lambda u: 0,
+            lambda u: -12 - 65 * ramp(u),
+        ),
+    ),
+]
+new.extend(
+    [
+        (
+            "eastwing",
+            2.5,
+            22,
+            155,
+            track(
+                (149, 343, -2.6),
+                (153, 342, -2.35),
+                (158, 343, -2.1),
+                (164, 354, 0.08),
+                (167, 353, 1),
+            ),
+        ),
+        (
+            "teach3",
+            4,
+            26,
+            280,
+            arc((-106, -91), (88, 72), (-57, -4), (79, 50), (13, 12)),
+        ),
+        (
+            "fold",
+            3,
+            19,
+            125,
+            track(
+                (-53, -111, 8),
+                (-57, -95, 5.7),
+                (-56, -78, 9),
+                (-75, -100, 10),
+                (-75, -87, 11),
+            ),
+        ),
+        (
+            "teach1",
+            3.5,
+            25,
+            260,
+            arc((110, 45), (94, 72), (166, 223), (88, 59), (11, 13)),
+        ),
+        (
+            "academy",
+            2.5,
+            21,
+            125,
+            track(
+                (-244, -454, 94),
+                (-263, -456, 80),
+                (-289, -457, 67),
+                (-284, -490, 10.35),
+            ),
+        ),
+        (
+            "compass",
+            2,
+            32,
+            98,
+            track((24, -97, 6.7), (24, -94, 6.36), (24, -92, 6.1), (35, -89, 6)),
+        ),
+        (
+            "fire",
+            2,
+            35,
+            95,
+            track(
+                (-37, -77.5, 5.69),
+                (-33, -77.5, 5.69),
+                (-30, -77.5, 6.4),
+                (-38, -95, 6.4),
+            ),
+        ),
+    ]
+)
+original.update({q[0]: q for q in new})
+order = """axis water north eastwing math west east bridge front lobby roofline letters stacks libturn library reverse teach3 fold engineering teach1 science tracktop stone wutong kangqiao atrium southeast paper fire compass print cross steps spine court lift crown passage ringdrop colonnade cdwest cdeast hill field academy museum hall south skyexit"""
+shots = [original[k] for k in order.split()]
+
+
 def pose(fn, i, n):
     a, t = fn(i / (n - 1))
+    if isinstance(t, Quaternion):
+        return Vector(a), t
     return Vector(a), (Vector(t) - Vector(a)).to_track_quat("-Z", "Y")
 
 

@@ -31,7 +31,7 @@ s.view_settings.view_transform = "Standard"
 s.view_settings.look = "None"
 s.view_settings.exposure = 0
 s.world.color = (0.14, 0.185, 0.24)
-root = Path("engineering/film-work/solid")
+root = Path("engineering/film-work/solid-v2")
 root.mkdir(exist_ok=True, parents=True)
 args = sys.argv[sys.argv.index("--") + 1 :]
 cut = json.loads(Path("gallery/film/motion-cut.json").read_text())

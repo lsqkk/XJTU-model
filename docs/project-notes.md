@@ -117,3 +117,7 @@ X4 默认相机为 X3 · Pool，朝向腾飞塔。主楼 E、钱学森像、图�
 - [docs](./) 收录生产与复核记录、H2 质感与摄影测量、PR 照片真实感复核和大文件策略。本地 Python 环境 `.venv`、`.python` 保留原位，不纳入版本控制。
 
 路网、建筑轮廓及水域包含 [© OpenStreetMap contributors](https://www.openstreetmap.org/copyright) 数据，遵循 [ODbL 1.0](https://opendatacommons.org/licenses/odbl/1-0/)。[原始地图](../engineering/maps/area.osm) 与 [转换脚本](../engineering/scripts/geo.py) 已随项目保留。航拍、全景、题字及沙盘照片由用户提供。
+
+## 展示片 V2 运镜审看
+
+独立时间轴由 25 镜扩为 49 镜，共 3,924 帧。补南馆、教三楼规划示意、教一楼、东一东二、文治书院、四大发明、天桥、主 E 和主 C/D 双梯等视角。主文件未改。下一步审看近景遮挡和运动速度，再做 Cycles 试帧。详见[运镜交接](film-handoff.md)。

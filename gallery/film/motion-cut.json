@@ -1,152 +1,296 @@
 [
   {
-    "name": "water",
+    "name": "axis",
     "start": 1,
+    "frames": 96,
+    "lens": 32
+  },
+  {
+    "name": "water",
+    "start": 97,
     "frames": 96,
     "lens": 18
   },
   {
     "name": "north",
-    "start": 97,
+    "start": 193,
     "frames": 72,
     "lens": 32
   },
   {
+    "name": "eastwing",
+    "start": 265,
+    "frames": 60,
+    "lens": 22
+  },
+  {
     "name": "math",
-    "start": 169,
+    "start": 325,
     "frames": 60,
     "lens": 48
   },
   {
     "name": "west",
-    "start": 229,
+    "start": 385,
     "frames": 72,
     "lens": 32
   },
   {
     "name": "east",
-    "start": 301,
+    "start": 457,
     "frames": 72,
     "lens": 29
   },
   {
     "name": "bridge",
-    "start": 373,
+    "start": 529,
     "frames": 72,
     "lens": 29
   },
   {
     "name": "front",
-    "start": 445,
+    "start": 601,
     "frames": 72,
     "lens": 30
   },
   {
     "name": "lobby",
-    "start": 517,
+    "start": 673,
     "frames": 72,
     "lens": 18
   },
   {
+    "name": "roofline",
+    "start": 745,
+    "frames": 84,
+    "lens": 30
+  },
+  {
+    "name": "letters",
+    "start": 829,
+    "frames": 72,
+    "lens": 24
+  },
+  {
+    "name": "stacks",
+    "start": 901,
+    "frames": 96,
+    "lens": 20
+  },
+  {
+    "name": "libturn",
+    "start": 997,
+    "frames": 144,
+    "lens": 29
+  },
+  {
     "name": "library",
-    "start": 589,
+    "start": 1141,
     "frames": 96,
     "lens": 31
   },
   {
+    "name": "reverse",
+    "start": 1237,
+    "frames": 72,
+    "lens": 24
+  },
+  {
+    "name": "teach3",
+    "start": 1309,
+    "frames": 96,
+    "lens": 26
+  },
+  {
+    "name": "fold",
+    "start": 1405,
+    "frames": 72,
+    "lens": 19
+  },
+  {
     "name": "engineering",
-    "start": 685,
+    "start": 1477,
     "frames": 72,
     "lens": 23
   },
   {
+    "name": "teach1",
+    "start": 1549,
+    "frames": 84,
+    "lens": 25
+  },
+  {
     "name": "science",
-    "start": 757,
+    "start": 1633,
     "frames": 96,
     "lens": 33
   },
   {
+    "name": "tracktop",
+    "start": 1729,
+    "frames": 72,
+    "lens": 22
+  },
+  {
     "name": "stone",
-    "start": 853,
+    "start": 1801,
     "frames": 48,
     "lens": 21
   },
   {
     "name": "wutong",
-    "start": 901,
+    "start": 1849,
     "frames": 60,
     "lens": 24
   },
   {
     "name": "kangqiao",
-    "start": 961,
+    "start": 1909,
     "frames": 60,
     "lens": 28
   },
   {
     "name": "atrium",
-    "start": 1021,
+    "start": 1969,
     "frames": 96,
     "lens": 19
   },
   {
     "name": "southeast",
-    "start": 1117,
+    "start": 2065,
     "frames": 60,
     "lens": 25
   },
   {
     "name": "paper",
-    "start": 1177,
+    "start": 2125,
     "frames": 48,
     "lens": 36
   },
   {
+    "name": "fire",
+    "start": 2173,
+    "frames": 48,
+    "lens": 35
+  },
+  {
+    "name": "compass",
+    "start": 2221,
+    "frames": 48,
+    "lens": 32
+  },
+  {
     "name": "print",
-    "start": 1225,
+    "start": 2269,
     "frames": 48,
     "lens": 30
   },
   {
+    "name": "cross",
+    "start": 2317,
+    "frames": 72,
+    "lens": 19
+  },
+  {
+    "name": "steps",
+    "start": 2389,
+    "frames": 96,
+    "lens": 19
+  },
+  {
+    "name": "spine",
+    "start": 2485,
+    "frames": 72,
+    "lens": 30
+  },
+  {
     "name": "court",
-    "start": 1273,
+    "start": 2557,
     "frames": 120,
     "lens": 22
   },
   {
+    "name": "lift",
+    "start": 2677,
+    "frames": 96,
+    "lens": 19
+  },
+  {
+    "name": "crown",
+    "start": 2773,
+    "frames": 96,
+    "lens": 27
+  },
+  {
     "name": "passage",
-    "start": 1393,
+    "start": 2869,
     "frames": 240,
     "lens": 23
   },
   {
+    "name": "ringdrop",
+    "start": 3109,
+    "frames": 96,
+    "lens": 21
+  },
+  {
+    "name": "colonnade",
+    "start": 3205,
+    "frames": 72,
+    "lens": 19
+  },
+  {
+    "name": "cdwest",
+    "start": 3277,
+    "frames": 72,
+    "lens": 20
+  },
+  {
+    "name": "cdeast",
+    "start": 3349,
+    "frames": 72,
+    "lens": 20
+  },
+  {
     "name": "hill",
-    "start": 1633,
+    "start": 3421,
     "frames": 60,
     "lens": 31
   },
   {
     "name": "field",
-    "start": 1693,
+    "start": 3481,
     "frames": 72,
     "lens": 30
   },
   {
+    "name": "academy",
+    "start": 3553,
+    "frames": 60,
+    "lens": 21
+  },
+  {
     "name": "museum",
-    "start": 1765,
+    "start": 3613,
     "frames": 48,
     "lens": 26
   },
   {
     "name": "hall",
-    "start": 1813,
+    "start": 3661,
     "frames": 72,
     "lens": 34
   },
   {
     "name": "south",
-    "start": 1885,
+    "start": 3733,
     "frames": 96,
     "lens": 32
+  },
+  {
+    "name": "skyexit",
+    "start": 3829,
+    "frames": 96,
+    "lens": 30
   }
 ]
