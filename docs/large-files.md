@@ -21,9 +21,9 @@ The following large files stay in the working directory but are excluded from Gi
 
 | Path | Size | Handling |
 | --- | ---: | --- |
-| `xingqing-campus.blend` | 213.3 MB | GitHub Release asset |
-| `xingqing-campus.glb` | 1.1 GB | GitHub Release asset |
-| `archive/historical-projects/*.blend` | 1.9 GB (13 files) | historical snapshots; optional archive release |
+| `xingqing-campus.blend` | 260.1 MiB | GitHub Release v0.1.1 |
+| `xingqing-campus.glb` | 1.1 GB | GitHub Release v0.1.0 |
+| `archive/historical-projects/*.blend` | 2.72 GiB (17 files) | historical snapshots; optional archive release |
 | `videos/raw/` | about 25.7 GB | local source footage / external archive |
 | `videos/photos/panoramas/` | 267.5 MB | local source panoramas / external archive |
 | `.venv/`, `.python/` | about 1.1 GB | local Python environment |
@@ -32,9 +32,9 @@ Small CC0 asset libraries remain tracked, including `assets/people/people.blend`
 `assets/trees/extra.blend`, `assets/trees/willow.blend` and `assets/trees/polyhaven/shrub_02/shrub_02_1k.blend`.
 The source `.glb` files and texture maps under the asset directories are also tracked.
 
-Current main-file checksums:
+Release checksums for the v0.1.1 Blender project and the previous v0.1.0 GLB export.
 
-- `xingqing-campus.blend` — SHA-256 `278248B3ADDEBE46030BAC7F5774EF859AB5000A461B118AA17A7E2F996E313B`
+- `xingqing-campus.blend` — SHA-256 `ADAF5DCB05CF8C017B9C5BD2F18777F0DC565CC1022E182A8CA2C29DFAF41339`
 - `xingqing-campus.glb` — SHA-256 `6FD2FD22D644F556ABA45BC58A5C0A3A9B8DC65370F268B09EFD86F6D7B19A4C`
 
 ## Recommended publication workflow

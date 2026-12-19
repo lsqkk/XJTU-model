@@ -28,7 +28,7 @@
   </a>
 </p>
 
-当前 **X5** 版本基于 Blender 4.5.3 LTS，171 张贴图全部打包在一个 `.blend` 里——39 个机位、原始 432 帧相机时间轴，以及一座可以步行、航拍、任意角度渲染的校园。
+当前 **X5** 版本基于 Blender 4.5.3 LTS，257 张贴图全部打包在一个 `.blend` 里——39 个 X5 机位、原始 432 帧相机时间轴，以及一座可以步行、航拍、任意角度渲染的校园。
 
 ## 目录
 
@@ -43,10 +43,10 @@
 
 ## 项目亮点
 
-- **一个文件，打开即看** — `xingqing-campus.blend` 自带全部 171 张贴图，无需脚本、插件或外部库；另提供 `.glb`，可用于网页与实时展示。
+- **一个文件，打开即看** — `xingqing-campus.blend` 自带全部 257 张贴图，无需脚本、插件或外部库；另提供 `.glb`，可用于网页与实时展示。
 - **熟悉的地标，逐处细化** — 钱学森图书馆的钟楼与退台、主楼 E 的挑空顶层、逸夫科学馆的玻璃中庭、西迁博物馆、北门/南门/东南门、腾飞塔、四大发明广场以及东西花园。
 - **有生活气的校园** — 行人、共享单车、停放的车辆、食堂档口、图书馆里的读者与书刊，还有台阶磨损、墙面雨痕与屋顶补漏，让场景真正活起来。
-- **像电影一样看校园** — 39 个机位覆盖航拍、街景与室内，保留原始 432 帧相机时间轴；图库另有 32 张 X5 成片，以及 32 个机位与实拍并排的 X4 对照图集。
+- **像电影一样看校园** — 39 个 X5 机位覆盖航拍、街景与室内，保留原始 432 帧相机时间轴；图库另有 32 张 X5 成片，以及 32 个机位与实拍并排的 X4 对照图集。
 - **细节都有依据** — 航拍与地面照片、OpenStreetMap 的建筑轮廓和道路、CC0 植被与人物，以及局部 COLMAP 与照片投影；参考素材按场景归档。
 - **开放，可自由扩展** — 脚本 MIT，模型与文档 CC BY 4.0，通用资产为 CC0；建模脚本、核验记录和图库都在仓库里，方便在此基础上继续完善。
 
@@ -66,7 +66,7 @@
 
 ## 快速开始
 
-1. 从 [Releases](https://github.com/lsqkk/XJTU-model/releases/latest) 下载 `xingqing-campus.blend`；如需网页或实时查看，再下载 `xingqing-campus.glb`，一起放到仓库根目录。
+1. 下载 v0.1.1 的 [xingqing-campus.blend](https://github.com/lsqkk/XJTU-model/releases/download/v0.1.1/xingqing-campus.blend) 并放到仓库根目录。网页和实时展示仍使用 v0.1.0 的 [xingqing-campus.glb](https://github.com/lsqkk/XJTU-model/releases/download/v0.1.0/xingqing-campus.glb)。
 2. 用 Blender 4.5.3 LTS 打开 `xingqing-campus.blend`。贴图已打包，无需运行脚本。场景单位为米，北向为 +Y。
 3. 网页、游戏或实时查看器使用 `xingqing-campus.glb`。
 4. 回看历史版本时，打开 `archive/historical-projects/` 下对应阶段的 `.blend`。

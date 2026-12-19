@@ -8,7 +8,16 @@
 
 [早期分区导览，供定位](../gallery/review/zone-guide.jpg)
 
-## 当前版本 · X5 地标建筑、雕塑与使用痕迹
+## v0.1.1 · 新增与细化场景
+
+- 梧桐苑东门细化了并排的扶梯和步梯、玻璃门厅、树阵，以及西十一舍南墙和彭康楼内院停车区。
+- 康桥苑修正了东侧折角与凹廊，细化了沿街商铺、中庭扶梯和三层南北餐区。
+- 图书馆北馆细化了半层楼梯、侧廊、浮雕墙、五跨外窗和四机三通道闸机。
+- 东南门细化了双面取餐架、闸机、北侧弧楼与南楼入口。
+- 东一、东二细化了青砖立面、窗框、错缝铺装、棕榈步道和学院立石。
+- 其他细化包括文治书院门廊与题字、教一北台火箭与天线、西二西南石坊和“西迁之履”。
+
+## 历史版本 · X5 地标建筑、雕塑与使用痕迹
 
 从根目录主文件续改，默认相机为 `X5 · YifuAir`。已重新打开核验，X5 有 39 个机位，全场景 171 张贴图已打包。[核验记录](../engineering/verification/x5.json) · [X4 备份](../archive/historical-projects/xingqing-campus_x4-final.blend)
 
@@ -18,11 +27,19 @@
 - 细化逸夫科学馆尖角与屋面污迹、教一楼网信中心、数学楼中一楼门廊和康桥苑东西立面。康桥苑西侧招牌改为逐字立体建模，北馆门厅补了闸机、服务台、书刊和读者。
 - 补建东南门和逸夫工程馆东北圆厅。校门沿用项目毛体字样，工程馆铜字用华文行楷近似，补了幕墙分缝、雨篷挂灰、字下雨痕和错落停放的自行车。
 
+### X5 工程馆与东南门复核
+
+[四机位实拍与前后对照](../gallery/review/x5-entrances/README.md) · [修改前原件](../archive/historical-projects/xingqing-campus-x5-before-entrances.blend) · [重开核验](../engineering/verification/x5.json)
+
+- 原件 SHA-256 为 `278248B3ADDEBE46030BAC7F5774EF859AB5000A461B118AA17A7E2F996E313B`。本地入口仍为根目录 `xingqing-campus.blend`，GLB 与已发布文件未同步。原有 `gallery/x5/` 为此前的 32 张图，本轮 East 以新对照为准。
+- 调整铜字比例、门玻璃和弧幕墙反射、雨篷包板与檐底补光，校正 20 辆两轮车，减少北翼遮挡。东南门调整四字间距、停放车辆和棚后树冠。
+- Blender 4.5.3 LTS 重开核验通过。39 个 X5 机位的位置、焦距、画幅比与原记录一致，默认 YifuAir，1–432 帧。171 张贴图全部打包，外部库和空 X5 网格均为零。40 个轮位复测嵌入铺装约 0.4 mm。
+
 ### 下轮优先复核
 
-最后一轮只做了文件校验，未完成渲染复核。机位名均带 `X5 · ` 前缀。
+工程馆和东南门四机位已复核。机位名均带 `X5 · ` 前缀。
 
-1. 先看工程馆 `EEntrance`、`Engineering`、`ENorth` 和东南门 `East`。对照 `videos/photos/yifu-engineering` 与 `videos/photos/southeast-gate`、`videos/photos/math-building`、`videos/photos/kangqiao-canteen` 等场景目录，检查字形、玻璃反射、檐下明暗、自行车接地及树木遮挡。
+1. 工程馆待补北翼窗格与雨眉进深、门厅透视及冬季倒影。东南门待核精确落位与题字原稿。数学楼和康桥苑参考分别位于 `videos/photos/math-building/`、`videos/photos/kangqiao-canteen/`。
 2. 近看四大发明基座风化与草坪高差、康桥苑西侧 `WestFood` 字距和比例、数学楼 `Math` 门廊进深与磨损、北馆 `Inside` 人物和家具是否穿插。
 3. 用多角度航拍交叉核对东南门落位、科学馆与教一楼的屋顶轮廓。彭康像暂按西花园西侧朝东放置，朝向待确认。
 
@@ -80,6 +97,6 @@ X4 默认相机为 X3 · Pool，朝向腾飞塔。主楼 E、钱学森像、图�
 - [engineering](../engineering/) 包含建模参考、脚本、网格数据、地图、历史核验与素材索引。技术说明见 [制作与复核](production-and-review.md)。
 - [archive](../archive/) 保存历史工程、历史脚本与原始说明。旧的测试图、日志、抽帧、视频制作中间素材与重复工程已在 2026-12-18 清理中移除，详见 [archive 说明](../archive/README.md)。需要回看铜像修改前的状态，打开 [铜像前备份](../archive/historical-projects/xingqing-campus_before-statue.blend)。
 - [assets](../assets/) 保留三组 CC0 资源和授权信息：[材质](../assets/surfaces/README.md) · [树木](../assets/trees/README.md) · [人物](../assets/people/SOURCES.md)。
-- [docs]() 收录生产与复核记录、H2 质感与摄影测量、PR 照片真实感复核和大文件策略。本地 Python 环境 `.venv`、`.python` 保留原位，不纳入版本控制。
+- [docs](./) 收录生产与复核记录、H2 质感与摄影测量、PR 照片真实感复核和大文件策略。本地 Python 环境 `.venv`、`.python` 保留原位，不纳入版本控制。
 
 路网、建筑轮廓及水域包含 [© OpenStreetMap contributors](https://www.openstreetmap.org/copyright) 数据，遵循 [ODbL 1.0](https://opendatacommons.org/licenses/odbl/1-0/)。[原始地图](../engineering/maps/area.osm) 与 [转换脚本](../engineering/scripts/geo.py) 已随项目保留。航拍、全景、题字及沙盘照片由用户提供。

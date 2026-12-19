@@ -1,0 +1,37 @@
+{
+  "objects": 1166,
+  "packed": 257,
+  "cameras": 109,
+  "active": "X5 · YifuAir",
+  "frames": [
+    1,
+    432
+  ],
+  "libraries": 0,
+  "samples": 42,
+  "hits": [],
+  "atrium_kiosk_intersections": 0,
+  "pavers": {
+    "Dec · 东二楼 · 错缝步道": 6735,
+    "Dec · 东一楼 · 错缝步道": 6899
+  },
+  "wutong_visible_objects": 58,
+  "wutong_landing_checks": {
+    "stairs": [
+      29,
+      4.491
+    ],
+    "escalator": [
+      27,
+      4.487
+    ]
+  },
+  "escalator_rise_run_m": [
+    5.1,
+    7.3
+  ],
+  "escalator_angle_deg": 34.94,
+  "file": "xingqing-campus.blend",
+  "sha256": "ADAF5DCB05CF8C017B9C5BD2F18777F0DC565CC1022E182A8CA2C29DFAF41339",
+  "survey_objects": 451
+}

@@ -46,3 +46,7 @@ An accurate list of the raw MP4 files is kept in
 
 Files numbered 01–26 belong to the original 2026-12-17 reference batch; later photos use descriptive
 names. See [photo-index.md](photo-index.md) for the numbered table of 26 photos with descriptions.
+
+## December ground survey
+
+58 user-supplied views in eight groups. The unmodified files and one Wutong location note are archived by scene in photos/. See [photo index](photo-index.md) for the mapping. Local review only. The Wutong note identifies the east entrance.

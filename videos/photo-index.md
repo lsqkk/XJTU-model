@@ -69,3 +69,71 @@
 
 
 位置交叉核对：[西交新闻网：四大发明广场中部的「百年树人」题词](https://news.xjtu.edu.cn/info/1016/118326.htm)；[西交官网：腾飞塔在图书馆北侧](https://www.xjtu.edu.cn/info/1016/29901.htm)。
+
+## 十二月地面复核 · 58 张
+
+康桥苑 dec-35-east-return.jpg 对应东侧折角。来源列保留归档前的文件名。
+
+用户提供，按场景归档于 photos，不重新编码。未核实再分发许可，仅限本地对照。日期取 EXIF，缺失时不推断拍摄时间。东南门可见冬季残雪，其他画面的季节按植被判断。
+
+| 文件 | 来源 | 拍摄时间 |
+|---|---|---|
+| photos/east-one-two/dec-01-academy-stone.jpg | new/东一、东二楼和附近/Camera_XHS_1797649035139notes_pre_post_1040g3k83.jpg | 未确认 |
+| photos/east-one-two/dec-02-low-wing.jpg | new/东一、东二楼和附近/Camera_XHS_1797649041567notes_pre_post_1040g3k83.jpg | 未确认 |
+| photos/east-one-two/dec-03-east-one-southeast.jpg | new/东一、东二楼和附近/东一西南的这个楼从东南角拍.jpg | 未确认 |
+| photos/east-one-two/dec-04-east-two-northwest.jpg | new/东一、东二楼和附近/东二楼西北角视角.jpg | 未确认 |
+| photos/east-one-two/dec-05-southwest.jpg | new/东一、东二楼和附近/西南角视角.jpg | 未确认 |
+| photos/southeast-gate/dec-06-south-tower.jpg | new/东南门内外/IMG_20261219_111120.jpg | 2026:12:19 11:11:20 |
+| photos/southeast-gate/dec-07-ramp.jpg | new/东南门内外/IMG_20261219_111121.jpg | 2026:12:19 11:11:21 |
+| photos/southeast-gate/dec-08-landing.jpg | new/东南门内外/IMG_20261219_111124.jpg | 2026:12:19 11:11:25 |
+| photos/southeast-gate/dec-09-steps.jpg | new/东南门内外/IMG_20261219_111138.jpg | 2026:12:19 11:11:38 |
+| photos/southeast-gate/dec-10-corner.jpg | new/东南门内外/IMG_20261219_111140.jpg | 2026:12:19 11:11:40 |
+| photos/southeast-gate/dec-11-rounded-tower.jpg | new/东南门内外/IMG_20261219_111149.jpg | 2026:12:19 11:11:49 |
+| photos/southeast-gate/dec-12-curve.jpg | new/东南门内外/IMG_20261219_111151.jpg | 2026:12:19 11:11:51 |
+| photos/southeast-gate/dec-13-entrance-sign.jpg | new/东南门内外/IMG_20261219_111153.jpg | 2026:12:19 11:11:53 |
+| photos/southeast-gate/dec-14-canopy.jpg | new/东南门内外/IMG_20261219_111204.jpg | 2026:12:19 11:12:04 |
+| photos/southeast-gate/dec-15-podium.jpg | new/东南门内外/IMG_20261219_111206.jpg | 2026:12:19 11:12:06 |
+| photos/southeast-gate/dec-16-lanes.jpg | new/东南门内外/IMG_20261219_111216.jpg | 2026:12:19 11:12:16 |
+| photos/southeast-gate/dec-17-booth.jpg | new/东南门内外/IMG_20261219_111227.jpg | 2026:12:19 11:12:27 |
+| photos/southeast-gate/dec-18-road.jpg | new/东南门内外/IMG_20261219_114042.jpg | 2026:12:19 11:40:42 |
+| photos/southeast-gate/dec-19-side-steps.jpg | new/东南门内外/IMG_20261219_114047.jpg | 2026:12:19 11:40:47 |
+| photos/southeast-gate/dec-20-side-wall.jpg | new/东南门内外/IMG_20261219_114049.jpg | 2026:12:19 11:40:49 |
+| photos/southeast-gate/dec-21-side-wing.jpg | new/东南门内外/IMG_20261219_114050.jpg | 2026:12:19 11:40:50 |
+| photos/southeast-gate/dec-22-delivery-rack.jpg | new/东南门内外/东南门内，往右边（南边）看外卖架.jpg | 2026:12:19 11:12:23 |
+| photos/southeast-gate/dec-23-podium-west.jpg | new/东南门内外/从仲英右侧小道的往东边看.jpg | 2026:12:19 11:11:18 |
+| photos/library/dec-24-landing-west.jpg | new/图书馆北馆更多视角/Camera_XHS_1797648990320notes_pre_post_1040g3k83.jpg | 未确认 |
+| photos/library/dec-25-landing-side.jpg | new/图书馆北馆更多视角/Camera_XHS_1797648992337notes_pre_post_1040g3k83.jpg | 未确认 |
+| photos/library/dec-26-hall-front.jpg | new/图书馆北馆更多视角/Camera_XHS_1797648994415notes_pre_post_1040g3k83.jpg | 未确认 |
+| photos/library/dec-27-hall-oblique.jpg | new/图书馆北馆更多视角/Camera_XHS_1797648997412notes_pre_post_1040g3k83.jpg | 未确认 |
+| photos/kangqiao-canteen/dec-28-balconies.jpg | new/康桥苑内外/Camera_XHS_17976483409841040g00831saq4ppn5m205n7.jpg | 未确认 |
+| photos/kangqiao-canteen/dec-29-canopy.jpg | new/康桥苑内外/Camera_XHS_17976483495181040g00831saq4ppn5m305n7.jpg | 未确认 |
+| photos/kangqiao-canteen/dec-30-escalators.jpg | new/康桥苑内外/Camera_XHS_17976483618721040g00831saq4ppn5m105n7.jpg | 未确认 |
+| photos/kangqiao-canteen/dec-31-atrium.jpg | new/康桥苑内外/Camera_XHS_1797648817380notes_pre_post_1040g3k83.jpg | 未确认 |
+| photos/kangqiao-canteen/dec-32-south-dining.jpg | new/康桥苑内外/一楼南侧.jpg | 未确认 |
+| photos/kangqiao-canteen/dec-33-skylight.jpg | new/康桥苑内外/从北偏东往南偏西拍的视角.jpg | 未确认 |
+| photos/kangqiao-canteen/dec-34-east-shop.jpg | new/康桥苑内外/这是东边，仲英书院侧.jpg | 未确认 |
+| photos/kangqiao-canteen/dec-35-east-return.jpg | new/康桥苑内外/这是西边.jpg | 未确认 |
+| photos/teaching-one/dec-36-rockets.jpg | new/教1楼北平台上的科技展示/Camera_XHS_17976488506981040g008312ba9gs65m204a1.jpg | 未确认 |
+| photos/teaching-one/dec-37-antenna.jpg | new/教1楼北平台上的科技展示/Camera_XHS_17976489153201040g008311mgtpconk104a5.jpg | 未确认 |
+| photos/wenzhi-college/dec-38-entrance.jpg | new/文治书院和附近/Camera_XHS_1797648594003notes_pre_post_1040g3k03.jpg | 未确认 |
+| photos/wenzhi-college/dec-39-side-wing.jpg | new/文治书院和附近/Camera_XHS_1797648613455notes_pre_post_1040g3k03.jpg | 未确认 |
+| photos/wenzhi-college/dec-40-xianzi-road.jpg | new/文治书院和附近/宪梓堂北边这条东西路.jpg | 未确认 |
+| photos/wenzhi-college/dec-41-north-road.jpg | new/文治书院和附近/往北这条路，往梧桐苑的.jpg | 未确认 |
+| photos/wutong-canteen/dec-42-corner.jpg | new/梧桐苑/Camera_XHS_1797648492174notes_pre_post_1040g3k03.jpg | 未确认 |
+| photos/wutong-canteen/dec-43-entrance.jpg | new/梧桐苑/Camera_XHS_1797648494481notes_pre_post_1040g3k03.jpg | 未确认 |
+| photos/wutong-canteen/dec-44-door.jpg | new/梧桐苑/Camera_XHS_1797648496513notes_pre_post_1040g3k03.jpg | 未确认 |
+| photos/wutong-canteen/dec-45-east-front.jpg | new/梧桐苑/Camera_XHS_1797648498802notes_pre_post_1040g3k03.jpg | 未确认 |
+| photos/wutong-canteen/dec-46-north-side.jpg | new/梧桐苑/Camera_XHS_1797648500807notes_pre_post_1040g3k03.jpg | 未确认 |
+| photos/wutong-canteen/dec-47-steps.jpg | new/梧桐苑/Camera_XHS_1797648502810notes_pre_post_1040g3k03.jpg | 未确认 |
+| photos/wutong-canteen/dec-48-doorway.jpg | new/梧桐苑/Camera_XHS_1797648506362notes_pre_post_1040g3k03.jpg | 未确认 |
+| photos/wutong-canteen/dec-49-parking.jpg | new/梧桐苑/Camera_XHS_1797648510076notes_pre_post_1040g3k03.jpg | 未确认 |
+| photos/wutong-canteen/dec-50-canopy.jpg | new/梧桐苑/Camera_XHS_1797648528112.jpg | 未确认 |
+| photos/wutong-canteen/dec-51-fins.jpg | new/梧桐苑/Camera_XHS_1797648618411notes_pre_post_1040g3k03.jpg | 未确认 |
+| photos/wutong-canteen/dec-52-avenue.jpg | new/梧桐苑/Camera_XHS_1797648622810notes_pre_post_1040g3k03.jpg | 未确认 |
+| photos/wutong-canteen/dec-53-side-sign.jpg | new/梧桐苑/Camera_XHS_17976488616331040g008312ba9gs65m2g4a1.jpg | 未确认 |
+| photos/wutong-canteen/dec-54-east-entrance-note.txt | new/梧桐苑/大多是从东边拍东入口的视角.txt | 地点说明 |
+| photos/wutong-canteen/dec-55-south-road.jpg | new/梧桐苑/站在梧桐往东南拍彭康路南边的东西路，以及南边的熊猫馆（之前条件比较好的一个宿舍的昵称）.jpg | 未确认 |
+| photos/wutong-canteen/dec-56-pengkang.jpg | new/梧桐苑/这是从它东边往东拍彭康楼.jpg | 未确认 |
+| photos/west-two/dec-57-arch.jpg | new/西二楼西南角的雕塑/Camera_XHS_17976488652251040g008312baa6d3l2404a1.jpg | 未确认 |
+| photos/west-two/dec-58-migration.jpg | new/西二楼西南角的雕塑/Camera_XHS_17976488684291040g008312baa6d3l23g4a1.jpg | 未确认 |
+| photos/west-two/dec-59-arch-side.jpg | new/西二楼西南角的雕塑/Camera_XHS_17976488709781040g008312baa6d3l22g4a1.jpg | 未确认 |

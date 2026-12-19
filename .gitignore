@@ -34,3 +34,16 @@ assets/trees/node_modules/
 Thumbs.db
 desktop.ini
 *.swp
+
+# Local X5 photo comparisons and review renders
+/gallery/review/x5-entrances/*.jpg
+/gallery/review/x5-entrances/*.png
+
+# Private December references and comparisons
+/videos/new/
+/videos/photos/*/dec-*.jpg
+/videos/photos/*/dec-*.txt
+/gallery/review/december/
+/archive/december-maps/
+/gallery/review/recheck/
+/archive/survey-parts/

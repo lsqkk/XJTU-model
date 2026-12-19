@@ -28,7 +28,7 @@
   </a>
 </p>
 
-The current **X5** release is built for Blender 4.5.3 LTS and packs 171 textures into a single `.blend` — 39 cameras, the original 432-frame camera timeline, and a campus you can walk, fly or render through.
+The current **X5** release is built for Blender 4.5.3 LTS and packs 257 textures into a single `.blend` — 39 X5 cameras, the original 432-frame camera timeline, and a campus you can walk, fly or render through.
 
 ## Contents
 
@@ -43,10 +43,10 @@ The current **X5** release is built for Blender 4.5.3 LTS and packs 171 textures
 
 ## Highlights
 
-- **Open it and explore** — `xingqing-campus.blend` is fully self-contained: 171 textures are packed, with no scripts, add-ons or external libraries required. A `.glb` export is available for web and real-time viewers.
+- **Open it and explore** — `xingqing-campus.blend` is fully self-contained: 257 textures are packed, with no scripts, add-ons or external libraries required. A `.glb` export is available for web and real-time viewers.
 - **Landmarks in detail** — the clock tower and terraces of the Qian Xuesen Library, Main Building E with its open crown, Yifu Science Building's glass atrium, the Westward Migration Museum, the north, south and southeast gates, Tengfei Tower, Four Inventions Plaza, and the East and West Gardens.
 - **A campus with a pulse** — pedestrians, shared bikes, parked cars, canteen storefronts, readers and books in the library, plus worn steps, rain streaks and roof repairs that bring the scene to life.
-- **A camera-ready tour** — 39 cameras cover aerial, street-level and interior views, with the original 432-frame camera timeline intact. The gallery adds 32 final X5 renders and a 32-camera X4 set paired with reference photos.
+- **A camera-ready tour** — 39 X5 cameras cover aerial, street-level and interior views, with the original 432-frame camera timeline intact. The gallery adds 32 final X5 renders and a 32-camera X4 set paired with reference photos.
 - **Grounded in real references** — aerial and ground photography, OpenStreetMap footprints and roads, CC0 foliage and people, and local COLMAP and photo-projection work. Reference material is indexed scene by scene.
 - **Open by design** — MIT-licensed scripts, a CC BY 4.0 model and documentation, and CC0 asset libraries. Modeling scripts, verification records and galleries are all here to build on.
 
@@ -66,7 +66,7 @@ Selected views from the X4 and X5 galleries. More: [32-camera X4 gallery with re
 
 ## Quick start
 
-1. Download `xingqing-campus.blend` — plus `xingqing-campus.glb` if you want a web or real-time view — from the [Releases page](https://github.com/lsqkk/XJTU-model/releases/latest) and place them in the repository root.
+1. Download [xingqing-campus.blend](https://github.com/lsqkk/XJTU-model/releases/download/v0.1.1/xingqing-campus.blend) from v0.1.1 and place it in the repository root. The optional web and real-time export [xingqing-campus.glb](https://github.com/lsqkk/XJTU-model/releases/download/v0.1.0/xingqing-campus.glb) is from v0.1.0.
 2. Open `xingqing-campus.blend` in Blender 4.5.3 LTS. Textures are packed, so no scripts are required. The scene is in metres with north on +Y.
 3. For web, game or real-time viewers, load `xingqing-campus.glb`.
 4. To look back at an earlier stage, open the matching file under [`archive/historical-projects/`](archive/historical-projects/).
