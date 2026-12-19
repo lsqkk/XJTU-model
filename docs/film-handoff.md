@@ -26,7 +26,7 @@ Copy-Item engineering/film-work/cut.json gallery/film/motion-cut.json -Force
 ~~~
 
 4. 仅改轨迹且帧号和模型不变时，可把 all 换成代号列表，例如 teach3 fold。改顺序、时长或模型后须在新的空缓存和归档位置全量重画。根据 motion-cut.json 同步 review.html 的内嵌 cut 数组，保留 title，末项为 96 帧片尾。检查配乐重音、分镜跳转、实际解码帧数与首尾。
-5. 本地 motion-gpu.zip 位于 gallery/film。包内含主工程、相机脚本、清单、配乐和片尾。改动后需重新打包。详见 [GPU 说明](../gallery/film/motion.md)。先在空目录测试吞吐量和显存，再评估租期。要在一小时内完成，所有卡合计至少需 1.09 帧/秒，另留加载、合成与传输时间。当前未租卡、未上传、未跑全片 Cycles。
+5. 本地 motion-gpu.zip 位于 gallery/film。包内含主工程、相机脚本、清单、配乐和片尾。改动后需重新打包。详见 [GPU 说明](../gallery/film/motion.md)。先在空目录测试吞吐量和显存，再评估租期。要在一小时内完成，所有卡合计至少需 1.09 帧/秒，另留加载、合成与传输时间。后续已完成单卡 Cycles 渲染与验片，见[高清成片](../gallery/film/xingqing-motion.mp4)及[渲染记录](project-notes.md#展示片-v2--autodl-高清成片)。
 
 ## 分镜索引
 

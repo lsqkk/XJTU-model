@@ -8,6 +8,14 @@
 
 [早期分区导览，供定位](../gallery/review/zone-guide.jpg)
 
+## 展示片 V2 · AutoDL 高清成片
+
+[本地成片](../gallery/film/xingqing-motion.mp4) · [运镜交接与时间码](film-handoff.md)
+
+AutoDL 西北 B 区单张 RTX 4090D 使用 Blender 4.5.3 LTS、Cycles OptiX 和 16 采样渲染。四个试渲镜头在首帧之后为 0.779–1.118 秒/帧，试渲显存峰值 5,442 MiB。按交接分镜合成 3,924 张正片帧及 96 张片尾帧，输出 1920 × 816、24 fps、H.264 和双声道 AAC，时长 167.5 秒。
+
+云端与本机均完整解码 4,020 帧。抽查开场、石桥、南馆题字、教三楼、文治路桥下、主 E 穿越、主 C/D 双梯、南端拉远和片尾。黑场检测仅命中片尾淡入淡出。成片 394,541,514 字节，SHA-256 为 `63a0376d2e90735a292c0ca4d82050d82b148a04e8d83327a13bb9c6bd7a66af`。实例回传后关机，本次结算 2.85 元。教三楼两镜为规划示意。
+
 ## 本地实体运镜样片
 
 [审看与复拍说明](../gallery/film/README.md) · [分镜表](../gallery/film/motion-cut.json)

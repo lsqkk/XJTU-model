@@ -4,6 +4,7 @@ Open xingqing-motion.blend locally to inspect the camera and timeline. The GPU a
 
 Linux prerequisites are Blender 4.5.3 available as blender, Python 3, NVIDIA driver with OptiX runtime, and FFmpeg with libx264. Run from the extracted folder. Check nvidia-smi and GPU count. No packages are installed by these scripts.
 
+    mkdir -p engineering/film-work
     python3 motion-gpu.py test --cards 2
     python3 motion-gpu.py render --cards 2
     python3 motion-mux.py
