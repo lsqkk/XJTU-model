@@ -1,0 +1,152 @@
+[
+  {
+    "name": "water",
+    "start": 1,
+    "frames": 96,
+    "lens": 18
+  },
+  {
+    "name": "north",
+    "start": 97,
+    "frames": 72,
+    "lens": 32
+  },
+  {
+    "name": "math",
+    "start": 169,
+    "frames": 60,
+    "lens": 48
+  },
+  {
+    "name": "west",
+    "start": 229,
+    "frames": 72,
+    "lens": 32
+  },
+  {
+    "name": "east",
+    "start": 301,
+    "frames": 72,
+    "lens": 29
+  },
+  {
+    "name": "bridge",
+    "start": 373,
+    "frames": 72,
+    "lens": 29
+  },
+  {
+    "name": "front",
+    "start": 445,
+    "frames": 72,
+    "lens": 30
+  },
+  {
+    "name": "lobby",
+    "start": 517,
+    "frames": 72,
+    "lens": 18
+  },
+  {
+    "name": "library",
+    "start": 589,
+    "frames": 96,
+    "lens": 31
+  },
+  {
+    "name": "engineering",
+    "start": 685,
+    "frames": 72,
+    "lens": 23
+  },
+  {
+    "name": "science",
+    "start": 757,
+    "frames": 96,
+    "lens": 33
+  },
+  {
+    "name": "stone",
+    "start": 853,
+    "frames": 48,
+    "lens": 21
+  },
+  {
+    "name": "wutong",
+    "start": 901,
+    "frames": 60,
+    "lens": 24
+  },
+  {
+    "name": "kangqiao",
+    "start": 961,
+    "frames": 60,
+    "lens": 28
+  },
+  {
+    "name": "atrium",
+    "start": 1021,
+    "frames": 96,
+    "lens": 19
+  },
+  {
+    "name": "southeast",
+    "start": 1117,
+    "frames": 60,
+    "lens": 25
+  },
+  {
+    "name": "paper",
+    "start": 1177,
+    "frames": 48,
+    "lens": 36
+  },
+  {
+    "name": "print",
+    "start": 1225,
+    "frames": 48,
+    "lens": 30
+  },
+  {
+    "name": "court",
+    "start": 1273,
+    "frames": 120,
+    "lens": 22
+  },
+  {
+    "name": "passage",
+    "start": 1393,
+    "frames": 240,
+    "lens": 23
+  },
+  {
+    "name": "hill",
+    "start": 1633,
+    "frames": 60,
+    "lens": 31
+  },
+  {
+    "name": "field",
+    "start": 1693,
+    "frames": 72,
+    "lens": 30
+  },
+  {
+    "name": "museum",
+    "start": 1765,
+    "frames": 48,
+    "lens": 26
+  },
+  {
+    "name": "hall",
+    "start": 1813,
+    "frames": 72,
+    "lens": 34
+  },
+  {
+    "name": "south",
+    "start": 1885,
+    "frames": 96,
+    "lens": 32
+  }
+]

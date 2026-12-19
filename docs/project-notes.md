@@ -8,6 +8,12 @@
 
 [早期分区导览，供定位](../gallery/review/zone-guide.jpg)
 
+## 本地实体运镜样片
+
+[审看与复拍说明](../gallery/film/README.md) · [分镜表](../gallery/film/motion-cut.json)
+
+独立相机文件保留 25 段连续轨迹。主工程仍保留原始相机与 432 帧。复查后调整腾飞塔、东花园石桥、西迁之履、梧桐苑和主楼群的构图。当前为 Workbench 白模运镜样片，尚未在租用 GPU 上验证 Cycles 正片。素材归档位置见审看说明。
+
 ## 本地展示片与场地修整（v0.1.1 之后）
 
 [影片、脚本与复拍方法](../gallery/film/README.md) · [城市同机位对照](../gallery/review/film/city.jpg) · [两处运动场](../gallery/review/film/fields.jpg) · [主文件核验](../engineering/verification/x5.json)
