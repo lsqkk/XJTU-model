@@ -34,6 +34,8 @@ The source `.glb` files and texture maps under the asset directories are also tr
 
 Release checksums for the v0.1.1 Blender project and the previous v0.1.0 GLB export.
 
+The local film revision of `xingqing-campus.blend` is 296,972,683 bytes. Its SHA-256 is `CED49D5E0C812C16434A2B98EB3457BE28A12F9A9A99879A3BF7BCA58E98DF86`. The release assets and GLB have not been replaced. The [film](../gallery/film/README.md) is kept locally.
+
 - `xingqing-campus.blend` — SHA-256 `ADAF5DCB05CF8C017B9C5BD2F18777F0DC565CC1022E182A8CA2C29DFAF41339`
 - `xingqing-campus.glb` — SHA-256 `6FD2FD22D644F556ABA45BC58A5C0A3A9B8DC65370F268B09EFD86F6D7B19A4C`
 

@@ -4,6 +4,7 @@ Final renders and comparison boards, separated from the working scripts and sour
 
 | Folder | Contents |
 | --- | --- |
+| [film](film/README.md) | Local campus film, camera plan, score and rebuild instructions |
 | `review/recheck/index.html` (local only) | X5 v0.1.1, 32 comparisons and two supplemental views. Kangqiao 28 and 34 correct historical west-facing camera assignments. |
 | `review/december/index.html` (local only) | 31 photo comparisons, two auxiliary views, the Wutong entrance before/after board and a 58-photo index. Reference rights pending. |
 | [`hero-en.jpg`](hero-en.jpg), [`hero-zh.jpg`](hero-zh.jpg) | README banners for the English and Chinese landing pages |
