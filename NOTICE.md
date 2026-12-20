@@ -27,6 +27,7 @@ This repository contains works under several licenses. The project-level split i
   relicensed by this project. Some files may carry third-party watermarks or interface elements; check
   the original source before redistributing them. See the notes in
   [`videos/README.md`](videos/README.md) and the per-scene photo index.
+- Xingqing Palace texture extracts packed in v0.1.2 may be redistributed with the Blender file, as confirmed by the project owner on 2026-12-20. This permission covers the extracts in the released model. The original photos and local comparison images are excluded.
 - Historical scripts and snapshots in [`archive/`](archive/) are kept for provenance and follow the same
   license split unless a file says otherwise.
 

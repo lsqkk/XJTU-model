@@ -17,3 +17,7 @@ Final renders and comparison boards, separated from the working scripts and sour
 
 The main [README](../README.md) shows a selection of X4 and X5 images. The X4 gallery is the HTML view at
 [`x4/gallery.html`](x4/gallery.html).
+
+[Exterior review](review/exterior/README.md) covers five aerial comparisons of Xingqing Palace Park and the surrounding streets. Images remain local.
+
+[Xingqing Palace survey review](review/park-survey/README.md) pairs the original references with local Cycles renders of the park, Xianning West Road, and the campus skyline.

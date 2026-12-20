@@ -1,7 +1,7 @@
 {
   "version": "4.5.3 LTS",
   "name": "xingqing-campus.blend",
-  "size": 296972683,
+  "size": 326562446,
   "camera": "X5 · YifuAir",
   "frames": [
     1,
@@ -9,7 +9,7 @@
   ],
   "X5_objects": 932,
   "X5_mesh_vertices": 9312971,
-  "packed": 257,
+  "packed": 295,
   "unpacked": [],
   "collections": [
     "X5 · 东南门 · 文治路东口",

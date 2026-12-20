@@ -51,3 +51,14 @@ desktop.ini
 /gallery/film/*.mp4
 /gallery/film/motion-gpu.zip
 /archive/film-frames/
+
+# Private aerial comparisons and exterior build intermediates
+/gallery/review/exterior/*.jpg
+/gallery/review/exterior/*.png
+/exterior-map.json
+/exterior-views.json
+
+# Locally supplied Xingqing Palace references and derived review images
+/videos/photos/xingqing-palace-park/
+/gallery/review/park-survey/*.png
+/gallery/review/park-survey/*.jpg

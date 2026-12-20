@@ -66,7 +66,7 @@
 
 ## 快速开始
 
-1. 下载 v0.1.1 的 [xingqing-campus.blend](https://github.com/lsqkk/XJTU-model/releases/download/v0.1.1/xingqing-campus.blend) 并放到仓库根目录。网页和实时展示仍使用 v0.1.0 的 [xingqing-campus.glb](https://github.com/lsqkk/XJTU-model/releases/download/v0.1.0/xingqing-campus.glb)。
+1. 下载 v0.1.2 的 [xingqing-campus.blend](https://github.com/lsqkk/XJTU-model/releases/download/v0.1.2/xingqing-campus.blend) 并放到仓库根目录。网页和实时展示仍使用 v0.1.0 的 [xingqing-campus.glb](https://github.com/lsqkk/XJTU-model/releases/download/v0.1.0/xingqing-campus.glb)。
 2. 用 Blender 4.5.3 LTS 打开 `xingqing-campus.blend`。贴图已打包，无需运行脚本。场景单位为米，北向为 +Y。
 3. 网页、游戏或实时查看器使用 `xingqing-campus.glb`。
 4. 回看历史版本时，打开 `archive/historical-projects/` 下对应阶段的 `.blend`。

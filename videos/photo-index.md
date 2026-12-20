@@ -137,3 +137,7 @@
 | photos/west-two/dec-57-arch.jpg | new/西二楼西南角的雕塑/Camera_XHS_17976488652251040g008312baa6d3l2404a1.jpg | 未确认 |
 | photos/west-two/dec-58-migration.jpg | new/西二楼西南角的雕塑/Camera_XHS_17976488684291040g008312baa6d3l23g4a1.jpg | 未确认 |
 | photos/west-two/dec-59-arch-side.jpg | new/西二楼西南角的雕塑/Camera_XHS_17976488709781040g008312baa6d3l22g4a1.jpg | 未确认 |
+
+## Xingqing Palace Park
+
+See the [numbered 24-photo index](park-photo-index.md) for the local park modeling and review references.

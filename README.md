@@ -66,7 +66,7 @@ Selected views from the X4 and X5 galleries. More: [32-camera X4 gallery with re
 
 ## Quick start
 
-1. Download [xingqing-campus.blend](https://github.com/lsqkk/XJTU-model/releases/download/v0.1.1/xingqing-campus.blend) from v0.1.1 and place it in the repository root. The optional web and real-time export [xingqing-campus.glb](https://github.com/lsqkk/XJTU-model/releases/download/v0.1.0/xingqing-campus.glb) is from v0.1.0.
+1. Download [xingqing-campus.blend](https://github.com/lsqkk/XJTU-model/releases/download/v0.1.2/xingqing-campus.blend) from v0.1.2 and place it in the repository root. The optional web and real-time export [xingqing-campus.glb](https://github.com/lsqkk/XJTU-model/releases/download/v0.1.0/xingqing-campus.glb) is from v0.1.0.
 2. Open `xingqing-campus.blend` in Blender 4.5.3 LTS. Textures are packed, so no scripts are required. The scene is in metres with north on +Y.
 3. For web, game or real-time viewers, load `xingqing-campus.glb`.
 4. To look back at an earlier stage, open the matching file under [`archive/historical-projects/`](archive/historical-projects/).

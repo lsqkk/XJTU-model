@@ -21,7 +21,7 @@ The following large files stay in the working directory but are excluded from Gi
 
 | Path | Size | Handling |
 | --- | ---: | --- |
-| `xingqing-campus.blend` | 260.1 MiB | GitHub Release v0.1.1 |
+| `xingqing-campus.blend` | 311.4 MiB | GitHub Release v0.1.2 |
 | `xingqing-campus.glb` | 1.1 GB | GitHub Release v0.1.0 |
 | `archive/historical-projects/*.blend` | 2.72 GiB (17 files) | historical snapshots; optional archive release |
 | `videos/raw/` | about 25.7 GB | local source footage / external archive |
@@ -93,3 +93,12 @@ git gc --prune=now --aggressive
 
 A force-push is then required, and every collaborator has to re-clone. Do this before the first public
 push, not after.
+
+## Local exterior revision · 2026-12-20
+
+The preceding exterior revision was 299,809,816 bytes. SHA-256 is `8804AF28EF511346A156570C4D4CDFFC2334D98F186E6FB687C547C0291803F7`. The previous film revision is archived as `archive/historical-projects/xingqing-campus-before-lake.blend`. Release assets and GLB remain unchanged.
+
+
+## Xingqing Palace survey release · v0.1.2
+
+The v0.1.2 `xingqing-campus.blend` is 326,562,446 bytes. SHA-256 is `0B252DB158F68D2BED43A43EC0A7968AEFA090126697D9DE67EE32FEE6A0FF8A`. The previous main file is preserved in `archive/historical-projects/xingqing-campus-before-park-survey.blend`. The project owner confirmed that the texture extracts packed in this release may be redistributed with the Blender file. Original reference photos and local comparison images are excluded from the release. The GLB remains available as a separate v0.1.0 asset.

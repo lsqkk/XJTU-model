@@ -50,3 +50,7 @@ names. See [photo-index.md](photo-index.md) for the numbered table of 26 photos 
 ## December ground survey
 
 58 user-supplied views in eight groups. The unmodified files and one Wutong location note are archived by scene in photos/. See [photo index](photo-index.md) for the mapping. Local review only. The Wutong note identifies the east entrance.
+
+## Xingqing Palace Park references
+
+The 24 locally supplied photos document roofs, facades, garden structures, and the south-facing views across Xingqing Lake. See the [photo index](park-photo-index.md) for provenance and contents.

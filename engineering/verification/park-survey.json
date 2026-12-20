@@ -1,0 +1,95 @@
+{
+  "photos": 24,
+  "packed_images": 295,
+  "missing_images": [],
+  "external_libraries": 0,
+  "original_x5_cameras": 39,
+  "original_frames": [
+    1,
+    432
+  ],
+  "new_cameras": [
+    "Park · axis",
+    "Park · bridge",
+    "Park · court",
+    "Park · entry",
+    "Park · gate",
+    "Park · green",
+    "Park · hall",
+    "Park · island",
+    "Park · lake",
+    "Park · north",
+    "Park · road",
+    "Park · round",
+    "Park · sign",
+    "Park · skyline",
+    "Park · terrace",
+    "Park · tower",
+    "Park · west"
+  ],
+  "reconstruction": {
+    "park/0": {
+      "images": [
+        "831-0540.jpg",
+        "831-0615.jpg",
+        "831-0690.jpg",
+        "831-0750.jpg",
+        "831-0790.jpg",
+        "831-0822.jpg",
+        "831-0840.jpg",
+        "832-0003.jpg",
+        "832-0050.jpg",
+        "832-0103.jpg",
+        "832-0150.jpg",
+        "832-0200.jpg",
+        "832-0250.jpg",
+        "832-0300.jpg",
+        "832-0350.jpg",
+        "832-0400.jpg",
+        "832-0460.jpg",
+        "832-0530.jpg",
+        "832-0594.jpg",
+        "832-0663.jpg"
+      ],
+      "points": 13578,
+      "reprojection_error_px": 0.4958074776059621
+    },
+    "park/1": {
+      "images": [
+        "901-0380.jpg",
+        "901-0415.jpg",
+        "901-0447.jpg",
+        "901-0470.jpg",
+        "901-0496.jpg",
+        "901-0519.jpg",
+        "901-0551.jpg",
+        "901-0595.jpg",
+        "901-0635.jpg",
+        "902-0003.jpg",
+        "902-0019.jpg",
+        "902-0070.jpg",
+        "902-0120.jpg",
+        "902-0180.jpg",
+        "902-0225.jpg"
+      ],
+      "points": 12725,
+      "reprojection_error_px": 0.9521445979311361
+    },
+    "east/0": {
+      "images": [
+        "848-0049.jpg",
+        "848-0160.jpg",
+        "848-0265.jpg",
+        "848-0374.jpg",
+        "848-0470.jpg",
+        "848-0540.jpg",
+        "848-0600.jpg",
+        "848-0662.jpg",
+        "848-0720.jpg",
+        "848-0780.jpg"
+      ],
+      "points": 12231,
+      "reprojection_error_px": 0.4403889493290094
+    }
+  }
+}
