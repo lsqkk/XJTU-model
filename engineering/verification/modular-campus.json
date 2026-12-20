@@ -1,0 +1,198 @@
+{
+  "blender": "4.5.3 LTS",
+  "original": {
+    "bytes": 326562446,
+    "background_open_s": 38.0,
+    "scene_objects": 24878,
+    "cameras": 132,
+    "x5_cameras": 39,
+    "packed_file_image_blocks": 295,
+    "libraries": []
+  },
+  "candidate": {
+    "bytes": 64157744,
+    "background_open_s": 76.27,
+    "scene_objects": 24878,
+    "cameras": 132,
+    "x5_cameras": 39,
+    "packed_file_image_blocks": 693,
+    "libraries": [
+      "//zones\\campus-canteens.blend",
+      "//zones\\campus-core.blend",
+      "//zones\\campus-south.blend",
+      "//zones\\city-exterior.blend",
+      "//zones\\main-buildings.blend",
+      "//zones\\perimeter-vegetation.blend",
+      "//zones\\qian-xuesen-library.blend",
+      "//zones\\teaching-buildings.blend",
+      "//zones\\xingqing-palace.blend"
+    ]
+  },
+  "scene_comparison_differences": {},
+  "evaluated_camera_samples": {
+    "1": [
+      "X5 · YifuAir",
+      [
+        -0.761939,
+        0.264611,
+        -0.591126,
+        37.0,
+        -0.647648,
+        -0.311307,
+        0.695442,
+        -20.0,
+        0.0,
+        0.912726,
+        0.408572,
+        62.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      37.0
+    ],
+    "216": [
+      "X5 · YifuAir",
+      [
+        -0.761939,
+        0.264611,
+        -0.591126,
+        37.0,
+        -0.647648,
+        -0.311307,
+        0.695442,
+        -20.0,
+        0.0,
+        0.912726,
+        0.408572,
+        62.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      37.0
+    ],
+    "432": [
+      "X5 · YifuAir",
+      [
+        -0.761939,
+        0.264611,
+        -0.591126,
+        37.0,
+        -0.647648,
+        -0.311307,
+        0.695442,
+        -20.0,
+        0.0,
+        0.912726,
+        0.408572,
+        62.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      37.0
+    ]
+  },
+  "zone_files": {
+    "campus-canteens.blend": {
+      "bytes": 42877153,
+      "background_open_s": 1.83,
+      "scene_objects": 146,
+      "preview_camera": "X5 · WestFood"
+    },
+    "campus-core.blend": {
+      "bytes": 255412676,
+      "background_open_s": 3.85,
+      "scene_objects": 7888,
+      "preview_camera": "X5 · YifuAir"
+    },
+    "campus-south.blend": {
+      "bytes": 39274946,
+      "background_open_s": 0.42,
+      "scene_objects": 1372,
+      "preview_camera": "Module overview"
+    },
+    "city-exterior.blend": {
+      "bytes": 38291469,
+      "background_open_s": 0.64,
+      "scene_objects": 5692,
+      "preview_camera": "Exterior · 831-97"
+    },
+    "main-buildings.blend": {
+      "bytes": 70998649,
+      "background_open_s": 0.93,
+      "scene_objects": 129,
+      "preview_camera": "X5 · Stairs"
+    },
+    "perimeter-vegetation.blend": {
+      "bytes": 1431862,
+      "background_open_s": 0.22,
+      "scene_objects": 7012,
+      "preview_camera": "Module overview.001"
+    },
+    "qian-xuesen-library.blend": {
+      "bytes": 93238255,
+      "background_open_s": 1.17,
+      "scene_objects": 525,
+      "preview_camera": "X5 · Inside"
+    },
+    "teaching-buildings.blend": {
+      "bytes": 51912750,
+      "background_open_s": 2.76,
+      "scene_objects": 527,
+      "preview_camera": "X5 · YifuAir"
+    },
+    "xingqing-palace.blend": {
+      "bytes": 62064414,
+      "background_open_s": 0.68,
+      "scene_objects": 1492,
+      "preview_camera": "Park · axis"
+    }
+  },
+  "cycles_cpu_320x200_2_samples": {
+    "animation-001": {
+      "mean_absolute_rgb_difference": 7.965687132127641E-07,
+      "max_absolute_rgb_difference": 0.019607849419116974,
+      "rgb_exact_pixel_fraction": 0.999765625
+    },
+    "animation-002": {
+      "mean_absolute_rgb_difference": 7.965687132127641E-07,
+      "max_absolute_rgb_difference": 0.019607849419116974,
+      "rgb_exact_pixel_fraction": 0.999765625
+    },
+    "library": {
+      "mean_absolute_rgb_difference": 7.406046643154696E-05,
+      "max_absolute_rgb_difference": 0.6196078658103943,
+      "rgb_exact_pixel_fraction": 0.998671875
+    },
+    "main-buildings": {
+      "mean_absolute_rgb_difference": 2.2467318672170222E-07,
+      "max_absolute_rgb_difference": 0.00784313678741455,
+      "rgb_exact_pixel_fraction": 0.999921875
+    },
+    "palace": {
+      "mean_absolute_rgb_difference": 2.0424835156518384E-07,
+      "max_absolute_rgb_difference": 0.00784313678741455,
+      "rgb_exact_pixel_fraction": 0.999921875
+    }
+  },
+  "original_sha256": "0B252DB158F68D2BED43A43EC0A7968AEFA090126697D9DE67EE32FEE6A0FF8A",
+  "working_bundle_bytes": 719659918,
+  "prior_campus_core_bytes": 294152210,
+  "smoke_checks": {
+    "relocated_assembly_read_an_edit_from_a_zone_copy": true,
+    "packed_snapshot_reopened_without_external_zone_files": true,
+    "standalone_library_render": {
+      "width": 320,
+      "height": 200,
+      "cycles_cpu_samples": 2,
+      "seconds": 4.16,
+      "scene_objects": 525,
+      "camera": "X5 · Inside"
+    }
+  }
+}

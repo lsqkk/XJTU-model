@@ -13,6 +13,8 @@
 
 ## 复用和回退
 
+使用最新分区模型制作新片时，从总装取景并生成渲染快照。下面的历史重建命令沿用独立工程。运行旧脚本的 `save` 前将工作目录与当前成片分开。详见 [分区工程的动画与快照](modular-campus.md#动画云端及回退)。
+
 1. 从项目根目录执行。修改前备份已有成片、相机副本、清单和对应序列。旧白模在 archive/film-frames/solid，上一版视频和分镜在 archive/film-frames/review-one，早期图片在 archive/film-frames/first-cut、cycles、scout。新版序列在 archive/film-frames/solid-v2，0001.png 对应第 1 帧。上述媒体均在本机。
 2. 在 engineering/scripts/motion.py 中修改轨迹与 order。每项为代号、秒数、焦距毫米、Cycles 可见距离米、轨迹函数。位置按米计，北为 +Y。保持每镜整数帧。固定焦距，逐帧写入相机位置和四元数。更换模型后先核对开口和梯段坐标。
 3. 用 Blender 4.5.3 和仓库虚拟环境重新生成。每步成功后再执行下一步。save 会重建相机副本，redo 会重画指定帧，合成会替换归档同号帧和同名 MP4。

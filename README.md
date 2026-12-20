@@ -28,7 +28,7 @@
   </a>
 </p>
 
-The current **X5** release is built for Blender 4.5.3 LTS and packs 257 textures into a single `.blend` — 39 X5 cameras, the original 432-frame camera timeline, and a campus you can walk, fly or render through.
+The current **X5** release is built for Blender 4.5.3 LTS and packs 295 textures into a single `.blend` — 39 X5 cameras, the original 432-frame camera timeline, and a campus you can walk, fly or render through.
 
 ## Contents
 
@@ -43,7 +43,7 @@ The current **X5** release is built for Blender 4.5.3 LTS and packs 257 textures
 
 ## Highlights
 
-- **Open it and explore** — `xingqing-campus.blend` is fully self-contained: 257 textures are packed, with no scripts, add-ons or external libraries required. A `.glb` export is available for web and real-time viewers.
+- **Open it and explore** — `xingqing-campus.blend` is fully self-contained: 295 textures are packed, with no scripts, add-ons or external libraries required. A `.glb` export is available for web and real-time viewers.
 - **Landmarks in detail** — the clock tower and terraces of the Qian Xuesen Library, Main Building E with its open crown, Yifu Science Building's glass atrium, the Westward Migration Museum, the north, south and southeast gates, Tengfei Tower, Four Inventions Plaza, and the East and West Gardens.
 - **A campus with a pulse** — pedestrians, shared bikes, parked cars, canteen storefronts, readers and books in the library, plus worn steps, rain streaks and roof repairs that bring the scene to life.
 - **A camera-ready tour** — 39 X5 cameras cover aerial, street-level and interior views, with the original 432-frame camera timeline intact. The gallery adds 32 final X5 renders and a 32-camera X4 set paired with reference photos.
@@ -93,6 +93,7 @@ The main `.blend` and `.glb` are published on the Releases page to keep the repo
 | [CONTRIBUTING.md](CONTRIBUTING.md) | How to report issues, propose changes and contribute reference material |
 | [Project notes](docs/project-notes.md) | Version history and what changed in each pass |
 | [Production and review](docs/production-and-review.md) | Build stages, script organization and review workflow |
+| [Modular Blender workspace](docs/modular-campus.md) | Local zone editing, full-scene rendering and portable snapshots |
 | [History, texture and photogrammetry](docs/history-texture-photogrammetry.md) | Heritage-detail work, COLMAP experiments and photo-texture notes |
 | [Photo-pass review](docs/photo-pass.md) | The library's photo-realism pass: method, results and lessons |
 | [Large files and Git](docs/large-files.md) | How the release assets are published |

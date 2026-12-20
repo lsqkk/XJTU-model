@@ -102,3 +102,7 @@ The preceding exterior revision was 299,809,816 bytes. SHA-256 is `8804AF28EF511
 ## Xingqing Palace survey release · v0.1.2
 
 The v0.1.2 `xingqing-campus.blend` is 326,562,446 bytes. SHA-256 is `0B252DB158F68D2BED43A43EC0A7968AEFA090126697D9DE67EE32FEE6A0FF8A`. The previous main file is preserved in `archive/historical-projects/xingqing-campus-before-park-survey.blend`. The project owner confirmed that the texture extracts packed in this release may be redistributed with the Blender file. Original reference photos and local comparison images are excluded from the release. The GLB remains available as a separate v0.1.0 asset.
+
+## Local modular workspace
+
+`engineering/campus-workspace/` is the local authoring bundle with one scene assembly and editable zones. All of its Blender files follow the existing ignore rules. Copy the directory as a unit for remote rendering, or export a frozen copy using [the modular workflow](modular-campus.md#动画云端及回退). The root standalone release remains the download and migration baseline. The Blender files in the local authoring bundle must be backed up independently of Git.

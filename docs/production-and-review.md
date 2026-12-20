@@ -4,11 +4,11 @@
 
 ## 当前工程与复核入口
 
-2026 年 12 月 18 日的主文件已合并 PR 和 H2 两轮增强。[历史质感与摄影测量](history-texture-photogrammetry.md) 记录饮水思源碑和南北轴的处理原则、失败试验、相机与喷泉开关、局部 COLMAP 坐标及下一步。对照请看 [七联组图](../gallery/heritage/overview.jpg)。[上轮图书馆记录](photo-pass.md) 继续保留。后续仅从 [根目录主工程](../xingqing-campus.blend) 续改。旧版 verify6.py 针对铜像版本，不能据此覆盖当前工程。
+2026 年 12 月 18 日的主文件已合并 PR 和 H2 两轮增强。[历史质感与摄影测量](history-texture-photogrammetry.md) 记录饮水思源碑和南北轴的处理原则、失败试验、相机与喷泉开关、局部 COLMAP 坐标及下一步。对照请看 [七联组图](../gallery/heritage/overview.jpg)。[上轮图书馆记录](photo-pass.md) 继续保留。当前团队的日常编辑入口见 [Blender 分区工作工程](modular-campus.md)，[根目录主工程](../xingqing-campus.blend) 用于历史对照和独立下载。旧版 verify6.py 针对铜像版本，不能据此覆盖当前工程。
 
 ## 历史批次
 
-日常编辑从根目录的 [xingqing-campus.blend](../xingqing-campus.blend) 开始。旧工程按里程碑保留，部分复核文件与下一轮的修改前备份内容相同，便于追溯。archive/original-docs 和旧脚本中的相对路径反映当时目录，历史文件的说明见 [archive 说明](../archive/README.md)。
+以下建模批次以当时的独立主工程为基础。旧工程按里程碑保留，部分复核文件与下一轮的修改前备份内容相同，便于追溯。archive/original-docs 和旧脚本中的相对路径反映当时目录，历史文件的说明见 [archive 说明](../archive/README.md)。
 
 | 批次 | 主要代码 | 对照依据 |
 | --- | --- | --- |

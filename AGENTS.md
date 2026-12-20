@@ -4,8 +4,9 @@
 
 ## 项目事实
 
-- 入口文件：[xingqing-campus.blend](xingqing-campus.blend)。Blender 4.5.3 LTS，单位米，北 +Y，原点在钱学森图书馆南馆附近。
-- 当前版本为 X5，保留 432 帧相机时间轴；171 张贴图已打包，场景不依赖外部库。
+- 日常打开 `engineering/campus-workspace/zones/` 内对应分区。全场检查、相机与动画走 `engineering/campus-workspace/campus-assembly.blend`。按 [分区维护说明](docs/modular-campus.md) 管理链接。
+- 独立发布文件为 [xingqing-campus.blend](xingqing-campus.blend)。Blender 4.5.3 LTS，单位米，北 +Y，原点在钱学森图书馆南馆附近。
+- X5 独立发布基线为 v0.1.2，295 张在用文件贴图已打包。总装延续原 432 帧时间轴，区文件使用相对链接。
 - 目录分工：`assets/` 是 CC0 资产库；`engineering/` 是脚本、参考、地图、网格和核验；`gallery/` 是最终图和对照图；`videos/` 是素材；`docs/` 是开发记录；`archive/` 是历史。
 - README 只做项目首页，不写逐轮工作记录。版本状态、待办和复核结论写入 [docs/project-notes.md](docs/project-notes.md)。
 - 大型二进制（主 .blend、.glb、raw 视频、全景原图、历史 .blend、本地环境）不入 Git；见 [docs/large-files.md](docs/large-files.md)。
@@ -17,9 +18,9 @@
 2. 读地图与场地资料：`engineering/maps/area.osm`、`engineering/maps/campus-map.jpg`、`engineering/references/`，并核对建筑、道路、水域、广场和朝向。
 3. 盘点 `videos/raw/` 中对应日期和区域的航拍素材；索引见 `videos/README.md` 和 `engineering/asset-index/index.txt`。
 4. 读相关专题文档：H2 见 `docs/history-texture-photogrammetry.md`，PR 见 `docs/photo-pass.md`，发布见 `docs/large-files.md`。
-5. 打开主文件检查当前相机、集合、打包状态和未完成项；核验当前版本可用 `engineering/scripts/verify_x5.py`。
+5. 打开对应区域和总装，检查当前相机、集合、打包状态和未完成项。分区迁移用 `engineering/scripts/verify-modular-campus.py` 对照基线核验，独立版核验用 `engineering/scripts/verify_x5.py`。
 6. 在现有模型、材质和参考图中寻找可复用对象，避免重复建模或重复贴图。
-7. 先写清本轮范围、依据和验收方式，再修改。修改前备份主文件。
+7. 先写清本轮范围、依据和验收方式，再修改。修改前备份本轮涉及的区域源文件或总装；阶段归档时保存整套可按相对路径重开的分区文件。
 
 ## 新照片与参考资料
 
