@@ -1,0 +1,137 @@
+{
+  "blender": "4.5.3 LTS",
+  "production": {
+    "objects": 24878,
+    "camera": "X5 · YifuAir",
+    "frames": [
+      1,
+      432
+    ],
+    "resolution": [
+      1920,
+      1200
+    ],
+    "resolution_percentage": 100,
+    "cycles_samples": 64,
+    "render_format": "PNG"
+  },
+  "layout": {
+    "bytes": 15626102,
+    "objects": 52,
+    "triangles": 766172,
+    "cameras": 42
+  },
+  "background_reopen": {
+    "source_s": [
+      16.903,
+      16.7,
+      18.454
+    ],
+    "layout_s": [
+      0.4,
+      0.131,
+      0.38
+    ],
+    "source_median_s": 16.903,
+    "layout_median_s": 0.38
+  },
+  "remaining_overlap": {
+    "packed_image_blocks": 295,
+    "distinct_packed_image_payloads": 293,
+    "duplicate_packed_image_payload_bytes": 481840,
+    "additional_same_shape_mesh_blocks": 13,
+    "raw_duplicate_positions_and_topology_bytes": 14549916,
+    "verified_equivalent_mesh_blocks": 1,
+    "verified_equivalent_positions_and_topology_bytes": 141080,
+    "largest_same_shape_groups": [
+      {
+        "copies": 2,
+        "first_names": [
+          "梧桐 · 北门 0",
+          "梧桐 · 北门 0.001"
+        ]
+      },
+      {
+        "copies": 2,
+        "first_names": [
+          "梧桐 · 北门 1",
+          "梧桐 · 北门 1.001"
+        ]
+      },
+      {
+        "copies": 2,
+        "first_names": [
+          "梧桐 · 北门 2",
+          "梧桐 · 北门 2.001"
+        ]
+      },
+      {
+        "copies": 3,
+        "first_names": [
+          "Shrubc",
+          "Shrubc",
+          "Shrubc"
+        ]
+      },
+      {
+        "copies": 3,
+        "first_names": [
+          "Shruba",
+          "Shruba",
+          "Shruba"
+        ]
+      },
+      {
+        "copies": 2,
+        "first_names": [
+          "B4 · 蓝白共享单车",
+          "B4 · 明黄共享单车"
+        ]
+      },
+      {
+        "copies": 3,
+        "first_names": [
+          "Shrubd",
+          "Shrubd",
+          "Shrubd"
+        ]
+      },
+      {
+        "copies": 2,
+        "first_names": [
+          "饮水思源 · 齿轮铁砧与书卷",
+          "饮水思源 · 齿轮铁砧与书卷.001"
+        ]
+      }
+    ]
+  },
+  "render_benchmark": {
+    "layout": {
+      "settings": "CONFIG layout engine=BLENDER_WORKBENCH camera=Campus Overview frames=1..1 step=1 resolution=1440x1000@100% samples=workbench format=PNG load_s=0.10",
+      "open_s": 0.1,
+      "render_s": 0.55
+    },
+    "draft": {
+      "settings": "CONFIG draft engine=CYCLES camera=X5 · YifuAir frames=1..1 step=1 resolution=1920x1200@35% samples=6 format=PNG load_s=16.72",
+      "open_s": 16.72,
+      "render_s": 20.28
+    },
+    "review": {
+      "settings": "CONFIG review engine=CYCLES camera=X5 · YifuAir frames=1..1 step=1 resolution=1920x1200@65% samples=24 format=PNG load_s=17.31",
+      "open_s": 17.31,
+      "render_s": 69.05
+    },
+    "final": {
+      "settings": "CONFIG final engine=CYCLES camera=X5 · YifuAir frames=1..1 step=1 resolution=1920x1200@100% samples=64 format=PNG load_s=16.92",
+      "open_s": 16.92,
+      "render_s": 369.49
+    }
+  },
+  "verification": {
+    "original_production_file_hashes_match": true,
+    "original_production_file_count": 11,
+    "layout_plan_ran_frames_1_and_2": true,
+    "north_up_camera": true,
+    "installed_layout_rendered_campus_and_park": true
+  }
+}

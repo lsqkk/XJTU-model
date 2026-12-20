@@ -4,7 +4,7 @@
 
 ## 项目事实
 
-- 日常打开 `engineering/campus-workspace/zones/` 内对应分区。全场检查、相机与动画走 `engineering/campus-workspace/campus-assembly.blend`。按 [分区维护说明](docs/modular-campus.md) 管理链接。
+- 日常打开 `engineering/campus-workspace/zones/` 内对应分区。快速看布局用 `engineering/campus-workspace/campus-preview.blend`，完整场景检查、相机与动画走 `engineering/campus-workspace/campus-assembly.blend`。各入口及参数见 [布局预览与出图模式](docs/campus-preview-and-render.md)，链接按 [分区维护说明](docs/modular-campus.md) 管理。
 - 独立发布文件为 [xingqing-campus.blend](xingqing-campus.blend)。Blender 4.5.3 LTS，单位米，北 +Y，原点在钱学森图书馆南馆附近。
 - X5 独立发布基线为 v0.1.2，295 张在用文件贴图已打包。总装延续原 432 帧时间轴，区文件和 `engineering/campus-workspace/shared/campus-assets.blend` 使用相对链接。
 - 目录分工：`assets/` 是 CC0 资产库；`engineering/` 是脚本、参考、地图、网格和核验；`gallery/` 是最终图和对照图；`videos/` 是素材；`docs/` 是开发记录；`archive/` 是历史。

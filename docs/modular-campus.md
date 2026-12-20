@@ -4,7 +4,7 @@
 
 ## 从哪个文件开始
 
-本地工作目录为 `engineering/campus-workspace/`。改模型时直接打开 `zones/` 里的源文件，Blender 会自动加载它引用的共享资源，无需先打开总装。换全校机位、检查交界、布置整场景灯光或出片时打开总装。根目录 `xingqing-campus.blend` 是 v0.1.2 的独立发布文件，也是这次迁移的对照基线。
+本地工作目录为 `engineering/campus-workspace/`。改模型时直接打开 `zones/` 里的源文件，Blender 会加载它引用的共享资源。快速看校园空间用 [布局预览](campus-preview-and-render.md)。换全校机位、检查交界、布置整场景灯光或出片时打开总装。根目录 `xingqing-campus.blend` 是 v0.1.2 的独立发布文件，也是这次迁移的对照基线。
 
 | 本地入口 | 内容 |
 | --- | --- |

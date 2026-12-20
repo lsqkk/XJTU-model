@@ -94,6 +94,7 @@ The main `.blend` and `.glb` are published on the Releases page to keep the repo
 | [Project notes](docs/project-notes.md) | Version history and what changed in each pass |
 | [Production and review](docs/production-and-review.md) | Build stages, script organization and review workflow |
 | [Modular Blender workspace](docs/modular-campus.md) | Local zone editing, full-scene rendering and portable snapshots |
+| [Campus layout and render modes](docs/campus-preview-and-render.md) | Lightweight campus overview and render presets for editing and production |
 | [History, texture and photogrammetry](docs/history-texture-photogrammetry.md) | Heritage-detail work, COLMAP experiments and photo-texture notes |
 | [Photo-pass review](docs/photo-pass.md) | The library's photo-realism pass: method, results and lessons |
 | [Large files and Git](docs/large-files.md) | How the release assets are published |

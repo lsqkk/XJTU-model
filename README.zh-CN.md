@@ -94,6 +94,7 @@
 | [项目记录](docs/project-notes.md) | 版本演进与各轮改动 |
 | [制作与复核](docs/production-and-review.md) | 建模阶段、脚本组织与复核流程 |
 | [Blender 分区工作工程](docs/modular-campus.md) | 本地分区建模、整场渲染与便携快照 |
+| [布局预览与出图模式](docs/campus-preview-and-render.md) | 轻量全校布局、日常试帧和正式渲染 |
 | [历史质感与摄影测量](docs/history-texture-photogrammetry.md) | 历史细节处理、COLMAP 试验与照片纹理记录 |
 | [照片真实感复核](docs/photo-pass.md) | 图书馆照片真实感处理：方法、结果与经验 |
 | [大文件与 Git](docs/large-files.md) | Release 资产的发布方式 |
