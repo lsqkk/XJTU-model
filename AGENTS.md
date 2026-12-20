@@ -6,7 +6,7 @@
 
 - 日常打开 `engineering/campus-workspace/zones/` 内对应分区。全场检查、相机与动画走 `engineering/campus-workspace/campus-assembly.blend`。按 [分区维护说明](docs/modular-campus.md) 管理链接。
 - 独立发布文件为 [xingqing-campus.blend](xingqing-campus.blend)。Blender 4.5.3 LTS，单位米，北 +Y，原点在钱学森图书馆南馆附近。
-- X5 独立发布基线为 v0.1.2，295 张在用文件贴图已打包。总装延续原 432 帧时间轴，区文件使用相对链接。
+- X5 独立发布基线为 v0.1.2，295 张在用文件贴图已打包。总装延续原 432 帧时间轴，区文件和 `engineering/campus-workspace/shared/campus-assets.blend` 使用相对链接。
 - 目录分工：`assets/` 是 CC0 资产库；`engineering/` 是脚本、参考、地图、网格和核验；`gallery/` 是最终图和对照图；`videos/` 是素材；`docs/` 是开发记录；`archive/` 是历史。
 - README 只做项目首页，不写逐轮工作记录。版本状态、待办和复核结论写入 [docs/project-notes.md](docs/project-notes.md)。
 - 大型二进制（主 .blend、.glb、raw 视频、全景原图、历史 .blend、本地环境）不入 Git；见 [docs/large-files.md](docs/large-files.md)。

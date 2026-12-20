@@ -195,8 +195,14 @@ def compare(original, candidate, output, with_renders):
             bpy.ops.wm.open_mainfile(filepath=str(zone))
             elapsed = perf_counter() - start
             scene = bpy.context.scene
-            if not scene.camera or not scene.objects or bpy.data.libraries:
-                raise RuntimeError(f"Zone could not be opened as a standalone editing file: {zone}.")
+            allowed_library = (candidate.parent / "shared/campus-assets.blend").resolve()
+            dependencies = {Path(bpy.path.abspath(lib.filepath)).resolve()
+                            for lib in bpy.data.libraries if not lib.is_missing}
+            if (not scene.camera or not scene.objects
+                    or any(obj.library for obj in scene.objects)
+                    or any(lib.is_missing for lib in bpy.data.libraries)
+                    or dependencies - {allowed_library}):
+                raise RuntimeError(f"Zone cannot be edited independently of the other zones: {zone}.")
             count = len(scene.objects)
             report["zone_files"][zone.name] = {
                 "bytes": zone.stat().st_size,
