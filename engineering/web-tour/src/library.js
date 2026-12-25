@@ -10,6 +10,7 @@ import { createCampusStream } from './library-spatial.js';
 import { loadDisplay } from './library-display.js';
 import { installSunPenumbra } from './library-shadows.js';
 import { createCampusBaseTexture } from './library-blueprint.js';
+import { createCampusSkeleton } from './library-skeleton.js';
 import { createTourUI } from './library-ui.js';
 import {
   AA_CONFIG, AO_CONFIG, ATMOSPHERE_CONFIG, GROUND_CONFIG, REFLECTION_CONFIG,
@@ -107,7 +108,8 @@ const collision = new Map();
 const wideCollision = [];
 const interiorLights = [];
 const lobbyCenter = new THREE.Vector3(0, 4, -90);
-const PLAZA_SPAWN = new THREE.Vector3(-2, 2.0, 68); // Center of Four Inventions Plaza facing Qian Xuesen Library.
+const PLAZA_SPAWN = new THREE.Vector3(-2, 1.9, 110); // Hero spot on Four Inventions Plaza facing Qian Xuesen Library.
+const LAST_VIEW_KEY = 'xjtu-campus-last-view-v1';
 const _gazeVec = new THREE.Vector3();
 const collisionCell = 12;
 const eye = 1.66;
@@ -115,6 +117,10 @@ const eye = 1.66;
 const vegetationRecords = []; // { mesh, fullCount, isContext, cellId }
 const allMaterials = new Set();
 let campusBaseMesh = null;
+let campusSkeleton = null;
+let fallVelocity = 0;
+let lastViewSavedAt = 0;
+let introMorph = null;
 
 let ready = false;
 let dirty = true;
@@ -994,12 +1000,19 @@ function updateFlight(elapsed, east, north) {
   if (mode === 'landing') {
     const target = landingGround + eye;
     const diff = camera.position.y - target;
-    const spd = Math.abs(diff) > 15 ? 18 : 5;
-    currentSpeed = spd;
-    camera.position.y -= Math.sign(diff) * Math.min(Math.abs(diff), spd * elapsed);
+    // Realistic snappy gravitational acceleration with smooth cushion ease-out near the ground.
+    if (diff > 3.2) {
+      fallVelocity = Math.min(48, fallVelocity + 19.6 * elapsed);
+    } else {
+      const cushion = Math.max(3.5, diff * 4.2);
+      fallVelocity = Math.min(fallVelocity, cushion);
+    }
+    currentSpeed = fallVelocity;
+    camera.position.y -= Math.sign(diff) * Math.min(Math.abs(diff), Math.max(1.5, fallVelocity) * elapsed);
     dirty = true;
     if (Math.abs(diff) < 0.06) {
       feet = landingGround;
+      fallVelocity = 0;
       mode = 'walk';
       currentSpeed = 0;
       document.body.removeAttribute('data-flight');
@@ -1037,9 +1050,14 @@ function updateFlight(elapsed, east, north) {
   const safe = Math.max(0, Math.min(distance, ...hits.map(result => result.distance - 0.26)));
   camera.position.addScaledVector(step, safe);
   const bounds = metadata.bounds || [-95, 95, -112, 148];
-  camera.position.x = THREE.MathUtils.clamp(camera.position.x, bounds[0], bounds[1]);
+  // Expand north boundary generously so users can explore Xingqing Palace Park (兴庆宫).
+  const minX = Math.min(bounds[0], -680);
+  const maxX = Math.max(bounds[1], 680);
+  const northLimit = Math.max(bounds[3], 920);
+  const southLimit = Math.min(bounds[2], -680);
+  camera.position.x = THREE.MathUtils.clamp(camera.position.x, minX, maxX);
   camera.position.y = THREE.MathUtils.clamp(camera.position.y, -3, campusScope ? 325 : 105);
-  camera.position.z = THREE.MathUtils.clamp(camera.position.z, -bounds[3], -bounds[2]);
+  camera.position.z = THREE.MathUtils.clamp(camera.position.z, -northLimit, -southLimit);
   dirty = true;
 }
 
@@ -1413,7 +1431,12 @@ async function start() {
   fillLight = new THREE.AmbientLight(0xfff2e0, 0.07);
   scene.add(hemiLight, fillLight);
 
-  if (campusScope) campusBaseMesh = createCampusGroundBase();
+  if (campusScope) {
+    campusBaseMesh = createCampusGroundBase();
+    campusSkeleton = createCampusSkeleton();
+    campusSkeleton.setOpacity(1.15);
+    scene.add(campusSkeleton.group);
+  }
 
   ui.setLoader('parse', 0.28, '正在解析校园核心几何…', '28%');
   const { node, textureManager } = await loadParts(assetRoot, null, surfacePipeline, (done, total) => {
@@ -1464,6 +1487,7 @@ async function start() {
       spatial = createCampusStream(index, {
         concurrency: settings.prefetch ? 3 : 2,
         prefetch: Boolean(settings.prefetch),
+        maxResident: settings.vegetation === 'low' ? 6 : 9,
         async load(tile) {
           const pipeline = createSurfacePipeline(metadata.materials, assetRoot);
           const built = await loadParts(assetRoot, tile.files, pipeline, null, 2);
@@ -1475,6 +1499,7 @@ async function start() {
           const stats = prepareMeshes(built.node, true, false, tile.id);
           const { batches } = batchVegetation(built.node, scene, 72, false, tile.id);
           campusContext?.show(tile.id, false);
+          campusSkeleton?.setCellLoaded(tile.id, true);
           renderer.shadowMap.needsUpdate = true;
           dirty = true;
           return { id: tile.id, node: built.node, batches, ...stats };
@@ -1482,6 +1507,7 @@ async function start() {
         unload(tile) {
           disposeCampusTile(tile);
           campusContext?.show(tile.id, true);
+          campusSkeleton?.setCellLoaded(tile.id, false);
           renderer.shadowMap.needsUpdate = true;
           dirty = true;
         },
@@ -1490,8 +1516,8 @@ async function start() {
 
       ui.setLoader('render', 0.84, '正在载入图书馆、主楼与核心广场…', '84%');
       await spatial.initialize(camera.position, camera.getWorldDirection(new THREE.Vector3()));
-      // Preload core campus landmarks (Qian Xuesen Library, Four Inventions Plaza, Main Building) so frame 1 is populated.
-      const coreLandmarks = ['0/0', '-1/0', '0/-1', '-1/-1'];
+      // Preload core hero tiles fast so Library & Four Inventions Plaza are solid on frame 1.
+      const coreLandmarks = ['0/0', '-1/0', '0/-1'];
       await spatial.preload(coreLandmarks, (done, total) => {
         const pct = 0.84 + 0.11 * (done / Math.max(1, total));
         ui.setLoader('render', pct, `正在载入核心建筑区块 ${done} / ${total}`, `${Math.round(pct * 100)}%`);
@@ -1563,6 +1589,40 @@ async function start() {
   status.hidden = true;
   ui.finishLoader();
 
+  // Smooth 2D-blueprint -> 3D-wireframe -> real-world glide into last saved view or hero Four Inventions Plaza spot.
+  if (campusScope && !capture && !query.has('camera') && !query.has('pos')) {
+    let targetPos = PLAZA_SPAWN.clone();
+    let targetAngles = new THREE.Euler(0.035, 0, 0, 'YXZ');
+    try {
+      const saved = JSON.parse(localStorage.getItem(LAST_VIEW_KEY) || 'null');
+      if (saved && Array.isArray(saved.pos) && saved.pos.length === 3 && saved.pos.every(Number.isFinite)) {
+        targetPos.set(saved.pos[0], Math.max(1.8, saved.pos[1]), saved.pos[2]);
+        if (Array.isArray(saved.rot) && saved.rot.length === 2 && saved.rot.every(Number.isFinite)) {
+          targetAngles.set(saved.rot[0], saved.rot[1], 0, 'YXZ');
+        }
+      }
+    } catch {}
+    const startPos = new THREE.Vector3(38, 118, 265);
+    const startLook = new THREE.Object3D();
+    startLook.position.copy(startPos);
+    startLook.lookAt(-2, 12, 48);
+    const endQuat = new THREE.Quaternion().setFromEuler(targetAngles);
+    exact = false;
+    camera.position.copy(startPos);
+    camera.quaternion.copy(startLook.quaternion);
+    camera.fov = settings.fov;
+    camera.updateProjectionMatrix();
+    introMorph = {
+      startPos,
+      startQuat: startLook.quaternion.clone(),
+      endPos: targetPos,
+      endQuat,
+      endAngles: targetAngles,
+      t: 0,
+      duration: 1.75,
+    };
+  }
+
   const landmarkPins = getLandmarkPins();
   window.libraryTour = {
     selectCamera: (k, opts) => selectCamera(k, opts),
@@ -1600,7 +1660,34 @@ async function start() {
         SHARED_SURFACE_UNIFORMS.uTime.value = now * 0.001;
       }
 
+      if (introMorph) {
+        introMorph.t += elapsed / introMorph.duration;
+        const u = Math.min(1, introMorph.t);
+        const e = 1 - Math.pow(1 - u, 3);
+        camera.position.lerpVectors(introMorph.startPos, introMorph.endPos, e);
+        camera.quaternion.slerpQuaternions(introMorph.startQuat, introMorph.endQuat, e);
+        angles.setFromQuaternion(camera.quaternion);
+        // Smoothly cross-fade glowing 3D wireframe into crisp unloaded-cell guides.
+        campusSkeleton?.setOpacity(1.15 * (1 - e) + 0.50 * e);
+        dirty = true;
+        if (u >= 1) {
+          angles.copy(introMorph.endAngles);
+          camera.quaternion.copy(introMorph.endQuat);
+          introMorph = null;
+        }
+      }
+
       stepPosition(elapsed);
+
+      if (!capture && ready && !introMorph && now - lastViewSavedAt > 1500) {
+        lastViewSavedAt = now;
+        try {
+          localStorage.setItem(LAST_VIEW_KEY, JSON.stringify({
+            pos: camera.position.toArray().map(n => +n.toFixed(2)),
+            rot: [+(angles.x.toFixed(3)), +(angles.y.toFixed(3))],
+          }));
+        } catch {}
+      }
 
       // Keep 24-bit depth buffer razor-sharp across altitudes without logarithmicDepthBuffer (restores Early-Z).
       if (!exact && !capture) {

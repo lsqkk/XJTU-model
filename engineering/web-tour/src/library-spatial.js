@@ -77,7 +77,7 @@ export function createCampusStream(index, options) {
         options.unload(item.value);
       }
     }
-    const limit = high ? 22 : prefetchRadius >= 2 ? 16 : 12;
+    const limit = high ? 14 : (options.maxResident ?? (prefetchRadius >= 2 ? 10 : 8));
     if (resident.size <= limit) return;
     const evict = [...resident.values()]
       .filter(item => near(item.tile) > 165)
@@ -138,6 +138,7 @@ export function createCampusStream(index, options) {
     configure({ concurrency, prefetch }) {
       if (Number.isFinite(concurrency)) maxConcurrency = Math.max(1, Math.min(4, concurrency));
       if (typeof prefetch === 'boolean') prefetchRadius = prefetch ? 2 : 1;
+      if (Number.isFinite(options.maxResident)) options.maxResident = Math.max(4, Math.min(18, options.maxResident));
     },
     async initialize(position, gaze = null) {
       const first = plan(position, position, gaze)[0];

@@ -253,7 +253,11 @@ export function createTourUI({
       const min = Number(input.min || 0), max = Number(input.max || 100);
       input.style.setProperty('--pct', `${(((Number(s[key]) - min) / Math.max(1, max - min)) * 100).toFixed(1)}%`);
       const badge = document.querySelector(`[data-range-val="${key}"]`);
-      if (badge) badge.textContent = key === 'fov' ? `${s[key]}°` : `${s[key]}%`;
+      if (badge) {
+        if (key === 'fov') badge.textContent = `${s[key]}°`;
+        else if (key === 'renderScale') badge.textContent = `${Math.round(Number(s[key]) * 100)}%`;
+        else badge.textContent = `${s[key]}%`;
+      }
     });
     document.querySelectorAll('[data-seg]').forEach(group => {
       const key = group.dataset.seg;
@@ -332,7 +336,9 @@ export function createTourUI({
   document.querySelectorAll('[data-range]').forEach(input => {
     input.addEventListener('input', () => {
       const key = input.dataset.range;
-      onSettingsChange?.({ ...getSettings(), [key]: Number(input.value) }, key);
+      const next = { ...getSettings(), [key]: Number(input.value) };
+      if (key === 'renderScale') next.preset = 'custom';
+      onSettingsChange?.(next, key);
       syncSettingsUI();
     });
   });

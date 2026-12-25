@@ -38,9 +38,17 @@ canvas { display: block; max-width: 100%; max-height: 100%; }
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  transition: opacity 0.48s ease, visibility 0.48s ease;
+  transition: opacity 0.72s cubic-bezier(0.22, 1, 0.36, 1), transform 0.78s cubic-bezier(0.22, 1, 0.36, 1), visibility 0.72s ease;
+  transform: scale(1);
 }
-#loader.is-done { opacity: 0; visibility: hidden; pointer-events: none; }
+#loader.is-done { opacity: 0; transform: scale(1.09); visibility: hidden; pointer-events: none; }
+
+/* Hide keycap hints & soften landmark dock while actively playing for a cleaner, game-like viewport. */
+body[data-locked] .keycap-strip,
+body[data-flight] .keycap-strip { opacity: 0; pointer-events: none; }
+.landmark-dock { opacity: 0.42; transition: opacity 0.25s ease; }
+.hud-bottom:hover .landmark-dock,
+.landmark-dock:focus-within { opacity: 1; }
 #loader-canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
 .loader-brand {
   position: relative; z-index: 1;

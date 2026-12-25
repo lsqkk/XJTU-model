@@ -61,14 +61,13 @@
       </div>
 
       <div class="action-bar" role="toolbar" aria-label="快捷工具">
-        <button id="review" class="tool-btn accent-soft" hidden title="与 Blender Cycles 同机位对比 (C)">同机位对照</button>
+        <button id="review" class="tool-btn accent-soft" hidden title="与 Blender Cycles 同机位对比 (C)">对照</button>
         <button id="btn-hub-map" class="tool-btn campus-only" title="打开交互式校园地图 (M)">地图</button>
-        <button id="btn-hub-guide" class="tool-btn" title="地标导览与对照 (G)">导览</button>
         <button id="btn-settings" class="tool-btn settings-trigger" title="画面与性能设置 (O)">
           <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.85 1 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
           <span>设置</span>
         </button>
-        <button id="btn-hub-keys" class="tool-btn" title="快捷键总览 (H)">快捷键</button>
+        <button id="btn-hub-guide" class="tool-btn" title="导览 / 快捷键 / 更多菜单 (Esc / G)">菜单</button>
       </div>
     </header>
 
@@ -133,14 +132,11 @@
 
     <!-- Bottom-Right Compact Utility Pills -->
     <div class="hud hud-bottom-right">
-      <button id="btn-reset-pos" class="tool-btn compact-pill" title="回到当前机位原点 (R)">
-        回到原位 <kbd>R</kbd>
+      <button id="btn-reset-pos" class="tool-btn icon-pill" title="回到原位 (R)" aria-label="回到原位">
+        <kbd>R</kbd>
       </button>
       <button id="btn-screenshot" class="tool-btn icon-pill" title="保存高清截图 (P)" aria-label="截图">
         <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>
-      </button>
-      <button id="btn-share" class="tool-btn icon-pill" title="复制视角分享链接" aria-label="分享">
-        <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg>
       </button>
       <button id="btn-fullscreen" class="tool-btn icon-pill" title="全屏切换" aria-label="全屏">
         <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2"><path d="M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3m0 18h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2h3"/></svg>
@@ -209,12 +205,10 @@
                 </div>
               </div>
               <div class="setting-row">
-                <span>渲染比例</span>
-                <div class="seg-group" data-seg="renderScale">
-                  <button type="button" data-val="0.6">60%</button>
-                  <button type="button" data-val="0.8">80%</button>
-                  <button type="button" data-val="1">100%</button>
-                  <button type="button" data-val="1.25">125%</button>
+                <label for="rng-render-scale">渲染清晰度</label>
+                <div class="slider-wrap">
+                  <input id="rng-render-scale" type="range" min="0.4" max="1.5" step="0.05" data-range="renderScale">
+                  <span class="value-pill" data-range-val="renderScale">100%</span>
                 </div>
               </div>
               <div class="setting-row">
