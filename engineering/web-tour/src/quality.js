@@ -4,26 +4,26 @@ export const PRESET_DEFINITIONS = {
   auto: { label: '自动', desc: '根据设备与实时帧率动态平衡画质与流畅度' },
   low: {
     label: '流畅',
-    renderScale: 0.6,
+    renderScale: 0.72,
     shadows: 'near',
     vegetation: 'low',
     ground: 'low',
     ao: 'off',
     atmosphere: 'far',
     reflections: 'env',
-    aa: 'off',
+    aa: 'fxaa',
     wind: false,
   },
   medium: {
     label: '均衡',
-    renderScale: 0.8,
+    renderScale: 0.85,
     shadows: 'soft',
     vegetation: 'medium',
     ground: 'medium',
     ao: 'low',
     atmosphere: 'layer',
     reflections: 'mirror',
-    aa: 'msaa2',
+    aa: 'fxaa',
     wind: true,
   },
   high: {
@@ -53,24 +53,25 @@ export const PRESET_DEFINITIONS = {
 };
 
 export const SHADOW_CONFIG = {
-  off: { enabled: false, size: 1024, pcss: false, minWidth: 200, maxWidth: 420 },
-  near: { enabled: true, size: 1024, pcss: false, minWidth: 165, maxWidth: 380 },
-  soft: { enabled: true, size: 2048, pcss: true, minWidth: 220, maxWidth: 680 },
-  fine: { enabled: true, size: 4096, pcss: true, minWidth: 246, maxWidth: 930 },
+  off: { enabled: false, size: 1024, mode: 'off', pcss: false, minWidth: 200, maxWidth: 420 },
+  near: { enabled: true, size: 1024, mode: 'fast', pcss: false, minWidth: 165, maxWidth: 360 },
+  soft: { enabled: true, size: 2048, mode: 'pcf', pcss: false, minWidth: 210, maxWidth: 620 },
+  fine: { enabled: true, size: 4096, mode: 'pcss', pcss: true, minWidth: 246, maxWidth: 880 },
 };
 
 export const VEGETATION_CONFIG = {
-  low: { density: 0.42, shadows: false, backlight: false, contextDist: 340, windScale: 0.0, alphaBoost: 0.42 },
-  medium: { density: 0.68, shadows: false, backlight: false, contextDist: 560, windScale: 0.6, alphaBoost: 0.45 },
-  high: { density: 0.88, shadows: true, backlight: true, contextDist: 860, windScale: 1.0, alphaBoost: 0.48 },
-  ultra: { density: 1.0, shadows: true, backlight: true, contextDist: 2200, windScale: 1.0, alphaBoost: 0.5 },
+  low: { density: 0.55, shadows: false, backlight: false, contextDist: 280, windScale: 0.0, alphaBoost: 0.28, lodDist: 105 },
+  medium: { density: 0.78, shadows: false, backlight: false, contextDist: 460, windScale: 0.55, alphaBoost: 0.30, lodDist: 145 },
+  high: { density: 0.92, shadows: true, backlight: true, contextDist: 720, windScale: 0.9, alphaBoost: 0.32, lodDist: 210 },
+  ultra: { density: 1.0, shadows: true, backlight: true, contextDist: 1900, windScale: 1.0, alphaBoost: 0.34, lodDist: 360 },
 };
 
+// Higher baseline anisotropy (4x even on low) virtually eliminates roof tile & plaza paving moiré for tiny GPU cost.
 export const GROUND_CONFIG = {
-  low: { anisotropy: 1, bumpScale: 0.35 },
-  medium: { anisotropy: 4, bumpScale: 0.7 },
-  high: { anisotropy: 8, bumpScale: 1.0 },
-  ultra: { anisotropy: 16, bumpScale: 1.15 },
+  low: { anisotropy: 4, bumpScale: 0.38 },
+  medium: { anisotropy: 8, bumpScale: 0.68 },
+  high: { anisotropy: 8, bumpScale: 0.92 },
+  ultra: { anisotropy: 16, bumpScale: 1.08 },
 };
 
 export const AO_CONFIG = {
@@ -89,13 +90,14 @@ export const ATMOSPHERE_CONFIG = {
 
 export const REFLECTION_CONFIG = {
   off: { envIntensity: 0.22, glassBoost: 0.65, waterBoost: 0.55, waterRipple: 0 },
-  env: { envIntensity: 0.48, glassBoost: 1.05, waterBoost: 1.1, waterRipple: 0.5 },
+  env: { envIntensity: 0.48, glassBoost: 1.05, waterBoost: 1.1, waterRipple: 0.4 },
   mirror: { envIntensity: 0.62, glassBoost: 1.38, waterBoost: 1.65, waterRipple: 0.85 },
   fine: { envIntensity: 0.74, glassBoost: 1.62, waterBoost: 1.95, waterRipple: 1.0 },
 };
 
 export const AA_CONFIG = {
   off: 0,
+  fxaa: 0,
   msaa2: 2,
   msaa4: 4,
 };

@@ -144,6 +144,22 @@ export function createCampusStream(index, options) {
       if (!first) throw new Error('当前位置没有校园数据分区');
       await enter(first.tile);
     },
+    async preload(ids = [], onProgress = null) {
+      const targets = ids
+        .map(id => catalog.find(t => t.id === id))
+        .filter(Boolean);
+      let done = 0;
+      await Promise.all(targets.map(async tile => {
+        try {
+          await enter(tile);
+        } catch (error) {
+          console.warn('Preload tile failed:', tile.id, error);
+        } finally {
+          done++;
+          onProgress?.(done, targets.length, tile.id);
+        }
+      }));
+    },
     update(position, now, focus = position, gaze = null) {
       const [x, y] = coordinate(position);
       const qx = gaze ? Math.round(gaze.x * 2) : 0;

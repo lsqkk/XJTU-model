@@ -47,7 +47,7 @@ def optional_cameras(scene):
         "main-hall": (-25, -191, 66, 0, -190, 16),
         "north-axis": (-21, 289, 49, 2, 262, 12),
         "south-gate": (-16, -540, 36, 0, -575, 8),
-        "campus-overview": (126, -461, 310, -8, -113, 8),
+        "campus-overview": (88, -320, 122, -6, -80, 14),
     }
     for key, (x, y, z, tx, ty, tz) in landmarks.items():
         camera = bpy.data.cameras.new("Campus " + key)
@@ -182,7 +182,7 @@ def vegetation_lod(source, budget, scene, foliage):
             continue
         count = min(len(candidates), max(8, round(leaf_budget * len(candidates) / np.count_nonzero(~shell))))
         selection = ((np.arange(count) + .5) * len(candidates) / count).astype(np.int32)
-        expansion = min(3.8, math.sqrt(len(candidates) / count) * 1.15)
+        expansion = min(4.8, math.sqrt(len(candidates) / count) * 1.2)
         copy_faces(p, f, r, source, candidates[selection], expansion)
     return finish_faces(bpy.data.meshes.new(source.name + " canopy LOD"), source.materials, p, f, r, uv_name)
 
@@ -219,14 +219,14 @@ def stage_objects(source, output, metadata):
         near = original in library_objects or parent in library_objects
         far = context_asset(original) or bool(parent and context_asset(parent))
         tree = library.TREES.search(source_data.name) or any(library.TREES.search(m.name) for m in slots if m)
-        # Keep the source library geometry and lower instanced foliage in the surroundings.
+        # Keep source library hero geometry; aggressively lighten mid/far/context foliage to eliminate overdraw & confetti noise.
         target = 0
         if tree:
-            target = 6900 if near else 1300 if far else 5100
+            target = 5200 if near else 680 if far else 3000
         elif far:
-            target = 32_000
+            target = 26_000
         elif not near:
-            target = 110_000
+            target = 100_000
         key = (source_data, slots, target)
         if key not in geometry:
             mesh = bpy.data.meshes.new_from_object(obj, preserve_all_data_layers=True, depsgraph=depsgraph)
@@ -281,9 +281,9 @@ def stage_objects(source, output, metadata):
                 item.matrix_world = matrix
                 item["sourceName"] = source_name
                 registered[name] = cell
-        distant = [row for row in matrices if row[0] != "global" and row[5] >= 1.8]
+        distant = [row for row in matrices if row[0] != "global" and row[5] >= 2.8]
         if distant:
-            limit = 560 if is_tree else min(4800, max(1600, len(mesh.polygons) // 2))
+            limit = 200 if is_tree else min(4200, max(1200, len(mesh.polygons) // 2))
             reduced = vegetation_lod(authored, limit, work, foliage) if foliage else simplify(mesh, limit, work, architectural=not is_tree)
             name = f"ContextPrototype_{index:06d}"
             prototype = bpy.data.objects.new(name, reduced)

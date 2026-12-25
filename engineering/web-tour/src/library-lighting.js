@@ -3,13 +3,16 @@ import {
 } from 'three';
 import { FullScreenQuad } from 'three/addons/postprocessing/Pass.js';
 
-// Dual-scale screen-space ambient occlusion + Blender AgX display LUT + optional filmic vignette.
+// Dual-scale screen-space ambient occlusion + Blender AgX display LUT + optional lightweight FXAA + vignette.
+// Automatically bypasses the offscreen HalfFloat render target when post-processing is not needed.
 export function createContactLighting(renderer, camera, samples = 0) {
   let target = new WebGLRenderTarget(1, 1, {
     type: HalfFloatType,
     depthTexture: new DepthTexture(1, 1),
     samples,
   });
+  let useFxaa = false;
+  let hasDisplay = false;
   const uniforms = {
     image: { value: target.texture },
     sceneDepth: { value: target.depthTexture },
@@ -17,10 +20,14 @@ export function createContactLighting(renderer, camera, samples = 0) {
     inverseProjection: { value: new Matrix4() },
     projectionY: { value: 1 },
     logDepthRange: { value: 1 },
+    useLogDepth: { value: renderer.capabilities.logarithmicDepthBuffer ? 1.0 : 0.0 },
+    cameraNear: { value: 0.1 },
+    cameraFar: { value: 4500 },
     aoTaps: { value: 12 },
     aoStrength: { value: 0.36 },
     aoRadius: { value: 1.25 },
     vignette: { value: 0.0 },
+    fxaaEnabled: { value: 0.0 },
     displayMap: { value: null },
     displayShape: { value: new Vector2() },
     displayResolution: { value: 1 },
@@ -36,15 +43,49 @@ export function createContactLighting(renderer, camera, samples = 0) {
       'uniform sampler2D image,sceneDepth;',
       'uniform vec2 extent;',
       'uniform mat4 inverseProjection;',
-      'uniform float projectionY, logDepthRange, aoStrength, aoRadius, vignette;',
+      'uniform float projectionY, logDepthRange, useLogDepth, cameraNear, cameraFar, aoStrength, aoRadius, vignette, fxaaEnabled;',
       'uniform int aoTaps;',
       '#ifdef USE_BLENDER_DISPLAY',
       'uniform highp sampler3D displayMap;uniform vec2 displayShape;uniform float displayResolution;',
       '#endif',
       'varying vec2 screenUv;',
       'vec3 viewPoint(vec2 uv,float depth){',
-      ' vec4 ray = inverseProjection * vec4(uv*2.-1.,.5,1.);',
-      ' return ray.xyz * ((1.-exp2(depth*logDepthRange))/ray.z);',
+      ' if(useLogDepth > 0.5){',
+      '  vec4 ray = inverseProjection * vec4(uv*2.-1.,.5,1.);',
+      '  return ray.xyz * ((1.-exp2(depth*logDepthRange))/ray.z);',
+      ' }',
+      ' float z = depth * 2. - 1.;',
+      ' vec4 clip = vec4(uv * 2. - 1., z, 1.);',
+      ' vec4 view = inverseProjection * clip;',
+      ' return view.xyz / max(1e-6, view.w);',
+      '}',
+      'vec3 fetchColor(vec2 uv){',
+      ' if(fxaaEnabled < 0.5) return texture2D(image, uv).rgb;',
+      ' vec2 inv = 1. / max(vec2(1.), extent);',
+      ' vec3 rgbNW = texture2D(image, uv + vec2(-1., -1.) * inv).rgb;',
+      ' vec3 rgbNE = texture2D(image, uv + vec2( 1., -1.) * inv).rgb;',
+      ' vec3 rgbSW = texture2D(image, uv + vec2(-1.,  1.) * inv).rgb;',
+      ' vec3 rgbSE = texture2D(image, uv + vec2( 1.,  1.) * inv).rgb;',
+      ' vec3 rgbM  = texture2D(image, uv).rgb;',
+      ' const vec3 luma = vec3(0.299, 0.587, 0.114);',
+      ' float lumaNW = dot(rgbNW, luma);',
+      ' float lumaNE = dot(rgbNE, luma);',
+      ' float lumaSW = dot(rgbSW, luma);',
+      ' float lumaSE = dot(rgbSE, luma);',
+      ' float lumaM  = dot(rgbM,  luma);',
+      ' float lumaMin = min(lumaM, min(min(lumaNW, lumaNE), min(lumaSW, lumaSE)));',
+      ' float lumaMax = max(lumaM, max(max(lumaNW, lumaNE), max(lumaSW, lumaSE)));',
+      ' if (lumaMax - lumaMin < max(0.045, lumaMax * 0.11)) return rgbM;',
+      ' vec2 dir;',
+      ' dir.x = -((lumaNW + lumaNE) - (lumaSW + lumaSE));',
+      ' dir.y =  ((lumaNW + lumaSW) - (lumaNE + lumaSE));',
+      ' float dirReduce = max((lumaNW + lumaNE + lumaSW + lumaSE) * 0.03125, 0.0078125);',
+      ' float rcpDirMin = 1.0 / (min(abs(dir.x), abs(dir.y)) + dirReduce);',
+      ' dir = clamp(dir * rcpDirMin, vec2(-3.5), vec2(3.5)) * inv;',
+      ' vec3 rgbA = 0.5 * (texture2D(image, uv + dir * (1.0/3.0 - 0.5)).rgb + texture2D(image, uv + dir * (2.0/3.0 - 0.5)).rgb);',
+      ' vec3 rgbB = rgbA * 0.5 + 0.25 * (texture2D(image, uv + dir * -0.5).rgb + texture2D(image, uv + dir * 0.5).rgb);',
+      ' float lumaB = dot(rgbB, luma);',
+      ' return (lumaB < lumaMin || lumaB > lumaMax) ? rgbA : rgbB;',
       '}',
       'float sampleOcclusion(vec2 baseUv, vec3 p, vec3 normal, float radius, int count, float rot, float bias){',
       ' float pixelReach=clamp(.5*extent.y*radius*projectionY/max(.08,-p.z),2.,72.);',
@@ -66,7 +107,8 @@ export function createContactLighting(renderer, camera, samples = 0) {
       ' return obscurance * invCount * 2.15;',
       '}',
       'void main(){',
-      ' vec4 imageColor=texture2D(image,screenUv);',
+      ' vec3 baseColor = fetchColor(screenUv);',
+      ' vec4 imageColor = vec4(baseColor, 1.);',
       ' if(aoTaps > 0 && aoStrength > 0.001){',
       '  float depth=texture2D(sceneDepth,screenUv).x;',
       '  vec3 p=viewPoint(screenUv,min(depth,.9999999));',
@@ -129,11 +171,16 @@ export function createContactLighting(renderer, camera, samples = 0) {
       uniforms.aoStrength.value = strength;
       uniforms.aoRadius.value = radius;
     },
+    setFxaa(enabled) {
+      useFxaa = Boolean(enabled);
+      uniforms.fxaaEnabled.value = useFxaa ? 1.0 : 0.0;
+    },
     setVignette(amount) {
       uniforms.vignette.value = amount;
     },
     setDisplay(lut) {
       if (!lut) return;
+      hasDisplay = true;
       uniforms.displayMap.value = lut.texture;
       uniforms.displayShape.value.set(lut.scale, lut.range);
       uniforms.displayResolution.value = lut.resolution;
@@ -144,10 +191,23 @@ export function createContactLighting(renderer, camera, samples = 0) {
       renderer.getDrawingBufferSize(uniforms.extent.value);
       target.setSize(uniforms.extent.value.x, uniforms.extent.value.y);
     },
-    render(scene) {
+    render(scene, { fastBypass = false } = {}) {
+      const needsPost = hasDisplay || uniforms.aoTaps.value > 0 || useFxaa || uniforms.vignette.value > 0.001;
+      if (fastBypass && !hasDisplay && uniforms.aoTaps.value === 0) {
+        renderer.setRenderTarget(null);
+        renderer.render(scene, camera);
+        return { ...renderer.info.render };
+      }
+      if (!needsPost) {
+        renderer.setRenderTarget(null);
+        renderer.render(scene, camera);
+        return { ...renderer.info.render };
+      }
       uniforms.inverseProjection.value.copy(camera.projectionMatrixInverse);
       uniforms.projectionY.value = camera.projectionMatrix.elements[5];
       uniforms.logDepthRange.value = Math.log2(camera.far + 1);
+      uniforms.cameraNear.value = camera.near;
+      uniforms.cameraFar.value = camera.far;
       renderer.setRenderTarget(target);
       renderer.render(scene, camera);
       const geometryDraw = { ...renderer.info.render };

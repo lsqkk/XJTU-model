@@ -130,6 +130,14 @@ try {
     await run(['-b', assembly, '-t', '9', '--python-exit-code','1','-P',exporter,'--',staging,
       ...(values.review ? ['--review'] : []), ...(previous ? ['--reuse-review', previous] : [])],
       join(cache,'campus-usd.log'));
+    // Automatically deduplicate identical images between surface-maps/ and textures/ to save ~100 MB per build.
+    await new Promise((done, reject) => {
+      const py = spawn('python', [join(scripts, 'dedupe-surface-maps.py'), staging, '--apply'], {
+        cwd: root, windowsHide: true, stdio: 'inherit',
+      });
+      py.once('error', reject);
+      py.once('close', code => code ? reject(new Error('dedupe-surface-maps.py failed')) : done());
+    });
     await run(['-b','-t','4','--python-exit-code','1','-P',partition,'--',staging],
       join(cache,'campus-tiles.log'));
     const reused = await reuseMatchingLighting(staging, input);

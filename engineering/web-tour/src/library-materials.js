@@ -76,7 +76,11 @@ export function loadSourceMaps(assetRoot) {
         texture.wrapS = texture.wrapT = wrap;
         texture.anisotropy = 8;
         if (asset.nearest) texture.magFilter = texture.minFilter = NearestFilter;
-        else texture.magFilter = LinearFilter;
+        else {
+          texture.magFilter = LinearFilter;
+          texture.minFilter = LinearMipmapLinearFilter;
+          texture.generateMipmaps = true;
+        }
         texture.needsUpdate = true;
         return texture;
       }));
@@ -402,7 +406,9 @@ function installPreviewChannels(material, options) {
     if (foliage || alphaMask) {
       shader.fragmentShader = shader.fragmentShader.replace('#include <alphatest_fragment>', [
         'float mipSpread = max(length(dFdx(sourceUv)), length(dFdy(sourceUv)));',
-        'diffuseColor.a = clamp(diffuseColor.a * (1. + uAlphaBoost * clamp(mipSpread * ' + (distant ? '24.' : '14.') + ', 0., ' + (distant ? '1.25' : '0.72') + ')), 0., 1.);',
+        // Gentle mip coverage lift prevents crowns vanishing at distance without turning leaves into harsh confetti noise.
+        'float covBoost = uAlphaBoost * clamp(mipSpread * ' + (distant ? '9.' : '6.') + ', 0., ' + (distant ? '0.62' : '0.42') + ');',
+        'diffuseColor.a = clamp(diffuseColor.a * (1. + covBoost), 0., 1.);',
         '#include <alphatest_fragment>',
       ].join('\n'));
     }
@@ -412,13 +418,8 @@ function installPreviewChannels(material, options) {
       '#if NUM_DIR_LIGHTS > 0',
       'if(uLeafBacklight > 0.01){',
       ' float backLight=max(0.,-dot(normal,directionalLights[0].direction));',
-      ' float leafVisibility=1.;',
-      ' #if defined(USE_SHADOWMAP) && NUM_DIR_LIGHT_SHADOWS > 0',
-      ' if(backLight>.018) leafVisibility=getShadow(directionalShadowMap[0],directionalLightShadows[0].shadowMapSize,',
-      '  directionalLightShadows[0].shadowIntensity,directionalLightShadows[0].shadowBias,',
-      '  directionalLightShadows[0].shadowRadius,vDirectionalShadowCoord[0]);',
-      ' #endif',
-      ' reflectedLight.directDiffuse+=material.diffuseColor*directionalLights[0].color*backLight*leafVisibility*.14*uLeafBacklight;',
+      // Skip expensive secondary shadowmap sampling on foliage backlight for distant/low-tier performance.
+      ' reflectedLight.directDiffuse+=material.diffuseColor*directionalLights[0].color*backLight*.13*uLeafBacklight;',
       '}',
       '#endif',
     ].join('\n'));
@@ -428,11 +429,18 @@ function installPreviewChannels(material, options) {
     if (bump || isWater) shader.fragmentShader = shader.fragmentShader.replace('#include <normal_fragment_maps>', [
       '#include <normal_fragment_maps>',
       bump ? [
-        'float materialHeight=sourceSample(sourceHeightMap,sourceHeightU,sourceHeightV,sourceHeightZ,sourceHeightW,sourceHeightMode).g*sourceHeightAmplitude*uBumpScale;',
-        'vec3 pu=dFdx(-vViewPosition),pv=dFdy(-vViewPosition);',
-        'vec3 bu=cross(pv,normal),bv=cross(normal,pu);float area=dot(pu,bu);',
-        'vec3 relief=sign(area)*(clamp(dFdx(materialHeight),-.025,.025)*bu+clamp(dFdy(materialHeight),-.025,.025)*bv);',
-        'normal=normalize(max(1e-10,abs(area))*normal-relief);',
+        // Fade screen-space derivative bump smoothly with distance & grazing angles to kill roof-tile & paving moiré.
+        'float viewDist = length(vViewPosition);',
+        'float bumpDistFade = 1. - smoothstep(18., 75., viewDist);',
+        'float grazingFade = smoothstep(0.18, 0.50, abs(dot(normalize(normal), normalize(vViewPosition))));',
+        'float bumpWeight = uBumpScale * bumpDistFade * grazingFade;',
+        'if(bumpWeight > 0.01){',
+        ' float materialHeight=sourceSample(sourceHeightMap,sourceHeightU,sourceHeightV,sourceHeightZ,sourceHeightW,sourceHeightMode).g*sourceHeightAmplitude*bumpWeight;',
+        ' vec3 pu=dFdx(-vViewPosition),pv=dFdy(-vViewPosition);',
+        ' vec3 bu=cross(pv,normal),bv=cross(normal,pu);float area=dot(pu,bu);',
+        ' vec3 relief=sign(area)*(clamp(dFdx(materialHeight),-.014,.014)*bu+clamp(dFdy(materialHeight),-.014,.014)*bv);',
+        ' normal=normalize(max(1e-10,abs(area))*normal-relief);',
+        '}',
       ].join('\n') : '',
       isWater ? [
         'if(uWaterRipple > 0.001){',
@@ -575,8 +583,8 @@ export function createSurfacePipeline(sources, assetRoot, { distant = false } = 
       }
 
       if (alpha) {
-        material.alphaTest = distant ? Math.min(plan.opacity.cutoff, 0.28) : plan.opacity.cutoff;
-        material.alphaToCoverage = !distant;
+        material.alphaTest = distant ? Math.min(plan.opacity.cutoff, 0.34) : plan.opacity.cutoff;
+        material.alphaToCoverage = false;
         material.opacity = 1;
         material.transparent = false;
         material.side = DoubleSide;

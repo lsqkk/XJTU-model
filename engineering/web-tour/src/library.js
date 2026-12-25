@@ -47,7 +47,8 @@ const SHORTCUT_CAMERAS = campusScope
 const scene = new THREE.Scene();
 const camera = new THREE.PerspectiveCamera(55, 1, 0.05, 450);
 const renderer = new THREE.WebGLRenderer({
-  antialias: true, preserveDrawingBuffer: true, logarithmicDepthBuffer: true,
+  antialias: true, preserveDrawingBuffer: false, logarithmicDepthBuffer: false,
+  powerPreference: 'high-performance',
 });
 renderer.toneMapping = THREE.AgXToneMapping;
 renderer.shadowMap.enabled = !query.has('noshadow');
@@ -78,11 +79,18 @@ let settings = capture
   : initialSettings;
 
 const governor = createAdaptiveGovernor(settings.renderScale);
-const contactLighting = createContactLighting(renderer, camera, capture ? 2 : AA_CONFIG[settings.aa] ?? 2);
+const contactLighting = createContactLighting(renderer, camera, capture ? 2 : AA_CONFIG[settings.aa] ?? 0);
 
-const renderFrame = () => {
-  if (query.has('noao')) renderer.render(scene, camera);
-  else lastDraw = contactLighting.render(scene);
+let isMoving = false;
+let lastMoveTime = 0;
+
+const renderFrame = (forceFullQuality = false) => {
+  if (query.has('noao')) {
+    renderer.render(scene, camera);
+    return;
+  }
+  const fastBypass = !forceFullQuality && !capture && isMoving && settings.ao === 'off' && settings.aa !== 'fxaa';
+  lastDraw = contactLighting.render(scene, { fastBypass });
 };
 
 const matrixFrom = rows => new THREE.Matrix4().set(...rows.flat());
@@ -201,7 +209,7 @@ const ui = createTourUI({
     dirty = true;
   },
   onScreenshot() {
-    renderFrame();
+    renderFrame(true);
     const link = document.createElement('a');
     link.download = `xjtu-${campusScope ? 'campus' : 'library'}-${currentCamera || 'view'}.png`;
     link.href = renderer.domElement.toDataURL('image/png');
@@ -235,7 +243,7 @@ const ui = createTourUI({
       return;
     }
     selectCamera(key);
-    renderFrame();
+    renderFrame(true);
     const webUrl = renderer.domElement.toDataURL('image/png');
     const blenderUrl = new URL('blender-' + key + '.png', assetRoot).href;
     ui.showComparison(webUrl, blenderUrl, CAMERA_LABELS[key] || key);
@@ -279,11 +287,13 @@ function applyRuntimeSettings(reason = 'all') {
     bumpScale: groundCfg.bumpScale,
   });
 
-  // Post-processing AO / Vignette / MSAA
-  contactLighting.configureAO(aoCfg);
+  // Post-processing AO / Vignette / MSAA / FXAA
+  contactLighting.configureAO(isMoving && !capture ? { taps: 0, strength: 0, radius: 0 } : aoCfg);
   contactLighting.setVignette(settings.vignette && !capture ? 0.22 : 0.0);
+  contactLighting.setFxaa(!capture && (settings.aa === 'fxaa' || (settings.aa === 'off' && isMoving)));
   if (reason === 'all' || reason === 'aa' || reason === 'preset') {
-    const samples = capture ? 2 : (!walking ? (AA_CONFIG[settings.aa] ?? 2) : Math.min(2, AA_CONFIG[settings.aa] ?? 0));
+    const baseSamples = AA_CONFIG[settings.aa] ?? 0;
+    const samples = capture ? 2 : (!walking ? baseSamples : Math.min(2, baseSamples));
     contactLighting.quality(samples);
   }
 
@@ -358,7 +368,18 @@ function resize() {
   const frameWidth = exact ? Math.min(width, Math.round(height * 1.6)) : width;
   const frameHeight = exact ? Math.min(height, Math.round(width / 1.6)) : height;
   const scale = settings.adaptive && settings.preset === 'auto' ? governor.scale : settings.renderScale;
-  const dpr = capture ? 1 : Math.min(devicePixelRatio || 1, 2) * scale * (walking ? 0.92 : 1.0);
+  const nativeDpr = Math.min(devicePixelRatio || 1, 2);
+  let dpr;
+  if (capture) {
+    dpr = 1;
+  } else if (isMoving) {
+    // Smooth responsive resolution while moving, dragging, or flying.
+    dpr = Math.max(0.55, nativeDpr * Math.min(scale, 0.85) * 0.76);
+  } else {
+    // Stationary Super-Clarity: render at least native 1.0x crispness when stopped, even on low-end / iGPU laptops.
+    const restFloor = Math.min(nativeDpr, 1.25);
+    dpr = Math.max(restFloor, nativeDpr * Math.max(scale, 1.0));
+  }
   renderer.setPixelRatio(Math.max(0.5, dpr));
   renderer.setSize(frameWidth, frameHeight);
   contactLighting.resize();
@@ -559,7 +580,10 @@ function createCampusGroundBase() {
   const [minX, maxX, minZ, maxZ] = bounds;
   const texture = new THREE.CanvasTexture(canvas);
   texture.colorSpace = THREE.SRGBColorSpace;
-  texture.anisotropy = 4;
+  texture.minFilter = THREE.LinearMipmapLinearFilter;
+  texture.magFilter = THREE.LinearFilter;
+  texture.generateMipmaps = true;
+  texture.anisotropy = 8;
   const geo = new THREE.PlaneGeometry(maxX - minX, maxZ - minZ);
   geo.rotateX(-Math.PI / 2);
   const mat = new THREE.MeshStandardMaterial({
@@ -634,7 +658,8 @@ function createProgressiveContext(definitions) {
     },
     cullByDistance(pos, highView) {
       const vegCfg = VEGETATION_CONFIG[settings.vegetation] || VEGETATION_CONFIG.high;
-      const maxDist = highView ? 3200 : Math.max(420, vegCfg.contextDist + 240);
+      // Tighter distance culling keeps distant campuses fast on iGPU while preserving visible skyline buildings.
+      const maxDist = highView ? Math.max(1150, vegCfg.contextDist * 2.8) : Math.max(360, vegCfg.contextDist + 160);
       const maxDistSq = maxDist * maxDist;
       for (const cell of cells.values()) {
         if (cell.inDetail) {
@@ -708,6 +733,15 @@ function selectCamera(key, { animate = false } = {}) {
   const targetScale = new THREE.Vector3();
   matrixFrom(reference.matrix).decompose(targetPos, targetQuat, targetScale);
   if (key === 'entrance') targetPos.set(-7, 2.5, 58);
+  // Lower the default campus-overview altitude to ~122m framing Main Building, Four Inventions Plaza & Qian Xuesen Library.
+  const overrideOverview = key === 'campus-overview' && campusScope && !capture && targetPos.y > 160;
+  if (overrideOverview) {
+    targetPos.set(88, 122, 320);
+    const lookHelper = new THREE.Object3D();
+    lookHelper.position.copy(targetPos);
+    lookHelper.lookAt(-6, 14, 80);
+    targetQuat.copy(lookHelper.quaternion);
+  }
 
   if (animate && ready && !capture) {
     exact = false;
@@ -724,14 +758,21 @@ function selectCamera(key, { animate = false } = {}) {
     };
   } else {
     transition = null;
-    exact = true;
+    exact = !overrideOverview;
     camera.position.copy(targetPos);
     camera.quaternion.copy(targetQuat);
     angles.setFromQuaternion(camera.quaternion);
-    camera.near = reference.near;
-    camera.far = reference.far;
-    camera.projectionMatrix.copy(matrixFrom(reference.projection));
-    camera.projectionMatrixInverse.copy(camera.projectionMatrix).invert();
+    if (overrideOverview) {
+      camera.fov = settings.fov;
+      camera.near = 1.4;
+      camera.far = 4800;
+      camera.updateProjectionMatrix();
+    } else {
+      camera.near = reference.near;
+      camera.far = reference.far;
+      camera.projectionMatrix.copy(matrixFrom(reference.projection));
+      camera.projectionMatrixInverse.copy(camera.projectionMatrix).invert();
+    }
     resize();
     updateShadow();
   }
@@ -749,27 +790,48 @@ function updateShadow() {
   if (!shadow) return;
   const shCfg = SHADOW_CONFIG[settings.shadows] || SHADOW_CONFIG.soft;
   if (!shCfg.enabled) return;
+
+  const width = campusScope
+    ? THREE.MathUtils.clamp(camera.position.y * 2.5, shCfg.minWidth, shCfg.maxWidth)
+    : shCfg.minWidth;
+  const volume = shadow.shadow.camera;
+  const snappedWidth = 2 * Math.round(width / 2);
+  const texelWorld = snappedWidth / shCfg.size;
+
   if (campusScope) {
     const focus = campusFocus();
-    const x = Math.round(focus.x / 28) * 28;
-    const z = Math.round(focus.z / 28) * 28;
+    // Snap shadow target to texel increments to prevent edge swimming/shimmering during motion.
+    const snapStep = Math.max(4, texelWorld * 8);
+    const x = Math.round(focus.x / snapStep) * snapStep;
+    const z = Math.round(focus.z / snapStep) * snapStep;
     if (shadow.target.position.x !== x || shadow.target.position.z !== z) {
       shadow.target.position.set(x, 0, z);
       renderer.shadowMap.needsUpdate = true;
     }
-  } else shadow.target.position.set(0, 0, -35);
+  } else {
+    shadow.target.position.set(0, 0, -35);
+  }
 
-  const width = campusScope
-    ? THREE.MathUtils.clamp(camera.position.y * 2.6, shCfg.minWidth, shCfg.maxWidth)
-    : shCfg.minWidth;
-  const volume = shadow.shadow.camera;
-  if (Math.abs(volume.right * 2 - width) > 24) {
-    const snapped = 2 * Math.round(width / 2);
-    Object.assign(volume, { left: -snapped / 2, right: snapped / 2, bottom: -snapped / 2, top: snapped / 2 });
+  if (Math.abs(volume.right * 2 - snappedWidth) > 20) {
+    Object.assign(volume, {
+      left: -snappedWidth / 2, right: snappedWidth / 2,
+      bottom: -snappedWidth / 2, top: snappedWidth / 2,
+    });
     volume.updateProjectionMatrix();
     renderer.shadowMap.needsUpdate = true;
   }
-  shadow.shadow.radius = (!shCfg.pcss || query.has('hardshadow')) ? 1 : shadowAngle * 414 * shCfg.size / (volume.right * 2);
+
+  // Scale bias dynamically with shadow texel size to eliminate curved shadow-acne moiré rings on grass, roads, and roofs.
+  shadow.shadow.normalBias = Math.max(0.085, texelWorld * 1.45);
+  shadow.shadow.bias = -Math.max(0.00035, 0.00028 * (snappedWidth / 220));
+
+  // Encode tap tier cleanly for library-shadows.js:
+  // <=1.25 = fast 4-tap PCF, <=2.75 = 9-tap soft PCF, >2.75 = Cycles-like PCSS penumbra.
+  if (!shCfg.pcss || shCfg.mode === 'fast' || query.has('hardshadow')) {
+    shadow.shadow.radius = shCfg.mode === 'pcf' ? 2.1 : 1.0;
+  } else {
+    shadow.shadow.radius = Math.max(3.0, shadowAngle * 414 * shCfg.size / (volume.right * 2));
+  }
   shadow.position.copy(shadow.target.position).add(shadowOffset);
 }
 
@@ -841,8 +903,8 @@ function requestControls() {
   walking = true;
   exact = false;
   camera.fov = mode === 'walk' ? settings.fov : Math.min(82, settings.fov + 4);
-  camera.near = 0.045;
-  camera.far = 5200;
+  camera.near = mode === 'walk' ? 0.12 : Math.max(0.18, Math.min(1.8, camera.position.y * 0.012));
+  camera.far = 4800;
   camera.updateProjectionMatrix();
   status.hidden = true;
   resize();
@@ -1365,8 +1427,14 @@ async function start() {
         status: text => ui.setStreamStatus(text),
       });
 
-      ui.setLoader('render', 0.86, '正在载入当前视角高精度区块…', '86%');
+      ui.setLoader('render', 0.84, '正在载入图书馆、主楼与核心广场…', '84%');
       await spatial.initialize(camera.position, camera.getWorldDirection(new THREE.Vector3()));
+      // Preload core campus landmarks (Qian Xuesen Library, Four Inventions Plaza, Main Building) so frame 1 is populated.
+      const coreLandmarks = ['0/0', '-1/0', '0/-1', '-1/-1'];
+      await spatial.preload(coreLandmarks, (done, total) => {
+        const pct = 0.84 + 0.11 * (done / Math.max(1, total));
+        ui.setLoader('render', pct, `正在载入核心建筑区块 ${done} / ${total}`, `${Math.round(pct * 100)}%`);
+      });
     }
 
     // Progressive context loading: each part renders IMMEDIATELY on completion!
@@ -1383,27 +1451,43 @@ async function start() {
         if (ready && !capture) ui.setStreamStatus(`加载校园建筑 ${idx + 1}/${ctxFiles.length}`);
       };
 
-      const runAllContext = async () => {
+      const runAllContext = async (waitForFirst = 0) => {
         let completed = 0;
         const queue = ctxFiles.map((file, idx) => [file, idx]);
-        const workerCount = onlineLite || capture || camera.position.y > 95 ? 3 : 2;
+        const workerCount = capture ? 3 : 2;
+        let firstReadyResolve;
+        const firstReady = waitForFirst > 0 ? new Promise(resolve => { firstReadyResolve = resolve; }) : Promise.resolve();
         const pump = async () => {
           while (queue.length) {
             const [file, idx] = queue.shift();
             await loadContextPart(file, idx);
             completed++;
             const pct = 0.82 + 0.14 * (completed / ctxFiles.length);
-            if (onlineLite || capture || camera.position.y > 95) {
-              ui.setLoader('render', pct, `加载校园分卷 ${completed} / ${ctxFiles.length}`, `${Math.round(pct * 100)}%`);
+            if (!ready && waitForFirst > 0 && completed <= waitForFirst) {
+              ui.setLoader('render', pct, `加载核心分卷 ${completed} / ${ctxFiles.length}`, `${Math.round(pct * 100)}%`);
+            } else if (ready && !capture) {
+              ui.setStreamStatus(`后台补全校园建筑 ${completed}/${ctxFiles.length}`);
             }
+            if (firstReadyResolve && completed >= waitForFirst) {
+              firstReadyResolve();
+              firstReadyResolve = null;
+            }
+            dirty = true;
           }
         };
-        await Promise.all(Array.from({ length: Math.min(workerCount, ctxFiles.length) }, pump));
-        if (!capture) ui.setStreamStatus('');
+        const running = Promise.all(Array.from({ length: Math.min(workerCount, ctxFiles.length) }, pump))
+          .then(() => {
+            if (!capture) ui.setStreamStatus('');
+          })
+          .catch(error => console.error('Campus context:', error));
+        if (waitForFirst > 0) await firstReady;
+        return running;
       };
 
-      if (onlineLite || capture || camera.position.y > 95) await runAllContext();
-      else runAllContext().catch(error => console.error('Campus context:', error));
+      // Never block initial splash on all 25 context USDC parts (362 MB) during interactive browsing.
+      if (capture) await runAllContext(ctxFiles.length);
+      else if (onlineLite) await runAllContext(Math.min(2, ctxFiles.length));
+      else runAllContext(0);
     }
   }
 
@@ -1456,6 +1540,30 @@ async function start() {
       }
 
       stepPosition(elapsed);
+
+      // Keep 24-bit depth buffer razor-sharp across altitudes without logarithmicDepthBuffer (restores Early-Z).
+      if (!exact && !capture) {
+        const desiredNear = mode === 'walk'
+          ? 0.12
+          : THREE.MathUtils.clamp(camera.position.y * 0.012, 0.18, 1.8);
+        if (Math.abs(camera.near - desiredNear) > desiredNear * 0.2) {
+          camera.near = desiredNear;
+          camera.updateProjectionMatrix();
+        }
+      }
+
+      // Motion-adaptive resolution scaling: stay crisp while still, reduce pixel load while moving/dragging.
+      const movingNow = !capture && (currentSpeed > 0.15 || previewDragging || Boolean(transition));
+      if (movingNow) lastMoveTime = now;
+      const targetMoving = movingNow || (!capture && now - lastMoveTime < 260);
+      if (targetMoving !== isMoving) {
+        isMoving = targetMoving;
+        const aoCfg = getEffectiveTier('ao', AO_CONFIG, ['off', 'low', 'high', 'ultra']);
+        contactLighting.configureAO(isMoving ? { taps: 0, strength: 0, radius: 0 } : aoCfg);
+        contactLighting.setFxaa(settings.aa === 'fxaa' || (settings.aa === 'off' && isMoving));
+        resize();
+        dirty = true;
+      }
 
       if (spatial) {
         updateShadow();
