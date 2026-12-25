@@ -23,10 +23,16 @@
 </p>
 
 <p align="center">
+  <a href="https://lsqkk.github.io/XJTU-model/">
+    <img src="https://img.shields.io/badge/%E5%9C%A8%E7%BA%BF%E4%BD%93%E9%AA%8C-%E7%BD%91%E9%A1%B5%E4%B8%89%E7%BB%B4%E6%BC%AB%E6%B8%B8-f3a6bc?style=for-the-badge&logo=webgl&logoColor=white" alt="在线体验网页三维漫游">
+  </a>
+  &nbsp;
   <a href="https://github.com/lsqkk/XJTU-model/releases/latest">
     <img src="https://img.shields.io/badge/%E4%B8%8B%E8%BD%BD-X5%20%E7%89%88%E6%9C%AC-orange?style=for-the-badge&logo=github&logoColor=white" alt="下载 X5 版本">
   </a>
 </p>
+
+> **无需安装 Blender，打开浏览器即可漫游** — 点击进入 [兴庆校区实时三维网页漫游](https://lsqkk.github.io/XJTU-model/)，支持真实 OSM 蓝图加载、四大发明广场步行/自由飞行无缝切换、FXAA + CAS 自适应锐化、静止超清渲染、Cycles 同机位卷帘对比与本地持久化缓存。（[本地运行与优化说明](docs/library-web-tour.md)）
 
 当前 **X5** 版本基于 Blender 4.5.3 LTS，295 张贴图全部打包在一个 `.blend` 里——39 个 X5 机位、原始 432 帧相机时间轴，以及一座可以步行、航拍、任意角度渲染的校园。
 
@@ -40,8 +46,6 @@
 - [参与贡献](#参与贡献)
 - [许可协议](#许可协议)
 - [致谢](#致谢)
-
-[网页漫游与本地试玩](docs/web-tour.md)
 
 ## 项目亮点
 

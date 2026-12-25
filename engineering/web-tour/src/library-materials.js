@@ -554,12 +554,14 @@ export function createSurfacePipeline(sources, assetRoot, { distant = false } = 
       if (category === 'water') {
         material.roughness = Math.min(material.roughness, 0.055);
         material.metalness = Math.max(material.metalness, 0.14);
-        material.userData.baseEnvIntensity = 1.45;
+        material.userData.baseEnvIntensity = 1.35;
       } else if (category === 'glass') {
-        material.roughness = Math.min(material.roughness, 0.14);
-        material.userData.baseEnvIntensity = 1.25;
+        material.roughness = Math.min(material.roughness, 0.16);
+        material.userData.baseEnvIntensity = 1.12;
       } else {
-        material.userData.baseEnvIntensity = 1.0;
+        // Real dry concrete, brick, and roofs stay matte instead of glossy under sunlight.
+        material.roughness = Math.max(material.roughness, 0.66);
+        material.userData.baseEnvIntensity = 0.48;
       }
       if (material.isMeshPhysicalMaterial) {
         material.ior = plan.values.ior;

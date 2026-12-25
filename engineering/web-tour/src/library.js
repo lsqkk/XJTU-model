@@ -107,6 +107,8 @@ const collision = new Map();
 const wideCollision = [];
 const interiorLights = [];
 const lobbyCenter = new THREE.Vector3(0, 4, -90);
+const PLAZA_SPAWN = new THREE.Vector3(-2, 2.0, 68); // Center of Four Inventions Plaza facing Qian Xuesen Library.
+const _gazeVec = new THREE.Vector3();
 const collisionCell = 12;
 const eye = 1.66;
 
@@ -307,12 +309,12 @@ function applyRuntimeSettings(reason = 'all') {
     scene.fog = null;
   }
 
-  // Reflections & environment intensity
+  // Reflections & environment intensity (keep matte architecture realistic, preserve crisp glass/water reflections)
   scene.environmentIntensity = refCfg.envIntensity;
   for (const mat of allMaterials) {
     if (mat.userData.category === 'water') mat.envMapIntensity = refCfg.waterBoost;
     else if (mat.userData.category === 'glass') mat.envMapIntensity = refCfg.glassBoost;
-    else mat.envMapIntensity = 1.0;
+    else mat.envMapIntensity = mat.userData.baseEnvIntensity ?? 0.48;
     if (reason === 'all' || reason === 'ground' || reason === 'preset') {
       for (const texKey of ['map', 'normalMap', 'roughnessMap', 'metalnessMap']) {
         const tex = mat[texKey];
@@ -485,6 +487,7 @@ function prepareMeshes(node, useCollision = true, isContext = false, cellId = nu
       irradiance?.install(material);
       if (material.userData.category === 'water') material.envMapIntensity = refCfg.waterBoost;
       else if (material.userData.category === 'glass') material.envMapIntensity = refCfg.glassBoost;
+      else material.envMapIntensity = material.userData.baseEnvIntensity ?? 0.48;
       for (const texKey of ['map', 'normalMap', 'roughnessMap', 'metalnessMap']) {
         if (material[texKey]?.isTexture) material[texKey].anisotropy = groundCfg.anisotropy;
       }
@@ -737,7 +740,8 @@ function selectCamera(key, { animate = false } = {}) {
   const targetQuat = new THREE.Quaternion();
   const targetScale = new THREE.Vector3();
   matrixFrom(reference.matrix).decompose(targetPos, targetQuat, targetScale);
-  if (key === 'entrance') targetPos.set(-7, 2.5, 58);
+  // Default ground/walk viewpoint sits cleanly in the center of Four Inventions Plaza (not under library stairs).
+  if (key === 'entrance') targetPos.copy(PLAZA_SPAWN);
   // Lower the default campus-overview altitude to ~122m framing Main Building, Four Inventions Plaza & Qian Xuesen Library.
   const overrideOverview = key === 'campus-overview' && campusScope && !capture && targetPos.y > 160;
   if (overrideOverview) {
@@ -805,8 +809,8 @@ function updateShadow() {
 
   if (campusScope) {
     const focus = campusFocus();
-    // Snap shadow target to texel increments to prevent edge swimming/shimmering during motion.
-    const snapStep = Math.max(4, texelWorld * 8);
+    // Snap shadow target to coarser increments (16m+ during motion) to prevent edge swimming & save iGPU redraws.
+    const snapStep = isMoving ? Math.max(16, texelWorld * 16) : Math.max(8, texelWorld * 8);
     const x = Math.round(focus.x / snapStep) * snapStep;
     const z = Math.round(focus.z / snapStep) * snapStep;
     if (shadow.target.position.x !== x || shadow.target.position.z !== z) {
@@ -842,7 +846,7 @@ function updateShadow() {
 
 function updateInteriorLights() {
   if (!campusScope) return;
-  const nearby = camera.position.distanceToSquared(lobbyCenter) < 105 ** 2;
+  const nearby = camera.position.distanceToSquared(lobbyCenter) < 78 ** 2;
   if (interiorLights[0]?.visible === nearby) return;
   for (const light of interiorLights) light.visible = nearby;
   dirty = true;
@@ -921,14 +925,33 @@ function requestControls() {
 }
 
 function beginWalk() {
-  if (!ready || walking) return;
-  if (['exterior', 'roof', 'ground', 'campus-overview', 'main-hall', 'north-axis', 'south-gate'].includes(currentCamera)) {
-    selectCamera('entrance');
+  if (!ready) return;
+  // Never abruptly snap camera if ground exists right below; only move to Four Inventions Plaza when high in the air.
+  const floor = hit(camera.position.clone().addScaledVector(camera.up, 0.3), down, 35);
+  if (floor && camera.position.y < 38) {
+    feet = floor.point.y;
+    mode = 'landing';
+    landingGround = feet;
+    walking = true;
+    walk.textContent = '正在降落';
+    requestControls();
+    return;
   }
-  const start = camera.position.clone().addScaledVector(camera.up, 0.3);
-  const floor = hit(start, down, 4.5);
+  if (campusScope && camera.position.y >= 38) {
+    const plazaFloor = hit(new THREE.Vector3(PLAZA_SPAWN.x, 12, PLAZA_SPAWN.z), down, 25);
+    const targetY = (plazaFloor?.point?.y ?? 0) + eye;
+    feet = plazaFloor?.point?.y ?? 0;
+    camera.position.set(PLAZA_SPAWN.x, targetY, PLAZA_SPAWN.z);
+    angles.set(-0.04, 0, 0, 'YXZ');
+    camera.quaternion.setFromEuler(angles);
+    mode = 'walk';
+    walk.textContent = '步行中';
+    requestControls();
+    ui.toast('已前往四大发明广场正中央');
+    return;
+  }
   if (!floor) {
-    ui.toast('当前位置无地面，可点击「飞行」或按 F 自由浏览');
+    ui.toast('当前位置无地面，可直接使用 WASD / Q / E 飞行浏览');
     return;
   }
   feet = floor.point.y;
@@ -1045,7 +1068,20 @@ function stepPosition(elapsed) {
 
   const east = Number(keys.has('KeyD')) - Number(keys.has('KeyA'));
   const north = Number(keys.has('KeyW')) - Number(keys.has('KeyS'));
-  if (!walking) return;
+  const vertInput = Number(keys.has('Space') || keys.has('KeyE')) - Number(keys.has('ControlLeft') || keys.has('ControlRight') || keys.has('KeyQ') || keys.has('KeyC'));
+  // Allow immediate WASD / Q / E flight right after load without forcing a click on "Start Walk".
+  if (!walking) {
+    if (ready && !ui.hasOpenModal() && (east || north || vertInput)) {
+      exact = false;
+      walking = true;
+      mode = 'flight';
+      document.body.setAttribute('data-flight', '');
+      flightBtn.setAttribute('aria-pressed', 'true');
+      walk.textContent = '飞行中';
+      updateFlight(elapsed, east, north);
+    }
+    return;
+  }
   if (mode !== 'walk') {
     updateFlight(elapsed, east, north);
     return;
@@ -1096,10 +1132,27 @@ document.addEventListener('pointerlockchange', () => {
 });
 
 renderer.domElement.addEventListener('pointerdown', event => {
-  if (!ready || walking || ui.hasOpenModal()) return;
+  if (!ready || ui.hasOpenModal()) return;
+  if (walking && !document.pointerLockElement) {
+    renderer.domElement.requestPointerLock?.()?.catch?.(() => {});
+    return;
+  }
+  if (walking) return;
   previewDragging = true;
   lastDragX = event.clientX;
   lastDragY = event.clientY;
+});
+renderer.domElement.addEventListener('dblclick', () => {
+  if (!ready || ui.hasOpenModal()) return;
+  if (!walking) {
+    exact = false;
+    walking = true;
+    mode = camera.position.y > 12 ? 'flight' : 'walk';
+    document.body.toggleAttribute('data-flight', mode === 'flight');
+    flightBtn.setAttribute('aria-pressed', String(mode === 'flight'));
+    walk.textContent = mode === 'flight' ? '飞行中' : '步行中';
+  }
+  requestControls();
 });
 window.addEventListener('pointerup', () => { previewDragging = false; });
 document.addEventListener('mousemove', event => {
@@ -1228,6 +1281,9 @@ document.addEventListener('keydown', event => {
     }
   }
   if (walking) keys.add(event.code);
+  else if (ready && !ui.hasOpenModal() && ['KeyW', 'KeyA', 'KeyS', 'KeyD', 'KeyQ', 'KeyE', 'ShiftLeft', 'ShiftRight'].includes(event.code)) {
+    keys.add(event.code);
+  }
 });
 
 document.addEventListener('keyup', event => keys.delete(event.code));
@@ -1575,8 +1631,8 @@ async function start() {
       if (spatial) {
         updateShadow();
         updateInteriorLights();
-        const gaze = camera.getWorldDirection(new THREE.Vector3());
-        spatial.update(camera.position, now, campusFocus(), gaze);
+        camera.getWorldDirection(_gazeVec);
+        spatial.update(camera.position, now, campusFocus(), _gazeVec);
         if (campusContext && now - lastCullUpdate > 260) {
           lastCullUpdate = now;
           campusContext.cullByDistance(camera.position, camera.position.y > 95);

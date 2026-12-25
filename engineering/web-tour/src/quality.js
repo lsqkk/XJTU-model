@@ -89,10 +89,10 @@ export const ATMOSPHERE_CONFIG = {
 };
 
 export const REFLECTION_CONFIG = {
-  off: { envIntensity: 0.22, glassBoost: 0.65, waterBoost: 0.55, waterRipple: 0 },
-  env: { envIntensity: 0.48, glassBoost: 1.05, waterBoost: 1.1, waterRipple: 0.4 },
-  mirror: { envIntensity: 0.62, glassBoost: 1.38, waterBoost: 1.65, waterRipple: 0.85 },
-  fine: { envIntensity: 0.74, glassBoost: 1.62, waterBoost: 1.95, waterRipple: 1.0 },
+  off: { envIntensity: 0.14, glassBoost: 0.55, waterBoost: 0.45, waterRipple: 0 },
+  env: { envIntensity: 0.24, glassBoost: 0.90, waterBoost: 0.95, waterRipple: 0 },
+  mirror: { envIntensity: 0.34, glassBoost: 1.15, waterBoost: 1.35, waterRipple: 0.75 },
+  fine: { envIntensity: 0.44, glassBoost: 1.35, waterBoost: 1.60, waterRipple: 1.0 },
 };
 
 export const AA_CONFIG = {

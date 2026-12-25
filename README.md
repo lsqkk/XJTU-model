@@ -23,10 +23,16 @@
 </p>
 
 <p align="center">
+  <a href="https://lsqkk.github.io/XJTU-model/">
+    <img src="https://img.shields.io/badge/Launch-Interactive%20Web%20Tour-f3a6bc?style=for-the-badge&logo=webgl&logoColor=white" alt="Launch interactive web tour">
+  </a>
+  &nbsp;
   <a href="https://github.com/lsqkk/XJTU-model/releases/latest">
     <img src="https://img.shields.io/badge/Download-X5%20release-orange?style=for-the-badge&logo=github&logoColor=white" alt="Download the X5 release">
   </a>
 </p>
+
+> **Explore right in your browser** — No Blender required. Open the [interactive Xingqing Campus 3D web tour](https://lsqkk.github.io/XJTU-model/) with an OSM blueprint loader, instant camera presets, FXAA + CAS adaptive sharpening, still-frame clarity boost, Cycles comparison slider, and persistent caching. ([Local setup & details](docs/library-web-tour.md))
 
 The current **X5** release is built for Blender 4.5.3 LTS and packs 295 textures into a single `.blend` — 39 X5 cameras, the original 432-frame camera timeline, and a campus you can walk, fly or render through.
 
@@ -40,8 +46,6 @@ The current **X5** release is built for Blender 4.5.3 LTS and packs 295 textures
 - [Contributing](#contributing)
 - [License](#license)
 - [Acknowledgements](#acknowledgements)
-
-[Browser tour and local preview](docs/web-tour.md)
 
 ## Highlights
 
