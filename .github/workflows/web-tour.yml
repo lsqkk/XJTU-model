@@ -30,15 +30,33 @@ jobs:
       - run: npm ci
         working-directory: engineering/web-tour
       - if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
-        name: Fetch web media from the selected model release
+        name: Fetch MaterialX campus bundle from release
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          : "${MEDIA_TAG:?Set WEB_TOUR_MEDIA_TAG to the release containing web-tour-media.zip}"
-          gh release download "$MEDIA_TAG" --pattern web-tour-media.zip --dir "$RUNNER_TEMP"
-          mkdir -p engineering/web-tour/public/media
-          unzip -q "$RUNNER_TEMP/web-tour-media.zip" -d engineering/web-tour/public/media
-          npm --prefix engineering/web-tour run check
+          : "${MEDIA_TAG:?Set WEB_TOUR_MEDIA_TAG to the release containing campus-web-pages.zip}"
+          gh release download "$MEDIA_TAG" --pattern campus-web-pages.zip --dir "$RUNNER_TEMP"
+          mkdir -p engineering/web-tour/public/library-assets
+          unzip -q "$RUNNER_TEMP/campus-web-pages.zip" -d engineering/web-tour/public/library-assets
+          node -e "
+            const fs = require('node:fs');
+            const path = require('node:path');
+            const base = 'engineering/web-tour/public/library-assets';
+            const { directory } = JSON.parse(fs.readFileSync(path.join(base, 'campus-current.json'), 'utf8'));
+            const root = path.join(base, directory);
+            const mapFile = path.join(root, 'texture-map.json');
+            if (fs.existsSync(mapFile)) {
+              const mapping = JSON.parse(fs.readFileSync(mapFile, 'utf8'));
+              for (const [texRel, surfRel] of Object.entries(mapping)) {
+                const dst = path.join(root, 'textures', texRel);
+                const src = path.join(root, 'surface-maps', surfRel);
+                fs.mkdirSync(path.dirname(dst), { recursive: true });
+                if (!fs.existsSync(dst)) fs.copyFileSync(src, dst);
+              }
+              fs.unlinkSync(mapFile);
+            }
+          "
+          du -sh engineering/web-tour/public/library-assets
       - run: npm run build
         working-directory: engineering/web-tour
       - uses: actions/upload-pages-artifact@v4

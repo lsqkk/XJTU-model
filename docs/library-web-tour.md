@@ -1,6 +1,6 @@
 # 兴庆校区与钱学森图书馆本地漫游
 
-[全校试玩](http://127.0.0.1:4176/library.html?scope=campus) · [图书馆试玩](http://127.0.0.1:4176/library.html) · [渲染交接](library-rendering-next-handoff.md)
+[线上主页](https://lsqkk.github.io/XJTU-model/) · [本地预览](http://127.0.0.1:4176/) · [渲染交接](library-rendering-next-handoff.md)
 
 ## 产品化 UI 与交互
 

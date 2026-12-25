@@ -194,14 +194,16 @@ export function createTourUI({
     }
   }
 
+  const GUIDE_CAMERAS = GUIDE_CATALOG.filter(item => campusScope || !item.campus);
   function buildGuideCards() {
     if (!guideGrid) return;
     const camState = getCameraState?.();
     const pos = camState?.position;
     const cur = camState?.currentCamera;
-    const items = GUIDE_CATALOG.filter(item => campusScope || !item.campus);
+    const allowedReview = camState?.reviewCameras || (campusScope ? ['campus-overview', 'south-gate', 'main-hall', 'north-axis'] : ['north', 'interior', 'exterior', 'roof', 'ground']);
     guideGrid.innerHTML = '';
-    for (const item of items) {
+    for (const item of GUIDE_CAMERAS) {
+      const canCompare = item.compare && allowedReview.includes(item.id);
       const meta = camState?.cameras?.[item.id];
       let distText = '';
       if (pos && meta?.matrix) {
@@ -220,7 +222,7 @@ export function createTourUI({
         <p>${item.desc}</p>
         <div class="guide-card-actions">
           <button type="button" class="btn-go" data-go="${item.id}">前往</button>
-          ${item.compare ? `<button type="button" class="btn-cmp" data-cmp="${item.id}">对照</button>` : ''}
+          ${canCompare ? `<button type="button" class="btn-cmp" data-cmp="${item.id}">对照</button>` : ''}
         </div>
       `;
       card.querySelector('[data-go]')?.addEventListener('click', () => {

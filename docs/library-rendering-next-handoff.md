@@ -1,6 +1,6 @@
 # 兴庆校区网页渲染交接
 
-[全校试玩](http://127.0.0.1:4176/library.html?scope=campus) · [图书馆试玩](http://127.0.0.1:4176/library.html) · [构建、九组对照与 UI 说明](library-web-tour.md)
+[线上主页](https://lsqkk.github.io/XJTU-model/) · [本地预览](http://127.0.0.1:4176/) · [构建、九组对照与 UI 说明](library-web-tour.md)
 
 ## 当前版本与完成度
 

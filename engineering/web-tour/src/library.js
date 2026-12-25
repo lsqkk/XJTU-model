@@ -24,7 +24,7 @@ const flightBtn = document.querySelector('#flight');
 const review = document.querySelector('#review');
 const query = new URLSearchParams(location.search);
 const capture = query.has('capture');
-const campusScope = query.get('scope') === 'campus';
+const campusScope = query.get('scope') !== 'library';
 document.body.toggleAttribute('data-campus', campusScope);
 document.body.toggleAttribute('data-capture', capture);
 
@@ -143,7 +143,7 @@ const ui = createTourUI({
   capture,
   getSettings: () => settings,
   getHardware: () => hardware,
-  getCameraState: () => ({ position: camera.position, currentCamera, cameras: metadata?.cameras }),
+  getCameraState: () => ({ position: camera.position, currentCamera, cameras: metadata?.cameras, reviewCameras: metadata?.reviewCameras }),
   onSettingsChange(next, changedKey) {
     settings = next;
     saveSettings(settings);
@@ -1313,7 +1313,7 @@ async function start() {
   batchVegetation(node, scene, 72, false);
   if (!meshes) throw new Error('USD 中没有可显示的网格');
 
-  selectCamera(query.get('camera') || 'entrance');
+  selectCamera(query.get('camera') || (campusScope ? 'campus-overview' : 'entrance'));
   // Optional URL deep-link restoration
   if (!capture && query.has('pos')) {
     const p = query.get('pos').split(',').map(Number);
@@ -1333,40 +1333,43 @@ async function start() {
 
   if (campusScope) {
     const index = await getJson(new URL('tiles.json', assetRoot));
-    totalTileCount = Object.keys(index.tiles).length;
+    const onlineLite = Boolean(index.lite);
+    totalTileCount = onlineLite ? Object.keys(index.context?.roots || {}).length : Object.keys(index.tiles).length;
     campusContext = createProgressiveContext(index.context?.roots || {});
 
-    spatial = createCampusStream(index, {
-      concurrency: settings.prefetch ? 3 : 2,
-      prefetch: Boolean(settings.prefetch),
-      async load(tile) {
-        const pipeline = createSurfacePipeline(metadata.materials, assetRoot);
-        const built = await loadParts(assetRoot, tile.files, pipeline, null, 2);
-        const ts = await built.textureManager.startLoading();
-        await pipeline.ready();
-        campusTilesReport.set(tile.id, { ...pipeline.report(), textureStats: ts });
-        built.node.rotation.x = -Math.PI / 2;
-        scene.add(built.node);
-        const stats = prepareMeshes(built.node, true, false, tile.id);
-        const { batches } = batchVegetation(built.node, scene, 72, false, tile.id);
-        campusContext?.show(tile.id, false);
-        renderer.shadowMap.needsUpdate = true;
-        dirty = true;
-        return { id: tile.id, node: built.node, batches, ...stats };
-      },
-      unload(tile) {
-        disposeCampusTile(tile);
-        campusContext?.show(tile.id, true);
-        renderer.shadowMap.needsUpdate = true;
-        dirty = true;
-      },
-      status: text => ui.setStreamStatus(text),
-    });
+    if (!onlineLite) {
+      spatial = createCampusStream(index, {
+        concurrency: settings.prefetch ? 3 : 2,
+        prefetch: Boolean(settings.prefetch),
+        async load(tile) {
+          const pipeline = createSurfacePipeline(metadata.materials, assetRoot);
+          const built = await loadParts(assetRoot, tile.files, pipeline, null, 2);
+          const ts = await built.textureManager.startLoading();
+          await pipeline.ready();
+          campusTilesReport.set(tile.id, { ...pipeline.report(), textureStats: ts });
+          built.node.rotation.x = -Math.PI / 2;
+          scene.add(built.node);
+          const stats = prepareMeshes(built.node, true, false, tile.id);
+          const { batches } = batchVegetation(built.node, scene, 72, false, tile.id);
+          campusContext?.show(tile.id, false);
+          renderer.shadowMap.needsUpdate = true;
+          dirty = true;
+          return { id: tile.id, node: built.node, batches, ...stats };
+        },
+        unload(tile) {
+          disposeCampusTile(tile);
+          campusContext?.show(tile.id, true);
+          renderer.shadowMap.needsUpdate = true;
+          dirty = true;
+        },
+        status: text => ui.setStreamStatus(text),
+      });
 
-    ui.setLoader('render', 0.86, '正在载入当前视角高精度区块…', '86%');
-    await spatial.initialize(camera.position, camera.getWorldDirection(new THREE.Vector3()));
+      ui.setLoader('render', 0.86, '正在载入当前视角高精度区块…', '86%');
+      await spatial.initialize(camera.position, camera.getWorldDirection(new THREE.Vector3()));
+    }
 
-    // Progressive context loading: each part renders IMMEDIATELY on completion instead of blocking 178s!
+    // Progressive context loading: each part renders IMMEDIATELY on completion!
     const ctxFiles = index.context?.files || [];
     if (ctxFiles.length) {
       const loadContextPart = async (file, idx) => {
@@ -1376,20 +1379,22 @@ async function start() {
         await pipeline.ready();
         campusTilesReport.set('context-' + idx, { ...pipeline.report(), textureStats: ts });
         campusContext.addPart(built.node);
-        if (ready && !capture) ui.setStreamStatus(`补充远景 ${idx + 1}/${ctxFiles.length}`);
+        if (onlineLite) prepareMeshes(built.node, true, false);
+        if (ready && !capture) ui.setStreamStatus(`加载校园建筑 ${idx + 1}/${ctxFiles.length}`);
       };
 
       const runAllContext = async () => {
         let completed = 0;
         const queue = ctxFiles.map((file, idx) => [file, idx]);
-        const workerCount = capture || camera.position.y > 95 ? 3 : 2;
+        const workerCount = onlineLite || capture || camera.position.y > 95 ? 3 : 2;
         const pump = async () => {
           while (queue.length) {
             const [file, idx] = queue.shift();
             await loadContextPart(file, idx);
             completed++;
-            if (capture || camera.position.y > 95) {
-              ui.setLoader('render', 0.86 + 0.12 * (completed / ctxFiles.length), `加载远景体量 ${completed} / ${ctxFiles.length}`, `${Math.round((0.86 + 0.12 * (completed / ctxFiles.length)) * 100)}%`);
+            const pct = 0.82 + 0.14 * (completed / ctxFiles.length);
+            if (onlineLite || capture || camera.position.y > 95) {
+              ui.setLoader('render', pct, `加载校园分卷 ${completed} / ${ctxFiles.length}`, `${Math.round(pct * 100)}%`);
             }
           }
         };
@@ -1397,7 +1402,7 @@ async function start() {
         if (!capture) ui.setStreamStatus('');
       };
 
-      if (capture || camera.position.y > 95) await runAllContext();
+      if (onlineLite || capture || camera.position.y > 95) await runAllContext();
       else runAllContext().catch(error => console.error('Campus context:', error));
     }
   }
@@ -1458,6 +1463,13 @@ async function start() {
         const gaze = camera.getWorldDirection(new THREE.Vector3());
         spatial.update(camera.position, now, campusFocus(), gaze);
         if (campusContext && now - lastCullUpdate > 260) {
+          lastCullUpdate = now;
+          campusContext.cullByDistance(camera.position, camera.position.y > 95);
+        }
+      } else if (campusContext) {
+        updateShadow();
+        updateInteriorLights();
+        if (now - lastCullUpdate > 260) {
           lastCullUpdate = now;
           campusContext.cullByDistance(camera.position, camera.position.y > 95);
         }
