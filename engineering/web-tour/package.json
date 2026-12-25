@@ -1,0 +1,23 @@
+{
+  "name": "xingqing-web-tour",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite --host 127.0.0.1",
+    "build": "vite build",
+    "check": "node scripts/check-assets.mjs",
+    "library:build": "node scripts/build-library.mjs",
+    "library:serve": "vite --host 127.0.0.1 --port 4176 --strictPort --open /library.html",
+    "campus:build": "node scripts/build-campus.mjs"
+  },
+  "dependencies": {
+    "lightusd": "1.0.0",
+    "meshoptimizer": "1.0.1",
+    "three": "0.180.0",
+    "three-mesh-bvh": "0.9.8"
+  },
+  "devDependencies": {
+    "vite": "8.4.5"
+  }
+}

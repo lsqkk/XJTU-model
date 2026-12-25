@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel='icon' href='data:,'>
+  <meta name="theme-color" content="#151813">
+  <meta name="description" content="在浏览器中飞过西安交通大学兴庆校区，循校园中轴探访地标，进入 Blender Cycles 全景。">
+  <title>兴庆漫游 · 西安交通大学</title>
+</head>
+<body>
+  <main id="home" class="atlas-home">
+    <section class="atlas-map" aria-label="兴庆校区总平面">
+      <div class="atlas-frame">
+        <img src="./media/atlas.webp" alt="由 Blender Cycles 渲染的兴庆校区北向俯视图" fetchpriority="high">
+        <div id="home-map-pins" class="atlas-pins"></div>
+        <div class="atlas-map-legend"><strong>↑ 北</strong><span><i></i> 100 m</span></div>
+      </div>
+      <small class="atlas-credit">校园总平面 · Cycles 渲染</small>
+    </section>
+
+    <aside class="atlas-guide" aria-labelledby="hero-title">
+      <div class="atlas-intro">
+        <p class="atlas-campus">西安交通大学</p>
+        <h1 id="hero-title">兴庆校区</h1>
+        <div class="hero-actions">
+          <button class="primary" id="hero-explore">进入 3D 漫游 <span aria-hidden="true">↗</span></button>
+          <button class="secondary" id="hero-route">中轴路线 <span aria-hidden="true">→</span></button>
+        </div>
+        <small class="size" id="home-size"></small>
+      </div>
+      <section class="directory" aria-labelledby="directory-title">
+        <div class="section-head">
+          <h2 id="directory-title">地标</h2>
+          <label class="search"><span aria-hidden="true">⌕</span><input id="search" type="search" placeholder="搜索地点" aria-label="搜索地标"></label>
+        </div>
+        <div id="landmarks" class="cards"></div>
+        <p id="empty" hidden>没有找到地标。</p>
+      </section>
+      <p class="guide-source"><a href="https://github.com/lsqkk/XJTU-model" target="_blank" rel="noopener">开源项目 ↗</a></p>
+    </aside>
+  </main>
+
+  <section id="explorer" class="explorer" aria-label="校园漫游" hidden>
+    <img class="scene-poster" id="scene-poster" alt="">
+    <div id="viewport"></div>
+    <div class="scene-toolbar">
+      <button class="tool" id="back" aria-label="返回总览">← <span>总览</span></button>
+      <div class="segmented" aria-label="视角">
+        <button id="orbit" aria-pressed="true">环绕</button>
+        <button id="fly" aria-pressed="false">自由飞行</button>
+        <button id="walk" aria-pressed="false">地面视角</button>
+      </div>
+      <div class="tools"><button id="route-tab" class="tool route-button">中轴导览</button><button id="share" class="tool">分享视角</button></div>
+    </div>
+    <div class="map-panel">
+      <div class="map-head"><span>校园地图</span><span id="compass">↑ N</span></div>
+      <div id="map" class="map"><img src="./media/atlas-mini.webp" alt="兴庆校区俯视图"><span id="map-camera" aria-hidden="true">▲</span></div>
+    </div>
+    <article class="place-panel" id="place-panel" hidden>
+      <div class="place-media"><img id="place-image" alt=""><button class="tool" id="close-place" aria-label="关闭地点卡片">×</button></div>
+      <div class="place-content">
+        <p id="place-meta" class="kicker"></p><h2 id="place-name"></h2><p id="place-copy"></p>
+        <div class="place-actions">
+          <button id="panorama" class="primary" hidden>进入 Cycles 全景 ↗</button>
+        </div>
+        <div class="route-controls" id="route-controls" hidden>
+          <button id="previous-stop" class="tool">← 上一站</button><span id="route-position"></span><button id="next-stop" class="tool">下一站 →</button>
+        </div>
+      </div>
+    </article>
+    <div id="scene-status" class="scene-status" role="status"></div>
+    <button id="retry" class="primary retry" hidden>重试加载</button>
+    <button id="leave-pano" class="primary leave-pano" hidden>← 回到实时 3D</button>
+    <div class="scene-bottom">
+      <p id="instructions"></p>
+      <div class="tools"><button id="reset" class="tool">复位</button><button id="quality" class="tool" aria-haspopup="dialog">画面设置</button></div>
+    </div>
+<dialog id="settings" class="settings" aria-labelledby="settings-title">
+      <form method="dialog">
+        <div class="settings-head"><div><p class="kicker">XINGQING ATLAS</p><h2 id="settings-title">漫游设置</h2></div><button class="tool" aria-label="关闭设置">×</button></div>
+        <fieldset><legend>镜头与操作</legend>
+          <label>视野范围 <input id="set-fov" type="range" min="38" max="95" value="64"><output for="set-fov">64°</output></label>
+          <label>转向灵敏度 <input id="set-sensitivity" type="range" min="25" max="200" value="85"><output for="set-sensitivity">85%</output></label>
+        </fieldset>
+        <fieldset><legend>画面</legend>
+          <label>画质预设 <select id="set-preset"><option value="cinema">电影</option><option value="high" selected>高</option><option value="balanced">均衡</option><option value="custom">自定义</option></select></label>
+          <label>渲染比例 <select id="set-scale"><option value="0.7">70%</option><option value="0.85">85%</option><option value="1" selected>100%</option><option value="1.25">125%</option><option value="1.5">150%</option></select></label>
+          <label>帧率上限 <select id="set-fps"><option value="30">30 FPS</option><option value="60" selected>60 FPS</option><option value="90">90 FPS</option><option value="0">不限</option></select></label>
+          <label>日光阴影 <select id="set-shadows"><option value="off">关闭</option><option value="near">近景</option><option value="soft" selected>柔和</option><option value="fine">精细</option></select></label>
+          <label>大气透视 <input id="set-fog" type="checkbox" checked></label>
+          <label>环境反射 <input id="set-reflections" type="checkbox" checked></label>
+          <label>校园地图 <input id="set-map" type="checkbox" checked></label>
+        </fieldset>
+        <div class="settings-foot"><button type="button" id="settings-reset" class="tool">恢复默认</button><button class="primary">返回漫游</button></div>
+      </form>
+    </dialog>
+    <div id="crosshair" class="crosshair" aria-hidden="true" hidden></div>
+    <div id="loading" class="loading" role="status" hidden><span id="loading-stage">准备兴庆校区</span><progress id="load-progress" max="100"></progress><small id="loading-bytes"></small></div>
+    <div id="touch-controls" class="touch-controls" hidden aria-label="移动控制">
+      <button data-key="KeyW" aria-label="向前">↑</button>
+      <button data-key="KeyA" aria-label="向左">←</button>
+      <button data-key="KeyS" aria-label="向后">↓</button>
+      <button data-key="KeyD" aria-label="向右">→</button>
+      <button data-key="KeyE" aria-label="上升" class="vertical">＋</button>
+      <button data-key="KeyQ" aria-label="下降" class="vertical">−</button>
+    </div>
+  </section>
+
+  <footer>
+    <span>兴庆校区 3D 模型 © lsqkk</span>
+    <span><a href="https://github.com/lsqkk/XJTU-model/blob/main/NOTICE.md">模型与素材许可</a> <b>·</b> © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a></span>
+  </footer>
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,428 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="icon" href="data:,">
+  <title>西安交通大学 · 兴庆校区三维漫游</title>
+  <link rel="stylesheet" href="./src/library.css">
+</head>
+<body>
+  <main aria-label="兴庆校区三维漫游">
+    <div id="viewport"></div>
+
+    <!-- Fullscreen Architectural Blueprint Loading Screen -->
+    <div id="loader" aria-live="polite" aria-label="正在加载三维校园">
+      <canvas id="loader-canvas"></canvas>
+      <div class="loader-brand">
+        <span class="loader-kicker">XJTU · XINGQING CAMPUS</span>
+        <strong id="loader-title">兴庆校区三维数字孪生</strong>
+      </div>
+      <div class="loader-footer">
+        <div class="loader-meta">
+          <span id="loader-status">正在初始化渲染引擎…</span>
+          <span id="loader-detail">0%</span>
+        </div>
+        <div class="loader-bar-track"><div id="loader-bar-fill"></div></div>
+        <div id="loader-stages">
+          <span data-stage="download" class="is-active">下载</span>
+          <span data-stage="parse">解析</span>
+          <span data-stage="textures">贴图</span>
+          <span data-stage="render">渲染</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Top HUD: Brand + Compact Keycap Guide + Quick Actions -->
+    <header class="hud hud-top">
+      <div class="hud-left-stack">
+        <div class="brand-row">
+          <div class="brand-pill">
+            <span class="brand-dot" aria-hidden="true"></span>
+            <h1 id="scene-title">钱学森图书馆</h1>
+            <span class="brand-sub" id="scene-subtitle">实时漫游</span>
+          </div>
+          <div id="stats-pill" class="stats-pill" hidden>
+            <span id="fps-val" data-tier="good">60 FPS</span>
+            <span class="sep">·</span>
+            <span id="draw-val">0 DC</span>
+            <span class="sep tile-sep">·</span>
+            <span id="tile-val">区块 0/0</span>
+          </div>
+          <output id="stream-status" class="stream-pill" aria-live="polite" hidden></output>
+        </div>
+        <div class="keycap-strip" id="keycap-strip" aria-hidden="true">
+          <span><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> 移动</span>
+          <span><kbd>Shift</kbd> 加速</span>
+          <span><kbd>双击空格</kbd> / <kbd>F</kbd> 飞行</span>
+          <span><kbd>Esc</kbd> 菜单</span>
+        </div>
+      </div>
+
+      <div class="action-bar" role="toolbar" aria-label="快捷工具">
+        <button id="review" class="tool-btn accent-soft" hidden title="与 Blender Cycles 同机位对比 (C)">同机位对照</button>
+        <button id="btn-hub-map" class="tool-btn campus-only" title="打开交互式校园地图 (M)">地图</button>
+        <button id="btn-hub-guide" class="tool-btn" title="地标导览与对照 (G)">导览</button>
+        <button id="btn-settings" class="tool-btn settings-trigger" title="画面与性能设置 (O)">
+          <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.85 1 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+          <span>设置</span>
+        </button>
+        <button id="btn-hub-keys" class="tool-btn" title="快捷键总览 (H)">快捷键</button>
+        <a class="tool-btn scope-campus" href="./library.html?scope=campus">全校</a>
+        <a class="tool-btn scope-library" href="./library.html">图书馆</a>
+      </div>
+    </header>
+
+    <!-- Fallback status, crosshair, flight altitude & toast -->
+    <div id="status" role="status" hidden>正在准备场景…</div>
+    <div id="aim" aria-hidden="true"></div>
+    <div id="altitude-pill" class="hud" hidden></div>
+    <div id="toast" role="status" aria-live="polite"></div>
+
+    <!-- Click-to-Resume Full-Width Glass Strip (shown on pointer-lock release) -->
+    <div id="resume-overlay" hidden role="button" tabindex="0" aria-label="点击继续漫游">
+      <div class="resume-band">
+        <div class="resume-main">
+          <svg class="mouse-glyph" viewBox="0 0 28 38" width="24" height="32" aria-hidden="true">
+            <rect x="2" y="2" width="24" height="34" rx="12" fill="none" stroke="currentColor" stroke-width="2.4"/>
+            <path d="M14 2v12H2.5" fill="none" stroke="currentColor" stroke-width="2"/>
+            <path d="M14 2.8A11.2 11.2 0 0 0 3.2 14H14V2.8z" fill="#f3a6bc" opacity="0.9"/>
+          </svg>
+          <span>点击继续漫游</span>
+        </div>
+        <div class="resume-sub">
+          <span><kbd>Esc</kbd> 打开菜单</span>
+          <span class="campus-only"><kbd>M</kbd> 校园地图</span>
+          <span><kbd>R</kbd> 回到原位</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Bottom-Left Interactive Mini-Map Card (with distance + FPS pill) -->
+    <aside id="minimap-card" class="hud minimap-card" hidden aria-label="校园小地图，点击展开全图">
+      <div class="minimap-frame">
+        <canvas id="minimap-canvas"></canvas>
+        <span id="minimap-dist" class="minimap-dist">0 m</span>
+        <span class="minimap-n">N</span>
+      </div>
+      <div class="minimap-foot-bar">
+        <span id="minimap-fps">60 FPS</span>
+        <span class="minimap-sep">·</span>
+        <span id="minimap-target">钱学森图书馆</span>
+      </div>
+    </aside>
+
+    <!-- Bottom-Center Landmark Dock + Walk/Flight Controls -->
+    <footer class="hud hud-bottom">
+      <div class="control-cluster">
+        <button id="walk" class="primary-btn" disabled>开始步行</button>
+        <button id="flight" class="secondary-btn" aria-pressed="false" disabled>飞行</button>
+      </div>
+      <nav class="landmark-dock" aria-label="切换机位">
+        <button class="campus-stop" data-camera="campus-overview">总览</button>
+        <button class="campus-stop" data-camera="south-gate">南门</button>
+        <button class="campus-stop" data-camera="main-hall">主楼</button>
+        <button class="campus-stop" data-camera="north-axis">北轴</button>
+        <button data-camera="entrance">南馆</button>
+        <button data-camera="north">北馆</button>
+        <button data-camera="interior">门厅</button>
+        <button data-camera="exterior">外景</button>
+        <button data-camera="roof">屋面</button>
+        <button data-camera="ground">地面</button>
+      </nav>
+    </footer>
+
+    <!-- Bottom-Right Compact Utility Pills -->
+    <div class="hud hud-bottom-right">
+      <button id="btn-reset-pos" class="tool-btn compact-pill" title="回到当前机位原点 (R)">
+        回到原位 <kbd>R</kbd>
+      </button>
+      <button id="btn-screenshot" class="tool-btn icon-pill" title="保存高清截图 (P)" aria-label="截图">
+        <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>
+      </button>
+      <button id="btn-share" class="tool-btn icon-pill" title="复制视角分享链接" aria-label="分享">
+        <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg>
+      </button>
+      <button id="btn-fullscreen" class="tool-btn icon-pill" title="全屏切换" aria-label="全屏">
+        <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2"><path d="M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3m0 18h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2h3"/></svg>
+      </button>
+    </div>
+
+    <!-- Unified Fullscreen Command Hub (Q / E Tab Switching) -->
+    <dialog id="hub-dialog" class="command-hub" aria-label="兴庆漫游菜单">
+      <div class="hub-bar">
+        <div class="hub-brand">
+          <span class="brand-dot" aria-hidden="true"></span>
+          <strong>XJTU · 兴庆漫游</strong>
+        </div>
+
+        <nav class="hub-tabs" role="tablist" aria-label="菜单分类">
+          <kbd class="tab-key">Q</kbd>
+          <button type="button" role="tab" data-hub-tab="map" class="campus-only" aria-selected="false">地图</button>
+          <button type="button" role="tab" data-hub-tab="guide" aria-selected="false">导览</button>
+          <button type="button" role="tab" data-hub-tab="settings" aria-selected="true" class="is-active">设置</button>
+          <button type="button" role="tab" data-hub-tab="keys" aria-selected="false">快捷键</button>
+          <kbd class="tab-key">E</kbd>
+        </nav>
+
+        <div class="hub-right">
+          <span class="hub-live-badge"><strong id="hub-fps">60 FPS</strong><span id="hub-tiles" class="campus-only"></span></span>
+          <button type="button" id="hub-close" class="esc-btn"><kbd>Esc</kbd> 关闭 ✕</button>
+        </div>
+      </div>
+
+      <div class="hub-body">
+        <!-- TAB 1: Interactive Fullscreen OSM Campus Map -->
+        <section data-hub-panel="map" class="hub-panel hub-panel-map" hidden>
+          <canvas id="fullmap-canvas"></canvas>
+          <div class="map-legend-float">
+            <span><i class="lg-loaded"></i>已载入细节</span>
+            <span><i class="lg-pending"></i>加载中</span>
+            <span><i class="lg-player"></i>当前位置</span>
+            <span class="map-tip">滚轮缩放 · 拖拽平移 · 点击建筑或任意位置跳转</span>
+          </div>
+          <div class="map-actions-float">
+            <button type="button" id="map-btn-center" class="float-pill">回到当前位置 <kbd>空格</kbd></button>
+            <button type="button" id="map-btn-reset" class="float-pill">全图视角 <kbd>R</kbd></button>
+            <button type="button" id="map-btn-close" class="float-pill">关闭 <kbd>Esc</kbd></button>
+          </div>
+        </section>
+
+        <!-- TAB 2: Landmarks & Cycles Comparison Gallery -->
+        <section data-hub-panel="guide" class="hub-panel hub-panel-scroll" hidden>
+          <div class="hub-section-head">
+            <h2>地标导览与 Cycles 基准对照</h2>
+            <p>一键前往全校九组核心验收机位及室内门厅，点击「对照」即可用卷帘滑块实时对比 Blender Cycles 离线基准。</p>
+          </div>
+          <div id="guide-grid" class="guide-grid"></div>
+        </section>
+
+        <!-- TAB 3: Two-Column Graphics & Experience Settings -->
+        <section data-hub-panel="settings" class="hub-panel hub-panel-scroll">
+          <div class="settings-two-col">
+            <div class="settings-col">
+              <h3 class="col-title">画面与性能</h3>
+              <div class="setting-row">
+                <span>画质预设</span>
+                <div class="seg-group" data-seg="preset">
+                  <button type="button" data-val="auto">自动</button>
+                  <button type="button" data-val="low">流畅</button>
+                  <button type="button" data-val="medium">均衡</button>
+                  <button type="button" data-val="high">高清</button>
+                  <button type="button" data-val="ultra">极高</button>
+                </div>
+              </div>
+              <div class="setting-row">
+                <span>渲染比例</span>
+                <div class="seg-group" data-seg="renderScale">
+                  <button type="button" data-val="0.6">60%</button>
+                  <button type="button" data-val="0.8">80%</button>
+                  <button type="button" data-val="1">100%</button>
+                  <button type="button" data-val="1.25">125%</button>
+                </div>
+              </div>
+              <div class="setting-row">
+                <span>帧率上限</span>
+                <div class="seg-group" data-seg="fpsLimit">
+                  <button type="button" data-val="30">30</button>
+                  <button type="button" data-val="60">60</button>
+                  <button type="button" data-val="90">90</button>
+                  <button type="button" data-val="120">120</button>
+                  <button type="button" data-val="0">不限</button>
+                </div>
+              </div>
+              <div class="setting-row">
+                <span>日光阴影</span>
+                <div class="seg-group" data-seg="shadows">
+                  <button type="button" data-val="off">关</button>
+                  <button type="button" data-val="near">近景</button>
+                  <button type="button" data-val="soft">软影</button>
+                  <button type="button" data-val="fine">精细</button>
+                </div>
+              </div>
+              <div class="setting-row">
+                <span>植被细节</span>
+                <div class="seg-group" data-seg="vegetation">
+                  <button type="button" data-val="low">低</button>
+                  <button type="button" data-val="medium">中</button>
+                  <button type="button" data-val="high">高</button>
+                  <button type="button" data-val="ultra">极高</button>
+                </div>
+              </div>
+              <div class="setting-row">
+                <span>地面细节</span>
+                <div class="seg-group" data-seg="ground">
+                  <button type="button" data-val="low">低</button>
+                  <button type="button" data-val="medium">中</button>
+                  <button type="button" data-val="high">高</button>
+                  <button type="button" data-val="ultra">极高</button>
+                </div>
+              </div>
+              <div class="setting-row">
+                <span>环境遮蔽</span>
+                <div class="seg-group" data-seg="ao">
+                  <button type="button" data-val="off">关</button>
+                  <button type="button" data-val="low">低</button>
+                  <button type="button" data-val="high">高</button>
+                  <button type="button" data-val="ultra">极高</button>
+                </div>
+              </div>
+              <div class="setting-row">
+                <span>大气散射</span>
+                <div class="seg-group" data-seg="atmosphere">
+                  <button type="button" data-val="off">关</button>
+                  <button type="button" data-val="far">远雾</button>
+                  <button type="button" data-val="layer">层雾</button>
+                  <button type="button" data-val="volume">体积</button>
+                </div>
+              </div>
+              <div class="setting-row">
+                <span>反射质量</span>
+                <div class="seg-group" data-seg="reflections">
+                  <button type="button" data-val="off">关</button>
+                  <button type="button" data-val="env">环境</button>
+                  <button type="button" data-val="mirror">镜面</button>
+                  <button type="button" data-val="fine">精细</button>
+                </div>
+              </div>
+              <div class="setting-row">
+                <span>抗锯齿</span>
+                <div class="seg-group" data-seg="aa">
+                  <button type="button" data-val="off">关</button>
+                  <button type="button" data-val="msaa2">2×</button>
+                  <button type="button" data-val="msaa4">4×</button>
+                </div>
+              </div>
+            </div>
+
+            <div class="settings-col">
+              <h3 class="col-title">视角与操控</h3>
+              <div class="setting-row">
+                <label for="rng-fov">视野范围 (FOV)</label>
+                <div class="slider-wrap">
+                  <input id="rng-fov" type="range" min="45" max="85" step="1" data-range="fov">
+                  <span class="value-pill" data-range-val="fov">62°</span>
+                </div>
+              </div>
+              <div class="setting-row">
+                <label for="rng-sens">转向灵敏度</label>
+                <div class="slider-wrap">
+                  <input id="rng-sens" type="range" min="40" max="180" step="5" data-range="sensitivity">
+                  <span class="value-pill" data-range-val="sensitivity">100%</span>
+                </div>
+              </div>
+
+              <h3 class="col-title mt">特性开关</h3>
+              <div class="setting-row">
+                <div><span class="row-title">林间微风</span><small>树叶随风轻柔摆动（远景自动休眠）</small></div>
+                <label class="switch"><input type="checkbox" data-toggle="wind"><i></i></label>
+              </div>
+              <div class="setting-row">
+                <div><span class="row-title">暗角</span><small>轻微电影感边缘压暗，聚焦主体建筑</small></div>
+                <label class="switch"><input type="checkbox" data-toggle="vignette"><i></i></label>
+              </div>
+              <div class="setting-row">
+                <div><span class="row-title">自动降档保护</span><small>低于 23 FPS 时平滑降低渲染比例与植被密度</small></div>
+                <label class="switch"><input type="checkbox" data-toggle="adaptive"><i></i></label>
+              </div>
+              <div class="setting-row">
+                <div><span class="row-title">分区预加载</span><small>优先并发预读视线前方区块，减少等待</small></div>
+                <label class="switch"><input type="checkbox" data-toggle="prefetch"><i></i></label>
+              </div>
+              <div class="setting-row">
+                <div><span class="row-title">菜单音效</span><small>切换页签与地标跳转时播放柔和微音效</small></div>
+                <label class="switch"><input type="checkbox" data-toggle="menuSound"><i></i></label>
+              </div>
+              <div class="setting-row">
+                <div><span class="row-title">性能监控</span><small>顶部显示 FPS、绘制调用与已加载区块</small></div>
+                <label class="switch"><input type="checkbox" data-toggle="showStats"><i></i></label>
+              </div>
+              <div class="setting-row">
+                <div><span class="row-title">校园小地图</span><small>左下角实时显示路网方位、距离与 FPS</small></div>
+                <label class="switch"><input type="checkbox" data-toggle="showMinimap"><i></i></label>
+              </div>
+            </div>
+          </div>
+
+          <div class="hub-settings-foot">
+            <div class="diag-line"><span id="settings-gpu">硬件探测中…</span> · <strong id="settings-fps">-- FPS</strong></div>
+            <div class="foot-actions">
+              <button type="button" id="btn-hub-fullscreen" class="ghost-btn">切换全屏</button>
+              <button type="button" id="settings-reset" class="ghost-btn">恢复默认</button>
+            </div>
+          </div>
+        </section>
+
+        <!-- TAB 4: Categorized Keycap Matrix (NEYC-Inspired + Enhanced) -->
+        <section data-hub-panel="keys" class="hub-panel hub-panel-scroll" hidden>
+          <div class="keys-matrix">
+            <div class="keys-group">
+              <h3>移动</h3>
+              <div class="key-row"><span>行走 / 平移</span><span><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd></span></div>
+              <div class="key-row"><span>疾跑 / 加速飞行</span><kbd>Shift</kbd></div>
+              <div class="key-row"><span>切换飞行 / 降落</span><span><kbd>双击空格</kbd> / <kbd>F</kbd></span></div>
+              <div class="key-row"><span>飞行上升</span><span><kbd>E</kbd> / <kbd>空格</kbd></span></div>
+              <div class="key-row"><span>飞行下降</span><span><kbd>Q</kbd> / <kbd>C</kbd></span></div>
+              <div class="key-row campus-only"><span>返回南门</span><kbd>Home</kbd></div>
+            </div>
+
+            <div class="keys-group">
+              <h3>视角</h3>
+              <div class="key-row"><span>预览自由环视</span><kbd>拖拽鼠标</kbd></div>
+              <div class="key-row"><span>缩放视野 (FOV)</span><kbd>滚轮</kbd></div>
+              <div class="key-row"><span>第一人称步行</span><kbd>点击开始步行</kbd></div>
+              <div class="key-row"><span>回到当前原位</span><kbd>R</kbd></div>
+              <div class="key-row"><span>快速切换机位</span><kbd>1 – 0</kbd></div>
+            </div>
+
+            <div class="keys-group">
+              <h3>菜单与工具</h3>
+              <div class="key-row"><span>打开 / 关闭菜单</span><kbd>Esc</kbd></div>
+              <div class="key-row"><span>切换菜单页签</span><span><kbd>Q</kbd><kbd>E</kbd></span></div>
+              <div class="key-row campus-only"><span>打开校园地图</span><kbd>M</kbd></div>
+              <div class="key-row"><span>打开地标导览</span><kbd>G</kbd></div>
+              <div class="key-row"><span>打开画面设置</span><kbd>O</kbd></div>
+              <div class="key-row"><span>同机位 Cycles 对照</span><kbd>C</kbd></div>
+              <div class="key-row"><span>保存高清截图</span><kbd>P</kbd></div>
+            </div>
+          </div>
+
+          <div class="keys-quick-bar">
+            <button type="button" id="keys-go-home" class="float-pill campus-only">返回南门 <kbd>Home</kbd></button>
+            <button type="button" id="keys-reset-pos" class="float-pill">回到原位 <kbd>R</kbd></button>
+            <button type="button" id="keys-open-compare" class="float-pill accent-outline">打开同机位对照 <kbd>C</kbd></button>
+          </div>
+        </section>
+      </div>
+    </dialog>
+
+    <!-- Same-Angle Blender Cycles Comparison Dialog (Split Slider + Side-by-Side) -->
+    <dialog id="comparison" class="glass-modal compare-modal" aria-label="同机位对照">
+      <div class="modal-head">
+        <div class="compare-head-left">
+          <strong id="compare-title">同机位对照</strong>
+          <div class="seg-group compact">
+            <button type="button" data-compare-mode="split" class="is-active">卷帘对比</button>
+            <button type="button" data-compare-mode="pair">并排对比</button>
+          </div>
+        </div>
+        <button id="close" class="esc-btn"><kbd>Esc</kbd> 返回漫游 ✕</button>
+      </div>
+      <div id="compare-split" class="compare-split">
+        <img id="blender-shot-split" alt="Blender Cycles 同机位画面" draggable="false">
+        <div id="compare-overlay" class="compare-overlay">
+          <img id="web-shot-split" alt="网页实时渲染同机位画面" draggable="false">
+        </div>
+        <div id="compare-handle" class="compare-handle" aria-hidden="true"><span>⇄</span></div>
+        <span class="compare-tag left">WebGL 实时</span>
+        <span class="compare-tag right">Blender Cycles</span>
+      </div>
+      <div id="compare-pair" class="pair" hidden>
+        <figure><figcaption>WebGL 实时渲染</figcaption><img id="web-shot" alt="网页同机位画面"></figure>
+        <figure><figcaption>Blender Cycles 离线基准</figcaption><img id="blender-shot" alt="Blender 同机位画面"></figure>
+      </div>
+    </dialog>
+  </main>
+  <script type="module" src="./src/library.js"></script>
+</body>
+</html>

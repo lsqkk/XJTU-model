@@ -1,0 +1,64 @@
+name: Campus web tour
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'engineering/web-tour/**'
+      - '.github/workflows/web-tour.yml'
+  pull_request:
+    paths:
+      - 'engineering/web-tour/**'
+      - '.github/workflows/web-tour.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    env:
+      MEDIA_TAG: ${{ vars.WEB_TOUR_MEDIA_TAG }}
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: engineering/web-tour/package-lock.json
+      - run: npm ci
+        working-directory: engineering/web-tour
+      - if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+        name: Fetch web media from the selected model release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          : "${MEDIA_TAG:?Set WEB_TOUR_MEDIA_TAG to the release containing web-tour-media.zip}"
+          gh release download "$MEDIA_TAG" --pattern web-tour-media.zip --dir "$RUNNER_TEMP"
+          mkdir -p engineering/web-tour/public/media
+          unzip -q "$RUNNER_TEMP/web-tour-media.zip" -d engineering/web-tour/public/media
+          npm --prefix engineering/web-tour run check
+      - run: npm run build
+        working-directory: engineering/web-tour
+      - uses: actions/upload-pages-artifact@v4
+        if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+        with:
+          path: engineering/web-tour/dist
+
+  deploy:
+    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    concurrency:
+      group: github-pages
+      cancel-in-progress: false
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/deploy-pages@v4
+        id: deployment

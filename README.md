@@ -41,6 +41,8 @@ The current **X5** release is built for Blender 4.5.3 LTS and packs 295 textures
 - [License](#license)
 - [Acknowledgements](#acknowledgements)
 
+[Browser tour and local preview](docs/web-tour.md)
+
 ## Highlights
 
 - **Open it and explore** — `xingqing-campus.blend` is fully self-contained: 295 textures are packed, with no scripts, add-ons or external libraries required. A `.glb` export is available for web and real-time viewers.
