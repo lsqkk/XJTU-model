@@ -1,6 +1,7 @@
 import {
   Data3DTexture, DataUtils, HalfFloatType, LinearFilter, RGBAFormat, Vector2, Vector3,
 } from 'three';
+import { fetchCachedBuffer, fetchCachedJson } from './library-cache.js';
 
 function volumeRGB(data, domain) {
   const [nx, ny, nz] = domain.size;
@@ -25,12 +26,14 @@ function volumeRGB(data, domain) {
 }
 
 async function readVolumes(assetRoot, stem) {
-  const info = await fetch(new URL(stem + '.json', assetRoot));
-  if (!info.ok || !info.headers.get('content-type')?.includes('json')) return null;
-  const config = await info.json();
-  const response = await fetch(new URL(stem + '.bin', assetRoot));
-  if (!response.ok) throw new Error('Irradiance volume data is missing');
-  const data = new Float32Array(await response.arrayBuffer());
+  let config;
+  try {
+    config = await fetchCachedJson(new URL(stem + '.json', assetRoot));
+  } catch {
+    return null;
+  }
+  if (!config?.domains) return null;
+  const data = new Float32Array(await fetchCachedBuffer(new URL(stem + '.bin', assetRoot)));
   return config.domains.map(item => volumeRGB(data, item));
 }
 

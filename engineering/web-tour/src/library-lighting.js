@@ -28,6 +28,7 @@ export function createContactLighting(renderer, camera, samples = 0) {
     aoRadius: { value: 1.25 },
     vignette: { value: 0.0 },
     fxaaEnabled: { value: 0.0 },
+    sharpen: { value: 0.0 },
     displayMap: { value: null },
     displayShape: { value: new Vector2() },
     displayResolution: { value: 1 },
@@ -43,7 +44,7 @@ export function createContactLighting(renderer, camera, samples = 0) {
       'uniform sampler2D image,sceneDepth;',
       'uniform vec2 extent;',
       'uniform mat4 inverseProjection;',
-      'uniform float projectionY, logDepthRange, useLogDepth, cameraNear, cameraFar, aoStrength, aoRadius, vignette, fxaaEnabled;',
+      'uniform float projectionY, logDepthRange, useLogDepth, cameraNear, cameraFar, aoStrength, aoRadius, vignette, fxaaEnabled, sharpen;',
       'uniform int aoTaps;',
       '#ifdef USE_BLENDER_DISPLAY',
       'uniform highp sampler3D displayMap;uniform vec2 displayShape;uniform float displayResolution;',
@@ -108,6 +109,22 @@ export function createContactLighting(renderer, camera, samples = 0) {
       '}',
       'void main(){',
       ' vec3 baseColor = fetchColor(screenUv);',
+      ' if(sharpen > 0.005){',
+      '  // Halo-free Contrast Adaptive Sharpening (CAS-inspired) using 4 orthogonal taps.',
+      '  vec2 inv = 1. / max(vec2(1.), extent);',
+      '  vec3 n = texture2D(image, screenUv + vec2(0.,  inv.y)).rgb;',
+      '  vec3 s = texture2D(image, screenUv - vec2(0.,  inv.y)).rgb;',
+      '  vec3 e = texture2D(image, screenUv + vec2(inv.x, 0.)).rgb;',
+      '  vec3 w = texture2D(image, screenUv - vec2(inv.x, 0.)).rgb;',
+      '  vec3 mn = min(baseColor, min(min(n, s), min(e, w)));',
+      '  vec3 mx = max(baseColor, max(max(n, s), max(e, w)));',
+      '  vec3 avg = (n + s + e + w) * 0.25;',
+      '  vec3 detail = baseColor - avg;',
+      '  // Attenuate sharpening near very high-contrast edges to avoid halos & moiré ringing.',
+      '  vec3 amp = clamp(min(mn, max(vec3(0.), 1. - mx)) / max(mx, vec3(0.0001)), 0., 1.);',
+      '  float edgeGain = clamp(sqrt(dot(amp, vec3(0.299, 0.587, 0.114))), 0.15, 1.0);',
+      '  baseColor = clamp(baseColor + detail * sharpen * edgeGain, mn, mx);',
+      ' }',
       ' vec4 imageColor = vec4(baseColor, 1.);',
       ' if(aoTaps > 0 && aoStrength > 0.001){',
       '  float depth=texture2D(sceneDepth,screenUv).x;',
@@ -175,6 +192,9 @@ export function createContactLighting(renderer, camera, samples = 0) {
       useFxaa = Boolean(enabled);
       uniforms.fxaaEnabled.value = useFxaa ? 1.0 : 0.0;
     },
+    setSharpen(amount) {
+      uniforms.sharpen.value = Math.max(0, Math.min(0.85, Number(amount) || 0));
+    },
     setVignette(amount) {
       uniforms.vignette.value = amount;
     },
@@ -192,7 +212,7 @@ export function createContactLighting(renderer, camera, samples = 0) {
       target.setSize(uniforms.extent.value.x, uniforms.extent.value.y);
     },
     render(scene, { fastBypass = false } = {}) {
-      const needsPost = hasDisplay || uniforms.aoTaps.value > 0 || useFxaa || uniforms.vignette.value > 0.001;
+      const needsPost = hasDisplay || uniforms.aoTaps.value > 0 || useFxaa || uniforms.sharpen.value > 0.005 || uniforms.vignette.value > 0.001;
       if (fastBypass && !hasDisplay && uniforms.aoTaps.value === 0) {
         renderer.setRenderTarget(null);
         renderer.render(scene, camera);

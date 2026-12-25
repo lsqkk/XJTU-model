@@ -13,9 +13,10 @@ import { createCampusBaseTexture } from './library-blueprint.js';
 import { createTourUI } from './library-ui.js';
 import {
   AA_CONFIG, AO_CONFIG, ATMOSPHERE_CONFIG, GROUND_CONFIG, REFLECTION_CONFIG,
-  SHADOW_CONFIG, VEGETATION_CONFIG, DEFAULT_SETTINGS,
+  SHADOW_CONFIG, SHARPEN_CONFIG, VEGETATION_CONFIG, DEFAULT_SETTINGS,
   applyPreset, createAdaptiveGovernor, loadSettings, saveSettings,
 } from './quality.js';
+import { fetchCachedJson } from './library-cache.js';
 
 const viewport = document.querySelector('#viewport');
 const status = document.querySelector('#status');
@@ -287,10 +288,12 @@ function applyRuntimeSettings(reason = 'all') {
     bumpScale: groundCfg.bumpScale,
   });
 
-  // Post-processing AO / Vignette / MSAA / FXAA
+  // Post-processing AO / Vignette / MSAA / FXAA / CAS Sharpen
+  const sharpenVal = SHARPEN_CONFIG[settings.sharpen] ?? SHARPEN_CONFIG.med;
   contactLighting.configureAO(isMoving && !capture ? { taps: 0, strength: 0, radius: 0 } : aoCfg);
   contactLighting.setVignette(settings.vignette && !capture ? 0.22 : 0.0);
   contactLighting.setFxaa(!capture && (settings.aa === 'fxaa' || (settings.aa === 'off' && isMoving)));
+  contactLighting.setSharpen(capture ? 0 : (isMoving ? sharpenVal * 0.35 : sharpenVal));
   if (reason === 'all' || reason === 'aa' || reason === 'preset') {
     const baseSamples = AA_CONFIG[settings.aa] ?? 0;
     const samples = capture ? 2 : (!walking ? baseSamples : Math.min(2, baseSamples));
@@ -375,10 +378,12 @@ function resize() {
   } else if (isMoving) {
     // Smooth responsive resolution while moving, dragging, or flying.
     dpr = Math.max(0.55, nativeDpr * Math.min(scale, 0.85) * 0.76);
-  } else {
-    // Stationary Super-Clarity: render at least native 1.0x crispness when stopped, even on low-end / iGPU laptops.
+  } else if (settings.stillClarity) {
+    // Stationary Super-Clarity: render at least native 1.0x~1.25x crispness when stopped, even on low-end / iGPU laptops.
     const restFloor = Math.min(nativeDpr, 1.25);
     dpr = Math.max(restFloor, nativeDpr * Math.max(scale, 1.0));
+  } else {
+    dpr = Math.max(0.55, nativeDpr * scale);
   }
   renderer.setPixelRatio(Math.max(0.5, dpr));
   renderer.setSize(frameWidth, frameHeight);
@@ -1246,7 +1251,7 @@ async function getJson(url) {
 }
 
 async function loadParts(assetRoot, selection, pipeline = surfacePipeline, onProgress, workers = 4) {
-  const files = selection || await getJson(new URL('parts.json', assetRoot));
+  const files = selection || await fetchCachedJson(new URL('parts.json', assetRoot));
   const group = new THREE.Group();
   const textures = new NextTextureLoadingManager();
   const materialsByBinding = new Map();
@@ -1332,7 +1337,7 @@ async function start() {
   ui.setLoader('download', 0.06, '正在连接校园资产索引…', '6%');
   const pointer = new URL('./library-assets/' + (campusScope ? 'campus-current.json' : 'current.json'), location.href);
   assetRoot = new URL((await getJson(pointer)).directory + '/', pointer);
-  metadata = await getJson(new URL('scene.json', assetRoot));
+  metadata = await fetchCachedJson(new URL('scene.json', assetRoot));
   surfacePipeline = createSurfacePipeline(metadata.materials, assetRoot);
 
   ui.setLoader('download', 0.16, '正在加载 Cycles 间接光与色彩映射…', '16%');
@@ -1347,9 +1352,9 @@ async function start() {
 
   sky.mapping = THREE.EquirectangularReflectionMapping;
   scene.background = scene.environment = sky;
-  // Rebalanced daylight fill: soft neutral-warm sky bounce & earthy ground bounce, matching Cycles contrast.
-  hemiLight = new THREE.HemisphereLight(0xeef3fa, 0x9c8f7c, 0.50);
-  fillLight = new THREE.AmbientLight(0xfff0dc, 0.08);
+  // Rebalanced daylight fill: slightly crisper cool-sky vs warm-ground bounce matching Cycles contrast.
+  hemiLight = new THREE.HemisphereLight(0xebf3fc, 0x958976, 0.47);
+  fillLight = new THREE.AmbientLight(0xfff2e0, 0.07);
   scene.add(hemiLight, fillLight);
 
   if (campusScope) campusBaseMesh = createCampusGroundBase();
@@ -1394,7 +1399,7 @@ async function start() {
   updateInteriorLights();
 
   if (campusScope) {
-    const index = await getJson(new URL('tiles.json', assetRoot));
+    const index = await fetchCachedJson(new URL('tiles.json', assetRoot));
     const onlineLite = Boolean(index.lite);
     totalTileCount = onlineLite ? Object.keys(index.context?.roots || {}).length : Object.keys(index.tiles).length;
     campusContext = createProgressiveContext(index.context?.roots || {});
@@ -1559,8 +1564,10 @@ async function start() {
       if (targetMoving !== isMoving) {
         isMoving = targetMoving;
         const aoCfg = getEffectiveTier('ao', AO_CONFIG, ['off', 'low', 'high', 'ultra']);
+        const sharpenVal = SHARPEN_CONFIG[settings.sharpen] ?? SHARPEN_CONFIG.med;
         contactLighting.configureAO(isMoving ? { taps: 0, strength: 0, radius: 0 } : aoCfg);
         contactLighting.setFxaa(settings.aa === 'fxaa' || (settings.aa === 'off' && isMoving));
+        contactLighting.setSharpen(isMoving ? sharpenVal * 0.35 : sharpenVal);
         resize();
         dirty = true;
       }

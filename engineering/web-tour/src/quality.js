@@ -102,6 +102,13 @@ export const AA_CONFIG = {
   msaa4: 4,
 };
 
+export const SHARPEN_CONFIG = {
+  off: 0.0,
+  low: 0.24,
+  med: 0.42,
+  high: 0.62,
+};
+
 export const DEFAULT_SETTINGS = {
   fov: 62,
   sensitivity: 100,
@@ -114,7 +121,9 @@ export const DEFAULT_SETTINGS = {
   ao: 'high',
   atmosphere: 'layer',
   reflections: 'mirror',
-  aa: 'msaa2',
+  aa: 'fxaa',
+  sharpen: 'med',
+  stillClarity: true,
   wind: true,
   vignette: true,
   adaptive: true,
