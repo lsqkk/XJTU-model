@@ -110,7 +110,7 @@ const collision = new Map();
 const wideCollision = [];
 const interiorLights = [];
 const lobbyCenter = new THREE.Vector3(0, 4, -90);
-const PLAZA_SPAWN = new THREE.Vector3(-2, 1.9, 110); // Hero spot on Four Inventions Plaza facing Qian Xuesen Library.
+const PLAZA_SPAWN = new THREE.Vector3(-2, 6.2, 110); // Safe above-surface default on Four Inventions Plaza; snapped dynamically to true floor.
 const LAST_VIEW_KEY = 'xjtu-campus-last-view-v1';
 const _gazeVec = new THREE.Vector3();
 const _focusVec = new THREE.Vector3();
@@ -866,8 +866,11 @@ function selectCamera(key, { animate = false } = {}) {
   const targetQuat = new THREE.Quaternion();
   const targetScale = new THREE.Vector3();
   matrixFrom(reference.matrix).decompose(targetPos, targetQuat, targetScale);
-  // Default ground/walk viewpoint sits cleanly in the center of Four Inventions Plaza (not under library stairs).
-  if (key === 'entrance') targetPos.copy(PLAZA_SPAWN);
+  // Default ground/walk viewpoint sits cleanly on top of Four Inventions Plaza (never underground).
+  if (key === 'entrance') {
+    const plazaY = findTopGround(PLAZA_SPAWN.x, PLAZA_SPAWN.z, 4.6) + eye;
+    targetPos.set(PLAZA_SPAWN.x, plazaY, PLAZA_SPAWN.z);
+  }
   // Lower the default campus-overview altitude to ~122m framing Main Building, Four Inventions Plaza & Qian Xuesen Library.
   const overrideOverview = key === 'campus-overview' && campusScope && !capture && targetPos.y > 160;
   if (overrideOverview) {
@@ -1121,10 +1124,20 @@ function requestControls() {
   });
 }
 
+// Find the highest walkable ground surface at (x, z) by raycasting down from high above so player never spawns under a slab!
+function findTopGround(x, z, fallbackY = 4.2) {
+  const topHit = hit(new THREE.Vector3(x, 42, z), down, 62);
+  if (topHit && topHit.point.y > -4 && topHit.point.y < 32) {
+    const n = topHit.face?.normal?.clone().transformDirection(topHit.object.matrixWorld);
+    if (!n || n.y >= 0.45) return topHit.point.y;
+  }
+  return fallbackY;
+}
+
 function beginWalk() {
   if (!ready) return;
   // Never abruptly snap camera if ground exists right below; only move to Four Inventions Plaza when high in the air.
-  const floor = hit(camera.position.clone().addScaledVector(camera.up, 0.3), down, 35);
+  const floor = hit(camera.position.clone().addScaledVector(camera.up, 1.5), down, 40);
   if (floor && camera.position.y < 38) {
     feet = floor.point.y;
     mode = 'landing';
@@ -1135,10 +1148,9 @@ function beginWalk() {
     return;
   }
   if (campusScope && camera.position.y >= 38) {
-    const plazaFloor = hit(new THREE.Vector3(PLAZA_SPAWN.x, 12, PLAZA_SPAWN.z), down, 25);
-    const targetY = (plazaFloor?.point?.y ?? 0) + eye;
-    feet = plazaFloor?.point?.y ?? 0;
-    camera.position.set(PLAZA_SPAWN.x, targetY, PLAZA_SPAWN.z);
+    const groundY = findTopGround(PLAZA_SPAWN.x, PLAZA_SPAWN.z, 4.4);
+    feet = groundY;
+    camera.position.set(PLAZA_SPAWN.x, groundY + eye, PLAZA_SPAWN.z);
     angles.set(-0.04, 0, 0, 'YXZ');
     camera.quaternion.setFromEuler(angles);
     mode = 'walk';
@@ -1231,14 +1243,18 @@ function updateFlight(elapsed, east, north) {
   currentSpeed = spd;
   const distance = spd * elapsed;
   step.normalize();
-  const origin = camera.position.clone();
-  const origins = [origin, origin.clone().setY(origin.y - 0.45)];
-  if (Math.abs(step.y) < 0.94) {
-    const lateral = new THREE.Vector3().crossVectors(step, camera.up).normalize();
-    origins.push(origin.clone().addScaledVector(lateral, 0.23), origin.clone().addScaledVector(lateral, -0.23));
+  // Never trap the player under a floor slab or bridge when ascending in flight mode!
+  let safe = distance;
+  if (!(step.y > 0.25 && camera.position.y < 22)) {
+    const origin = camera.position.clone();
+    const origins = [origin, origin.clone().setY(origin.y - 0.45)];
+    if (Math.abs(step.y) < 0.94) {
+      const lateral = new THREE.Vector3().crossVectors(step, camera.up).normalize();
+      origins.push(origin.clone().addScaledVector(lateral, 0.23), origin.clone().addScaledVector(lateral, -0.23));
+    }
+    const hits = origins.map(at => hit(at, step, distance + 0.26)).filter(Boolean);
+    safe = Math.max(0, Math.min(distance, ...hits.map(result => result.distance - 0.26)));
   }
-  const hits = origins.map(at => hit(at, step, distance + 0.26)).filter(Boolean);
-  const safe = Math.max(0, Math.min(distance, ...hits.map(result => result.distance - 0.26)));
   camera.position.addScaledVector(step, safe);
   const bounds = metadata.bounds || [-95, 95, -112, 148];
   // Expand north boundary generously so users can explore Xingqing Palace Park (兴庆宫).
@@ -1547,7 +1563,7 @@ async function getJson(url) {
   return response.json();
 }
 
-async function loadParts(assetRoot, selection, pipeline = surfacePipeline, onProgress, workers = 4) {
+async function loadParts(assetRoot, selection, pipeline = surfacePipeline, onProgress, workers = 4, onByteProgress = null) {
   const files = selection || await fetchCachedJson(new URL('parts.json', assetRoot));
   const group = new THREE.Group();
   const textures = new NextTextureLoadingManager();
@@ -1573,7 +1589,14 @@ async function loadParts(assetRoot, selection, pipeline = surfacePipeline, onPro
       while (next < files.length) {
         const file = files[next++];
         const parsed = await new Promise((resolve, reject) => {
-          worker.onmessage = ({ data }) => data.error ? reject(new Error(file + ' ' + data.error)) : resolve(data.plain);
+          worker.onmessage = ({ data }) => {
+            if (data.progress) {
+              onByteProgress?.(data.progress, file, complete, files.length);
+              return;
+            }
+            if (data.error) reject(new Error(file + ' ' + data.error));
+            else resolve(data.plain);
+          };
           worker.onerror = event => reject(new Error(event.message || 'LightUSD worker failed'));
           worker.postMessage(new URL(file, assetRoot).href);
         });
@@ -1661,9 +1684,18 @@ async function start() {
     scene.add(campusSkeleton.group);
   }
 
-  ui.setLoader('parse', 0.28, '正在解析校园核心几何…', '28%');
+  ui.setLoader('parse', 0.24, '正在下载基础校园几何…', '24%');
   const { node, textureManager } = await loadParts(assetRoot, null, surfacePipeline, (done, total) => {
-    ui.setLoader('parse', 0.28 + 0.28 * (done / total), `正在解析 OpenUSD 分卷 ${done} / ${total}`, `${Math.round((0.28 + 0.28 * (done / total)) * 100)}%`);
+    const pct = 0.24 + 0.32 * (done / total);
+    ui.setLoader('parse', pct, `正在解析基础分卷 ${done} / ${total}`, `${Math.round(pct * 100)}%`);
+  }, 4, (prog, _file, done, total) => {
+    const base = done / Math.max(1, total);
+    const sub = (prog.phase === 'parse' ? 0.92 : prog.ratio * 0.85) / Math.max(1, total);
+    const pct = Math.min(0.56, 0.24 + 0.32 * (base + sub));
+    const mb = (prog.loaded / 1048576).toFixed(1);
+    const tot = prog.total ? ` / ${(prog.total / 1048576).toFixed(1)} MB` : ' MB';
+    const verb = prog.phase === 'parse' ? '解析基础几何' : prog.phase === 'cache' ? '读取缓存' : '下载基础几何';
+    ui.setLoader('parse', pct, `${verb} ${Math.min(done + 1, total)}/${total} · ${mb}${tot}`, `${Math.round(pct * 100)}%`);
   });
 
   ui.setLoader('textures', 0.58, '正在解码高清贴图…', '58%');
@@ -1755,34 +1787,48 @@ async function start() {
       });
     }
 
-    // Progressive context loading: each part renders IMMEDIATELY on completion!
+    // Progressive context loading: each part renders IMMEDIATELY on completion with granular byte-stream progress!
     const ctxFiles = index.context?.files || [];
     if (ctxFiles.length) {
-      const loadContextPart = async (file, idx) => {
-        const pipeline = createSurfacePipeline(metadata.materials, assetRoot, { distant: true });
-        const built = await loadParts(assetRoot, [file], pipeline, null, 1);
-        const ts = await built.textureManager.startLoading();
-        await pipeline.ready();
-        campusTilesReport.set('context-' + idx, { ...pipeline.report(), textureStats: ts });
-        campusContext.addPart(built.node);
-        if (onlineLite) prepareMeshes(built.node, true, false);
-        if (ready && !capture) ui.setStreamStatus(`加载校园建筑 ${idx + 1}/${ctxFiles.length}`);
-      };
-
       const runAllContext = async (waitForFirst = 0) => {
         let completed = 0;
+        const partRatios = new Float32Array(Math.max(1, waitForFirst));
         const queue = ctxFiles.map((file, idx) => [file, idx]);
         const workerCount = capture ? 3 : 2;
         let firstReadyResolve;
         const firstReady = waitForFirst > 0 ? new Promise(resolve => { firstReadyResolve = resolve; }) : Promise.resolve();
+
+        const loadContextPart = async (file, idx) => {
+          const pipeline = createSurfacePipeline(metadata.materials, assetRoot, { distant: true });
+          const built = await loadParts(assetRoot, [file], pipeline, null, 1, prog => {
+            if (!ready && waitForFirst > 0 && idx < waitForFirst) {
+              partRatios[idx] = prog.phase === 'parse' ? 0.94 : prog.ratio * 0.88;
+              let avg = 0;
+              for (let k = 0; k < waitForFirst; k++) avg += partRatios[k];
+              avg /= waitForFirst;
+              const pct = 0.80 + 0.16 * avg;
+              const mbLoaded = (prog.loaded / 1048576).toFixed(1);
+              const mbTotal = prog.total ? ` / ${(prog.total / 1048576).toFixed(1)} MB` : ' MB';
+              const phaseLabel = prog.phase === 'parse' ? '解析首屏建筑几何' : prog.phase === 'cache' ? '读取本地缓存' : `下载首屏核心区 ${Math.min(completed + 1, waitForFirst)} / ${waitForFirst}`;
+              ui.setLoader('render', pct, `${phaseLabel} · ${mbLoaded}${mbTotal}`, `${Math.round(pct * 100)}%`);
+            }
+          });
+          const ts = await built.textureManager.startLoading();
+          await pipeline.ready();
+          campusTilesReport.set('context-' + idx, { ...pipeline.report(), textureStats: ts });
+          campusContext.addPart(built.node);
+          if (onlineLite) prepareMeshes(built.node, true, false);
+        };
+
         const pump = async () => {
           while (queue.length) {
             const [file, idx] = queue.shift();
             await loadContextPart(file, idx);
             completed++;
-            const pct = 0.82 + 0.14 * (completed / ctxFiles.length);
+            if (idx < waitForFirst) partRatios[idx] = 1;
             if (!ready && waitForFirst > 0 && completed <= waitForFirst) {
-              ui.setLoader('render', pct, `加载核心分卷 ${completed} / ${ctxFiles.length}`, `${Math.round(pct * 100)}%`);
+              const pct = 0.80 + 0.16 * (completed / waitForFirst);
+              ui.setLoader('render', pct, `首屏核心区就绪 ${completed} / ${waitForFirst}`, `${Math.round(pct * 100)}%`);
             } else if (ready && !capture) {
               ui.setStreamStatus(`后台补全校园建筑 ${completed}/${ctxFiles.length}`);
             }
@@ -1822,12 +1868,14 @@ async function start() {
 
   // Smooth 2D-blueprint -> 3D-wireframe -> real-world glide into last saved view or hero Four Inventions Plaza spot.
   if (campusScope && !capture && !query.has('camera') && !query.has('pos') && !window.__CHRONOLENS_MODE) {
-    let targetPos = PLAZA_SPAWN.clone();
+    const plazaY = findTopGround(PLAZA_SPAWN.x, PLAZA_SPAWN.z, 4.6) + eye;
+    let targetPos = new THREE.Vector3(PLAZA_SPAWN.x, plazaY, PLAZA_SPAWN.z);
     let targetAngles = new THREE.Euler(0.035, 0, 0, 'YXZ');
     try {
       const saved = JSON.parse(localStorage.getItem(LAST_VIEW_KEY) || 'null');
       if (saved && Array.isArray(saved.pos) && saved.pos.length === 3 && saved.pos.every(Number.isFinite)) {
-        targetPos.set(saved.pos[0], Math.max(1.8, saved.pos[1]), saved.pos[2]);
+        const safeGround = findTopGround(saved.pos[0], saved.pos[2], 4.2) + eye;
+        targetPos.set(saved.pos[0], Math.max(safeGround, saved.pos[1]), saved.pos[2]);
         if (Array.isArray(saved.rot) && saved.rot.length === 2 && saved.rot.every(Number.isFinite)) {
           targetAngles.set(saved.rot[0], saved.rot[1], 0, 'YXZ');
         }
@@ -1913,13 +1961,9 @@ async function start() {
     if (document.pointerLockElement) document.exitPointerLock();
     const targetPos = new THREE.Vector3(position[0], position[1], position[2]);
     if (groundSnap && nextMode === 'walk') {
-      const floor = hit(new THREE.Vector3(targetPos.x, targetPos.y + 18, targetPos.z), down, 45);
-      if (floor) {
-        feet = floor.point.y;
-        targetPos.y = floor.point.y + eye;
-      } else {
-        feet = targetPos.y - eye;
-      }
+      const groundY = findTopGround(targetPos.x, targetPos.z, Math.max(2.6, targetPos.y - eye));
+      feet = groundY;
+      targetPos.y = groundY + eye;
     } else {
       feet = targetPos.y - eye;
     }

@@ -830,7 +830,7 @@ function renderUI() {
 
   let html = `<div class="cl-vignette"></div>`;
 
-  // 1. Title Curtain
+  // 1. AAA Cinema Title Curtain (vertical menu rail over live 3D campus)
   if (mode === 'curtain') {
     html += `
       <section class="cl-curtain">
@@ -843,22 +843,20 @@ function renderUI() {
           <h1 class="cl-title-main">时 镜</h1>
           <p class="cl-title-sub">把一张照片，放回它发生的地方。</p>
           <p class="cl-title-desc">
-            百卅校庆之后，校史馆整理出一卷没有标签的旧底片。拿起「时镜」，在实时三维兴庆校区中寻找拍摄机位、对齐焦距与时光，冲洗出沉睡在建筑里的百年故事。
+            百卅校庆之后，校史馆整理出一卷没有标签的旧底片。拿起时镜，在实时三维兴庆校区中寻找拍摄机位、对齐焦距与时光，冲洗出沉睡在建筑里的百年故事。
           </p>
-          <div class="cl-curtain-actions">
-            <button class="cl-btn-primary" id="cl-start-game">${doneCount > 0 ? `继续修复 (${doneCount}/${totalCount})` : '开启第一卷底片'}</button>
-            <button class="cl-btn-ghost" id="cl-curtain-explore">自由漫步校园</button>
-            <button class="cl-btn-ghost" id="cl-return-tour">返回兴庆漫游</button>
-          </div>
+          <nav class="cl-aaa-menu" aria-label="主菜单">
+            <button class="cl-aaa-item is-primary" id="cl-start-game">${doneCount > 0 ? `继续修复` : '开启第一卷底片'}<small>${doneCount}/${totalCount}</small></button>
+            <button class="cl-aaa-item" id="cl-curtain-explore">自由漫步校园<small>EXPLORE</small></button>
+            <button class="cl-aaa-item" id="cl-curtain-map">时空地图<small>MAP</small></button>
+            <button class="cl-aaa-item" id="cl-curtain-archive">记忆馆与支线<small>ARCHIVE</small></button>
+            <button class="cl-aaa-item" id="cl-curtain-daily">今日画面<small>DAILY</small></button>
+            <button class="cl-aaa-item" id="cl-curtain-settings">画面与性能<small>GRAPHICS</small></button>
+            <button class="cl-aaa-item" id="cl-return-tour">返回兴庆漫游<small>TOUR</small></button>
+          </nav>
         </div>
         <div class="cl-curtain-foot">
-          <div class="cl-curtain-nav">
-            <button class="cl-btn-ghost" id="cl-curtain-map">时空地图</button>
-            <button class="cl-btn-ghost" id="cl-curtain-archive">记忆馆</button>
-            <button class="cl-btn-ghost" id="cl-curtain-daily">今日画面</button>
-            <button class="cl-btn-ghost" id="cl-curtain-settings">画质设置</button>
-          </div>
-          <div class="cl-curtain-stats">已冲洗 ${doneCount}/${totalCount} 帧 · ★ ${totalStars()} · 支线 ${state.completedSideQuests.length}/${(content.sideQuests || []).length} · 灵感 ${state.inspiration}/${state.maxInspiration}</div>
+          <div class="cl-curtain-stats">ARCHIVE ${doneCount}/${totalCount} · STARS ${totalStars()} · SIDE ${state.completedSideQuests.length}/${(content.sideQuests || []).length} · INSPIRATION ${state.inspiration}/${state.maxInspiration}</div>
         </div>
       </section>
     `;
