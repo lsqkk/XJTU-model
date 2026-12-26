@@ -1,16 +1,19 @@
-# Modeling scripts
+# Engineering Scripts
 
-These scripts record the incremental building of the campus model. They assume the repository root as the
-working directory and often depend on the stage `.blend`, reference images or mesh data of their own stage.
+Active production, export, and verification scripts for the modular Blender workspace (`engineering/campus-workspace/`) and MaterialX/OpenUSD web tour (`engineering/web-tour/`).
 
-- **Initial pipeline**: `model.py`, `detail.py`, `library.py`, `gate.py`, `terrain.py`, `build.py`,
-  `flight.py`, `assets.py`, `surface.py`, `geo.py`, `plane.py`, `texture.py`.
-- **Later batches**: `upgrade2.py`, `apply2.py`, `south_geo.py`, `south_apply.py`, `field4.py`, `apply4.py`,
-  `ring5.py`, `apply5.py`, `statue6.py`, `present6.py` and related stage scripts.
-- **Verification**: `verify_x5.py` checks the current X5 file. `verify.py`, `verify3.py`, `verify4.py`,
-  `verify5.py`, `verify6.py` and `verify_scene.py` are stage-specific checks. The X4, H2 and PR verifiers
-  are kept under [archive/legacy-scripts/](../../archive/legacy-scripts/).
+Finished one-off stage scripts (X4/X5 passes, film renders, exterior/park surveys, Route 1 modeling passes, and legacy GLB exporters) are archived in [`archive/legacy-scripts/`](../../archive/legacy-scripts/).
 
-Stage history and the expected review procedure are documented in
-[docs/production-and-review.md](../../docs/production-and-review.md) and
-[docs/history-texture-photogrammetry.md](../../docs/history-texture-photogrammetry.md).
+| Script | Purpose |
+| --- | --- |
+| `export-campus-usd.py` | Export full modular campus assembly to spatially partitioned OpenUSD/MaterialX |
+| `export-library-usd.py` | Export Qian Xuesen Library hero OpenUSD/MaterialX bundle |
+| `partition-campus-usd.py` / `partition-library-usd.py` | Split USD stages into spatial streaming tiles |
+| `bake-library-irradiance.py` / `bake-display-lut.py` | Bake Cycles irradiance probes and AgX display LUT |
+| `library-surface-graphs.py` / `audit-web-materialx.py` | Extract and audit Blender shader graphs for WebGL |
+| `dedupe-surface-maps.py` | Deduplicate identical images across `surface-maps/` and `textures/` |
+| `snapshot-campus.py` | Export a self-contained, compressed release `.blend` from the modular workspace |
+| `split-campus.py` / `share-campus-assets.py` | Split standalone `.blend` into modular zones and deduplicate shared assets |
+| `build-campus-preview.py` / `render-campus.py` | Build lightweight `campus-preview.blend` and render draft/review/final Cycles shots |
+| `verify-modular-campus.py` / `verify_x5.py` | Verify modular workspace links, packed textures, cameras, and timeline |
+| `geo.py` | Convert OpenStreetMap (`engineering/maps/area.osm`) coordinates to campus metres |

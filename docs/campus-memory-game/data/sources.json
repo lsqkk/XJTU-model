@@ -1,0 +1,380 @@
+{
+  "schemaVersion": "0.1.0",
+  "updated": "2026-12-24",
+  "accessed": "2026-12-24",
+  "note": "主要来源。部分链接为转载/微信公众号；引用事实时以校方原始发布为准。S31、S37、S38 预留未使用。",
+  "sources": [
+    {
+      "id": "S01",
+      "title": "交通大学图书馆馆藏发展所蕴涵的文化信息",
+      "publisher": "西安交通大学校史文化网",
+      "type": "article",
+      "date": "2016-10-31",
+      "url": "http://xszx.xjtu.edu.cn/info/1012/1428.htm",
+      "trust": "high",
+      "use": "图书馆史、藏书与迁校"
+    },
+    {
+      "id": "S02",
+      "title": "【书香交大】走进图书馆：风雨阴晴君莫问，有书便是艳阳天",
+      "publisher": "西安交通大学新闻网",
+      "type": "article",
+      "date": "2022-06-08",
+      "url": "http://news.xjtu.edu.cn/info/1033/183505.htm",
+      "trust": "high",
+      "use": "1961/1990 馆舍、命名、迁藏"
+    },
+    {
+      "id": "S03",
+      "title": "【中国青年网】西安交通大学传承与发展西迁精神纪实",
+      "publisher": "西安交通大学党委宣传部",
+      "type": "article",
+      "date": "2018-02-11",
+      "url": "http://dwxcb.xjtu.edu.cn/info/1002/7814.htm",
+      "trust": "high",
+      "use": "1955—1956、1956 年广播台首播"
+    },
+    {
+      "id": "S04",
+      "title": "【陕西日报】百卅辉光映三秦 七秩西迁谱新篇",
+      "publisher": "西安交通大学新闻网",
+      "type": "article",
+      "date": "2026-04-08",
+      "url": "http://news.xjtu.edu.cn/info/1033/230670.htm",
+      "trust": "high",
+      "use": "2026 年 130/70 年综述"
+    },
+    {
+      "id": "S05",
+      "title": "西迁记忆·西迁事件（1955—1959）",
+      "publisher": "西安交通大学西迁记忆网",
+      "type": "collection",
+      "date": "2025-07",
+      "url": "http://xqjy.xjtu.edu.cn/xqsj/a1955.htm",
+      "trust": "high",
+      "use": "迁校决策、1957 调整、1959 独立"
+    },
+    {
+      "id": "S06",
+      "title": "西迁记忆·历史照片",
+      "publisher": "西安交通大学西迁记忆网",
+      "type": "collection",
+      "date": "2025",
+      "url": "http://xqjy.xjtu.edu.cn/yxzl/lszp2.htm",
+      "trust": "high",
+      "use": "150 张历史照片"
+    },
+    {
+      "id": "S07",
+      "title": "西迁记忆·西迁人物",
+      "publisher": "西安交通大学西迁记忆网",
+      "type": "collection",
+      "date": "2025",
+      "url": "http://xqjy.xjtu.edu.cn/xqrw.htm",
+      "trust": "high",
+      "use": "83 人小传与肖像"
+    },
+    {
+      "id": "S08",
+      "title": "交大印记栏目（建筑、校门、校史故事、体育、社团、校徽校歌、西迁史料、西迁头十年等）",
+      "publisher": "西安交通大学档案馆",
+      "type": "collection",
+      "date": "2005—2025",
+      "url": "https://archives.xjtu.edu.cn/jdyj/jdjz.htm",
+      "trust": "high",
+      "use": "校史文章与图片总库"
+    },
+    {
+      "id": "S09",
+      "title": "校门沧桑话交大（一）（二）",
+      "publisher": "西安交通大学档案馆",
+      "type": "article",
+      "date": "2015-11-30",
+      "url": "https://archives.xjtu.edu.cn/info/1091/5710.htm",
+      "secondaryUrl": "https://archives.xjtu.edu.cn/info/1091/5711.htm",
+      "trust": "high",
+      "use": "校门四世、北门年代分歧"
+    },
+    {
+      "id": "S10",
+      "title": "西安交大校园历史述要（33 页 PDF）",
+      "publisher": "西安交通大学档案馆",
+      "type": "pdf",
+      "date": "2008-02-16",
+      "url": "https://archives.xjtu.edu.cn/info/1056/2200.htm",
+      "trust": "high",
+      "use": "校园考古、地形、唐兴庆宫/东市/夹城"
+    },
+    {
+      "id": "S11",
+      "title": "大学文化·校园地标系列（饮水思源碑、腾飞塔、校史沿革石柱、四大发明、西迁广场、人物雕塑等）",
+      "publisher": "西安交通大学党委宣传部",
+      "type": "collection",
+      "date": "2025-04",
+      "url": "http://dwxcb.xjtu.edu.cn/wmwh/dxwh.htm",
+      "trust": "high",
+      "use": "地标年代、位置、设计者"
+    },
+    {
+      "id": "S12",
+      "title": "图说交大 40 年（1978—2018）",
+      "publisher": "西安交通大学新闻网",
+      "type": "collection",
+      "date": "2018-11—2019-03",
+      "url": "http://news.xjtu.edu.cn/xwzt1/bdzt/tsjdssn.htm",
+      "trust": "high",
+      "use": "1978—2018 年事件与照片"
+    },
+    {
+      "id": "S13",
+      "title": "【双甲子校庆】追忆光影交织中的西迁 60 年",
+      "publisher": "西安交通大学人文社会科学学院",
+      "type": "article",
+      "date": "2016-03-31",
+      "url": "https://rwxy.xjtu.edu.cn/info/1038/3400.htm",
+      "trust": "high",
+      "use": "15 组今昔对照"
+    },
+    {
+      "id": "S14",
+      "title": "西安交通大学网上展馆·西迁馆",
+      "publisher": "西安交通大学档案馆、博物馆",
+      "type": "web",
+      "date": "2020—2026",
+      "url": "http://wszg.xjtu.edu.cn/xnzg/xqg.htm",
+      "trust": "high",
+      "use": "博物馆展陈、VR、开放信息"
+    },
+    {
+      "id": "S15",
+      "title": "如见西迁——西迁馆藏品背后的故事主题展",
+      "publisher": "交大西迁博物馆",
+      "type": "exhibition",
+      "date": "2021-12-11 / 2022-12",
+      "url": "http://jdxqmuseum.xjtu.edu.cn/info/1054/2766.htm",
+      "trust": "high",
+      "use": "30 件藏品故事、线上展"
+    },
+    {
+      "id": "S16",
+      "title": "【中国青年网】西迁精神纪实 / 草棚大礼堂、迁校细节",
+      "publisher": "西安交通大学党委宣传部",
+      "type": "article",
+      "date": "2018-02-11",
+      "url": "http://dwxcb.xjtu.edu.cn/info/1002/7814.htm",
+      "trust": "high",
+      "use": "迁校细节、草棚礼堂"
+    },
+    {
+      "id": "S17",
+      "title": "探寻交大校园里花草树木背后的故事",
+      "publisher": "西安交通大学新闻网",
+      "type": "article",
+      "date": "2024-03-12",
+      "url": "http://news.xjtu.edu.cn/info/1033/207060.htm",
+      "trust": "high",
+      "use": "植物、1956 运树、樱花/梧桐节"
+    },
+    {
+      "id": "S18",
+      "title": "交大校园是怎么绿起来的——园丁赵保林的绿色追求",
+      "publisher": "西安交通大学新闻网",
+      "type": "article",
+      "date": "2015-06-19",
+      "url": "http://news.xjtu.edu.cn/info/1016/118326.htm",
+      "trust": "high",
+      "use": "梧桐、花园、游泳池、绿化细节"
+    },
+    {
+      "id": "S19",
+      "title": "【陕西日报】西安交通大学中心楼“大树”西迁“第一楼”",
+      "publisher": "西安交通大学西迁精神专题网",
+      "type": "article",
+      "date": "2019-03-18",
+      "url": "http://xq.xjtu.edu.cn/info/1008/4193.htm",
+      "trust": "high",
+      "use": "中心楼 1956、老主楼群、文保"
+    },
+    {
+      "id": "S20",
+      "title": "亲爱的交大，幼儿园祝您130岁生日快乐！",
+      "publisher": "西安交通大学幼儿园",
+      "type": "article",
+      "date": "2026-04-08",
+      "url": "http://xajdyou.xjtu.edu.cn/info/1004/2693.htm",
+      "trust": "high",
+      "use": "130 周年时间轴、北门/南门图像"
+    },
+    {
+      "id": "S21",
+      "title": "“十五五”开局之交大行动（五）：百卅校庆聚力 西迁精神薪火相传",
+      "publisher": "西安交通大学新闻网",
+      "type": "article",
+      "date": "2026-03-15",
+      "url": "http://news.xjtu.edu.cn/info/1002/230047.htm",
+      "trust": "high",
+      "use": "2026 校园更新、导览厅/展陈"
+    },
+    {
+      "id": "S22",
+      "title": "校歌",
+      "publisher": "西安交通大学",
+      "type": "web",
+      "date": "2015-02-05",
+      "url": "http://www.xjtu.edu.cn/info/1024/1006.htm",
+      "trust": "high",
+      "use": "校歌史、2005 启用、萧友梅作曲"
+    },
+    {
+      "id": "S23",
+      "title": "校训、学校标识",
+      "publisher": "西安交通大学",
+      "type": "web",
+      "date": "2015-02-05",
+      "url": "http://www.xjtu.edu.cn/info/1024/1007.htm",
+      "secondaryUrl": "http://www.xjtu.edu.cn/jdgk/xxbs.htm",
+      "trust": "high",
+      "use": "校训、校徽"
+    },
+    {
+      "id": "S24",
+      "title": "【学习与研究】西安交通大学党委：赓续西迁薪火 勇担时代使命",
+      "publisher": "西安交通大学新闻网",
+      "type": "article",
+      "date": "2026",
+      "url": "http://news.xjtu.edu.cn/info/1219/234095.htm",
+      "trust": "high",
+      "use": "2026 四所交通大学回信"
+    },
+    {
+      "id": "S25",
+      "title": "“交通大学西迁档案文献”入选《第五批中国档案文献遗产名录》",
+      "publisher": "西安交通大学档案馆",
+      "type": "article",
+      "date": "2023-01-13",
+      "url": "http://archives.xjtu.edu.cn/info/1012/8111.htm",
+      "trust": "high",
+      "use": "2023 档案入选"
+    },
+    {
+      "id": "S26",
+      "title": "习近平总书记考察调研西安交通大学",
+      "publisher": "西安交通大学新闻网",
+      "type": "article",
+      "date": "2020-04-22",
+      "url": "http://news.xjtu.edu.cn/info/1033/8297.htm",
+      "trust": "high",
+      "use": "2020 考察博物馆"
+    },
+    {
+      "id": "S27",
+      "title": "交大西迁博物馆获批全国爱国主义教育示范基地",
+      "publisher": "西安交通大学新闻网",
+      "type": "article",
+      "date": "2021",
+      "url": "https://news.xjtu.edu.cn/info/1002/233487.htm",
+      "trust": "high",
+      "use": "2020 定义、2021 精神谱系"
+    },
+    {
+      "id": "S28",
+      "title": "交大西迁博物馆展陈升级开馆仪式举行",
+      "publisher": "西安交通大学新闻网",
+      "type": "article",
+      "date": "2026-04-09",
+      "url": "https://news.xjtu.edu.cn/info/1033/230723.htm",
+      "trust": "high",
+      "use": "2026 展陈升级、四联票/原声/数字人"
+    },
+    {
+      "id": "S29",
+      "title": "【中国科协之声】报道交大西迁博物馆",
+      "publisher": "西安交通大学新闻网",
+      "type": "article",
+      "date": "2026-04-24",
+      "url": "http://news.xjtu.edu.cn/info/1219/231334.htm",
+      "trust": "high",
+      "use": "110 万观众、科学家精神"
+    },
+    {
+      "id": "S30",
+      "title": "张迈曾书记一行视察交大西迁纪念馆建设情况",
+      "publisher": "西安交通大学西迁精神专题网",
+      "type": "article",
+      "date": "2018-06-19",
+      "url": "http://xq.xjtu.edu.cn/info/1008/3203.htm",
+      "trust": "high",
+      "use": "博物馆选址、规模"
+    },
+    {
+      "id": "S32",
+      "title": "1957 年 6 月 4 日周总理关于交大迁校问题的讲话",
+      "publisher": "西安交通大学西迁记忆网",
+      "type": "article",
+      "date": "2025-07-29",
+      "url": "http://xqjy.xjtu.edu.cn/info/1064/1249.htm",
+      "trust": "high",
+      "use": "迁校方案调整"
+    },
+    {
+      "id": "S33",
+      "title": "百卅交大，北门焕新！",
+      "publisher": "西安交通大学（微信公众号）",
+      "type": "article",
+      "date": "2026-04",
+      "url": "https://mp.weixin.qq.com/s?__biz=MzkwODg4MTk3NQ==&mid=2247487135&idx=1&sn=70393453115f6a6b738beec7796afa0e",
+      "trust": "high",
+      "use": "2026 北门四块新浮雕"
+    },
+    {
+      "id": "S34",
+      "title": "席酉民：大刀阔斧升级办学环境（中）",
+      "publisher": "西安交通大学（微信公众号）",
+      "type": "article",
+      "date": "2023",
+      "url": "https://mp.weixin.qq.com/s?__biz=MzU3ODkxNzY0Nw==&mid=2247504396&idx=1&sn=4b77f1f09e264debb327d20fa66cd413",
+      "trust": "medium",
+      "use": "康桥苑命名、设计回忆"
+    },
+    {
+      "id": "S35",
+      "title": "晚风寄序｜图书馆闭馆音乐投票进行中！",
+      "publisher": "搜狐（转载）",
+      "type": "article",
+      "date": "2026",
+      "url": "https://m.sohu.com/a/1080826096_121106884",
+      "trust": "medium",
+      "use": "闭馆音乐现状"
+    },
+    {
+      "id": "S36",
+      "title": "Xi'an Jiaotong University launches renovation of Historic Xianzi Hall",
+      "publisher": "西安交通大学英文网",
+      "type": "article",
+      "date": "2026-09-09",
+      "url": "http://men.xjtu.edu.cn/2026-09/09/c_1212408.htm",
+      "trust": "high",
+      "use": "2026 宪梓堂修缮"
+    },
+    {
+      "id": "S39",
+      "title": "思源启新程，文化润初心——思源会客厅与思源导览厅百卅启航",
+      "publisher": "西安交通大学（微信公众号）",
+      "type": "article",
+      "date": "2026-04-04",
+      "url": "https://mp.weixin.qq.com/s?__biz=MzE5ODc4MTgzNw==&mid=2247484658&idx=1&sn=c74fb3c89de746f79d1d5ad0a6e30603",
+      "trust": "high",
+      "use": "2026 导览厅/会客厅"
+    },
+    {
+      "id": "S40",
+      "title": "“穿越”120年！你从未见过的西安交大！",
+      "publisher": "搜狐（转载西部网/西安发布）",
+      "type": "article",
+      "date": "2016-04-08",
+      "url": "https://m.sohu.com/a/68301869_348961/",
+      "trust": "medium",
+      "use": "1955 征地、70 年代校园媒体整理（待核）"
+    }
+  ]
+}

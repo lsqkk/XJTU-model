@@ -1,0 +1,3803 @@
+{
+  "meta": {
+    "title": "时镜 · 交大记忆",
+    "shortTitle": "时镜",
+    "tagline": "把照片，放回它发生的地方。",
+    "subtitle": "西安交通大学兴庆校区 · 校园记忆解谜漫游",
+    "schemaVersion": "0.1.0",
+    "updated": "2026-12-24",
+    "narrative": "2026 年百卅校庆之后，校史馆整理一批没有标注的底片。这是虚构引子；史实另注来源。",
+    "coordinateSystem": {
+      "units": "meters",
+      "x": "east",
+      "y": "up",
+      "z": "south",
+      "north": "-z",
+      "blenderToWeb": "[x, z, -y]"
+    },
+    "rights": "项目自有渲染为 CC BY 4.0；外部历史图片为 xjtu-permission-pending，未声明前不上线。",
+    "targetLibrary": "videos/photos/xjtu-history/curated/targets (51 images; local-only)",
+    "releaseWaves": {
+      "p0": "技术原型",
+      "mvp": "8 题垂直切片",
+      "v1": "完整 24 题"
+    }
+  },
+  "chapters": [
+    {
+      "id": "ch0",
+      "order": 0,
+      "title": "序章 · 一卷没有标签的底片",
+      "period": "1981—1992",
+      "theme": "进入记忆",
+      "summary": "2026 年，校史馆整理一批没有标注的底片。你在北门拿到“时镜”，先学会把旧影像放回原处。",
+      "puzzleIds": [
+        "p0-siyuan-1981",
+        "p0-north-gate-1992"
+      ],
+      "sideQuestIds": [
+        "q-24",
+        "q-1896"
+      ],
+      "unlock": null,
+      "releaseWave": "p0",
+      "color": "#8A3A2E",
+      "poster": "poster-prologue"
+    },
+    {
+      "id": "ch1",
+      "order": 1,
+      "title": "一 · 麦田上的选择",
+      "period": "1955—1959",
+      "theme": "为什么是这里",
+      "summary": "1955 年的西安，麦田、土路和一条沟。为什么是这里？第一栋楼怎么起来的？第一代校门长什么样？",
+      "puzzleIds": [
+        "p1-site-1955",
+        "p1-first-gate-1956",
+        "p1-center-building-1959"
+      ],
+      "sideQuestIds": [
+        "q-gates"
+      ],
+      "unlock": {
+        "requiresChapter": "ch0"
+      },
+      "releaseWave": "mvp",
+      "color": "#A9663A",
+      "poster": "poster-ch1"
+    },
+    {
+      "id": "ch2",
+      "order": 2,
+      "title": "二 · 把上海搬来",
+      "period": "1956—1961",
+      "theme": "具体的生活",
+      "summary": "书、仪器、树苗、课堂、广播——西迁不是口号，是六千人把日常搬到一个新地方。",
+      "puzzleIds": [
+        "p2-library-north-1961",
+        "p2-campus-1959",
+        "p2-wutong-1956"
+      ],
+      "sideQuestIds": [],
+      "unlock": {
+        "requiresChapter": "ch1"
+      },
+      "releaseWave": "mvp",
+      "color": "#5E6F4E",
+      "poster": "poster-ch2"
+    },
+    {
+      "id": "ch3",
+      "order": 3,
+      "title": "三 · 树大根深",
+      "period": "1986—1991",
+      "theme": "校园长出自己的样子",
+      "summary": "1986—1991，塔、南楼、塑像、科学馆；校园开始有自己的轮廓。",
+      "puzzleIds": [
+        "p3-tengfei-1986",
+        "p3-library-south-1990",
+        "p3-peng-kang-1986",
+        "p3-yifu-1991"
+      ],
+      "sideQuestIds": [
+        "q-goddess",
+        "q-clock"
+      ],
+      "unlock": {
+        "requiresChapter": "ch2"
+      },
+      "releaseWave": "v1",
+      "color": "#5B6C8A",
+      "poster": "poster-ch3"
+    },
+    {
+      "id": "ch4",
+      "order": 4,
+      "title": "四 · 百年一帧",
+      "period": "1996—2006",
+      "theme": "百年的高潮",
+      "summary": "1996，四万人回到母校；图书馆以钱学森命名，四大发明广场、百年树人、新主楼相继落成。",
+      "puzzleIds": [
+        "p4-library-naming-1996",
+        "p4-four-inventions-1996",
+        "p4-centenary-tree-1996",
+        "p4-south-gate-2000",
+        "p4-main-e-2006"
+      ],
+      "sideQuestIds": [],
+      "unlock": {
+        "requiresChapter": "ch3"
+      },
+      "releaseWave": "v1",
+      "color": "#8D6E3F",
+      "poster": "poster-ch4"
+    },
+    {
+      "id": "ch5",
+      "order": 5,
+      "title": "五 · 合流与生长",
+      "period": "2000s—2018",
+      "theme": "回到日常",
+      "summary": "2000 年后，三校合并；食堂、博物馆、西迁广场成为新的公共记忆。",
+      "puzzleIds": [
+        "p5-kangqiao-2001",
+        "p5-museum-2018",
+        "p5-westward-square-2016",
+        "p5-wutong-canteen-2014"
+      ],
+      "sideQuestIds": [
+        "q-footprints",
+        "q-kangqiao",
+        "q-ticket"
+      ],
+      "unlock": {
+        "requiresChapter": "ch4"
+      },
+      "releaseWave": "v1",
+      "color": "#4E7A74",
+      "poster": "poster-ch5"
+    },
+    {
+      "id": "ch6",
+      "order": 6,
+      "title": "六 · 空白底片",
+      "period": "2026",
+      "theme": "把下一张留给你",
+      "summary": "2026，130/70。最后一格是空的，轮到你按下快门。",
+      "puzzleIds": [
+        "p6-east-garden-2026",
+        "p6-wutong-festival-2026",
+        "p6-blank-negative-2026"
+      ],
+      "sideQuestIds": [],
+      "unlock": {
+        "requiresChapter": "ch5"
+      },
+      "releaseWave": "v1",
+      "color": "#6B5B95",
+      "poster": "poster-ch6"
+    }
+  ],
+  "places": [
+    {
+      "id": "north-gate",
+      "name": "北门",
+      "aliases": [
+        "交通大学北门",
+        "North Gate"
+      ],
+      "category": "gate",
+      "years": "1989/1992",
+      "coords": [
+        0,
+        4,
+        -430
+      ],
+      "coordQuality": "approx",
+      "modelStatus": "present",
+      "modelNote": "弧梁、毛体、英文、慧识界浮雕、岗亭、广场；2026 四块新浮雕未建。",
+      "storyHook": "门外是兴庆宫，门内是 1955 年选定的麦田；四代校门，一块门牌。",
+      "sourceIds": [
+        "S09",
+        "S11",
+        "S12",
+        "S33"
+      ]
+    },
+    {
+      "id": "siyuan-stone",
+      "name": "饮水思源碑",
+      "aliases": [
+        "饮水思源",
+        "Siyuan Stone"
+      ],
+      "category": "monument",
+      "years": "1981",
+      "coords": [
+        0,
+        3,
+        -399
+      ],
+      "coordQuality": "approx",
+      "modelStatus": "present",
+      "modelNote": "H2 复建的基座、题字、齿轮、铁砧、书卷、海棠池与喷泉。",
+      "storyHook": "有四个字，迎着校门；有 24 个齿，转着 24 个节气。",
+      "sourceIds": [
+        "S11"
+      ]
+    },
+    {
+      "id": "center-building",
+      "name": "中一楼 / 老主楼群",
+      "aliases": [
+        "中心楼",
+        "数学楼",
+        "中一楼"
+      ],
+      "category": "building",
+      "years": "1956",
+      "coords": [
+        0,
+        7,
+        -260
+      ],
+      "coordQuality": "approx",
+      "modelStatus": "present",
+      "modelNote": "中一楼/数学楼与红瓦坡顶；历史名称与模型对象名不完全一致。",
+      "storyHook": "西迁第一楼：红瓦、灰砖、对称的长立面。",
+      "sourceIds": [
+        "S19"
+      ]
+    },
+    {
+      "id": "library-north",
+      "name": "钱学森图书馆北馆",
+      "aliases": [
+        "图书馆北馆",
+        "老图书馆",
+        "Library North"
+      ],
+      "category": "library",
+      "years": "1961",
+      "coords": [
+        0,
+        18,
+        -105
+      ],
+      "coordQuality": "approx",
+      "modelStatus": "present",
+      "modelNote": "北馆、门厅、台阶、内部局部；1961 年馆舍。",
+      "storyHook": "一座图书馆，把西北的夜读照亮。",
+      "sourceIds": [
+        "S01",
+        "S02"
+      ]
+    },
+    {
+      "id": "library-south",
+      "name": "钱学森图书馆南楼",
+      "aliases": [
+        "图书馆南楼",
+        "钱学森图书馆",
+        "Library South"
+      ],
+      "category": "library",
+      "years": "1990/1995",
+      "coords": [
+        0,
+        22,
+        43
+      ],
+      "coordQuality": "approx",
+      "modelStatus": "present",
+      "modelNote": "南楼、钟、题字、环桥、入口。",
+      "storyHook": "一座会报时的塔楼，和一座以科学家命名的图书馆。",
+      "sourceIds": [
+        "S02",
+        "S11"
+      ]
+    },
+    {
+      "id": "four-inventions",
+      "name": "四大发明广场",
+      "aliases": [
+        "四大发明",
+        "Four Inventions"
+      ],
+      "category": "plaza",
+      "years": "1996",
+      "coords": [
+        0,
+        5,
+        100
+      ],
+      "coordQuality": "approx",
+      "modelStatus": "present",
+      "modelNote": "四组雕塑、基座、广场铺装与草方。",
+      "storyHook": "四角四件，广场因此得名。",
+      "sourceIds": [
+        "S11"
+      ]
+    },
+    {
+      "id": "centenary-tree",
+      "name": "百年树人",
+      "aliases": [
+        "百年校庆纪念碑",
+        "Centenary Tree"
+      ],
+      "category": "monument",
+      "years": "1996",
+      "coords": [
+        0,
+        5,
+        84
+      ],
+      "coordQuality": "approx",
+      "modelStatus": "present",
+      "modelNote": "暗红石体、题字、浮雕校徽、四级台阶、题碑平台。",
+      "storyHook": "一面校志，一面总理信。",
+      "sourceIds": [
+        "S12"
+      ]
+    },
+    {
+      "id": "tengfei-tower",
+      "name": "腾飞塔",
+      "aliases": [
+        "腾飞塔广场",
+        "Tengfei Tower"
+      ],
+      "category": "monument",
+      "years": "1986/2001",
+      "coords": [
+        0,
+        12,
+        -195
+      ],
+      "coordQuality": "approx",
+      "modelStatus": "present",
+      "modelNote": "塔、女神、喷水池、基座、石雕；塔北中国地图/浮雕未必完整。",
+      "storyHook": "塔顶的鸟向上飞，塔下的人向下扎根。",
+      "sourceIds": [
+        "S11"
+      ]
+    },
+    {
+      "id": "west-garden",
+      "name": "西花园",
+      "aliases": [
+        "西园",
+        "West Garden"
+      ],
+      "category": "garden",
+      "years": "1980s",
+      "coords": [
+        -138,
+        2,
+        -205
+      ],
+      "coordQuality": "approx",
+      "modelStatus": "partial",
+      "modelNote": "彭康像、绿篱、水景、长椅；唐文治/叶恭绰像不在此园，且未建。",
+      "storyHook": "西花园里，他仍在看着校园。",
+      "sourceIds": [
+        "S11",
+        "S18"
+      ]
+    },
+    {
+      "id": "yifu-science",
+      "name": "逸夫科学馆",
+      "aliases": [
+        "逸夫科学馆",
+        "Yifu Science"
+      ],
+      "category": "building",
+      "years": "1991",
+      "coords": [
+        107,
+        18,
+        58
+      ],
+      "coordQuality": "approx",
+      "modelStatus": "present",
+      "modelNote": "科学馆、报告厅、连桥、屋面。",
+      "storyHook": "玻璃幕墙、尖角与报告厅。",
+      "sourceIds": [
+        "S12"
+      ]
+    },
+    {
+      "id": "main-building-e",
+      "name": "主楼 E 座",
+      "aliases": [
+        "新教学主楼",
+        "主楼E",
+        "Main Building E"
+      ],
+      "category": "building",
+      "years": "2006",
+      "coords": [
+        0,
+        52,
+        235
+      ],
+      "coordQuality": "approx",
+      "modelStatus": "present",
+      "modelNote": "主楼 E、A—D、环廊、南庭、天桥。",
+      "storyHook": "23 层，2006 年启用；老主楼是 1956，新主楼是 2006。",
+      "sourceIds": [
+        "S12"
+      ]
+    },
+    {
+      "id": "south-gate",
+      "name": "南门",
+      "aliases": [
+        "西安交通大学南门",
+        "South Gate"
+      ],
+      "category": "gate",
+      "years": "2000",
+      "coords": [
+        0,
+        5,
+        589
+      ],
+      "coordQuality": "approx",
+      "modelStatus": "present",
+      "modelNote": "校名墙、校徽、活动中心、思源广场、喷泉。",
+      "storyHook": "校名墙上是“西安交通大学”。",
+      "sourceIds": [
+        "S12",
+        "S20"
+      ]
+    },
+    {
+      "id": "student-activity-center",
+      "name": "思源学生活动中心",
+      "aliases": [
+        "思源活动中心",
+        "Activity Center"
+      ],
+      "category": "building",
+      "years": "1996",
+      "coords": [
+        0,
+        20,
+        450
+      ],
+      "coordQuality": "approx",
+      "modelStatus": "present",
+      "modelNote": "四坡瓦顶、弧形腰线、玻璃大厅、题字。",
+      "storyHook": "1996 年命名；南门旁的大活动空间。",
+      "sourceIds": [
+        "S12"
+      ]
+    },
+    {
+      "id": "museum",
+      "name": "西迁博物馆",
+      "aliases": [
+        "交大西迁博物馆",
+        "Westward Migration Museum"
+      ],
+      "category": "museum",
+      "years": "2018",
+      "coords": [
+        60,
+        8,
+        500
+      ],
+      "coordQuality": "approx",
+      "modelStatus": "present",
+      "modelNote": "主馆、南伸低翼、新门头、门厅、石材、金属屋面。",
+      "storyHook": "四层钢构，两千多件展品；一张乘车证，一代人的去向。",
+      "sourceIds": [
+        "S14",
+        "S28",
+        "S30"
+      ]
+    },
+    {
+      "id": "kangqiao",
+      "name": "康桥苑",
+      "aliases": [
+        "康桥苑食堂",
+        "Kangqiao"
+      ],
+      "category": "canteen",
+      "years": "2001",
+      "coords": [
+        189,
+        8,
+        208
+      ],
+      "coordQuality": "approx",
+      "modelStatus": "present",
+      "modelNote": "东西立面、中庭、扶梯、餐区、门店。",
+      "storyHook": "名字来自《再别康桥》；有扶梯和中庭的食堂。",
+      "sourceIds": [
+        "S12",
+        "S34"
+      ]
+    },
+    {
+      "id": "wutong-canteen",
+      "name": "梧桐苑",
+      "aliases": [
+        "梧桐苑食堂",
+        "Wutong Canteen"
+      ],
+      "category": "canteen",
+      "years": "2014",
+      "coords": [
+        -220,
+        8,
+        218
+      ],
+      "coordQuality": "approx",
+      "modelStatus": "present",
+      "modelNote": "建筑、扶梯、门厅、树池。",
+      "storyHook": "新食堂，旧味道；保留原西食堂学生喜欢的品种。",
+      "sourceIds": [
+        "S12"
+      ]
+    },
+    {
+      "id": "east-garden",
+      "name": "东花园",
+      "aliases": [
+        "东园",
+        "East Garden"
+      ],
+      "category": "garden",
+      "years": "1980s",
+      "coords": [
+        89,
+        2,
+        -160
+      ],
+      "coordQuality": "approx",
+      "modelStatus": "partial",
+      "modelNote": "三孔石拱、水景；唐文治/叶恭绰像未建；樱花树未单独标注。",
+      "storyHook": "桥还在，水边的故事换了人。",
+      "sourceIds": [
+        "S11",
+        "S18",
+        "S17"
+      ]
+    },
+    {
+      "id": "westward-square",
+      "name": "西迁广场",
+      "aliases": [
+        "西迁之履",
+        "Westward Square"
+      ],
+      "category": "plaza",
+      "years": "2016",
+      "coords": [
+        -382,
+        2,
+        -246
+      ],
+      "coordQuality": "approx",
+      "modelStatus": "partial",
+      "modelNote": "西迁之履、题字、石座；南洋公学纪念校门是否在模型中需核实。",
+      "storyHook": "一条向前翻卷的金属长带，八只脚印。",
+      "sourceIds": [
+        "S11"
+      ]
+    },
+    {
+      "id": "guide-hall",
+      "name": "思源导览厅",
+      "aliases": [
+        "思源会客厅",
+        "Guide Hall"
+      ],
+      "category": "visitor-center",
+      "years": "2026",
+      "coords": [
+        0,
+        4,
+        -435
+      ],
+      "coordQuality": "approx",
+      "modelStatus": "missing",
+      "modelNote": "2026 年 4 月 4 日启用；当前模型未建。",
+      "storyHook": "游戏起点/存档点；北门旁的新客厅。",
+      "sourceIds": [
+        "S39",
+        "S21"
+      ]
+    },
+    {
+      "id": "north-gate-reliefs",
+      "name": "北门新浮雕",
+      "aliases": [
+        "慧识界",
+        "物质空间",
+        "能量传递",
+        "生命之源",
+        "碳硅智慧"
+      ],
+      "category": "public-art",
+      "years": "1991/2026",
+      "coords": [
+        0,
+        6,
+        -430
+      ],
+      "coordQuality": "approx",
+      "modelStatus": "missing",
+      "modelNote": "1991 年“慧识界”两块已建；2026 年四块新浮雕未建。",
+      "storyHook": "老浮雕讲科学，新浮雕讲物质、能量、生命与碳硅。",
+      "sourceIds": [
+        "S11",
+        "S33"
+      ]
+    }
+  ],
+  "puzzles": [
+    {
+      "id": "p0-siyuan-1981",
+      "chapter": "ch0",
+      "order": 1,
+      "title": "1981 · 饮水思源",
+      "type": "B",
+      "location": "siyuan-stone",
+      "target": {
+        "image": "videos/photos/xjtu-history/curated/targets/siyuan-current.jpg",
+        "year": 1981,
+        "aspect": 0.7386,
+        "credit": "项目渲染（H2 饮水思源碑，右幅）",
+        "rights": "project-cc-by-4.0",
+        "imageYear": "current-render"
+      },
+      "solution": {
+        "position": [
+          0,
+          4,
+          -412
+        ],
+        "lookAt": [
+          0,
+          3,
+          -399
+        ],
+        "fov": 68,
+        "positionTolerance": 8,
+        "directionTolerance": 14,
+        "fovTolerance": 12,
+        "ignoreHeight": true,
+        "allowElevated": false,
+        "calibration": "approx"
+      },
+      "hints": [
+        "先找北门内那块“饮水思源”的石头。",
+        "旧影里齿轮在最高处；把镜头抬高，让齿轮靠近画面上方。",
+        "站在石头北侧，向南看；把焦距调到能看见整块题字板。"
+      ],
+      "story": "1981 年 4 月，建校 85 周年暨西迁 25 周年，北门内立起饮水思源碑。铁砧、锻锤、齿轮、中西书籍，砧座刻着 1896。",
+      "cardIds": [
+        "c-p0-siyuan"
+      ],
+      "sourceIds": [
+        "S11"
+      ],
+      "truth": [
+        "史实"
+      ],
+      "releaseWave": "p0",
+      "status": "draft-calibrate",
+      "estimatedMinutes": 2,
+      "difficulty": 1,
+      "photoMode": "B",
+      "supportsTimeBonus": true
+    },
+    {
+      "id": "p0-north-gate-1992",
+      "chapter": "ch0",
+      "order": 2,
+      "title": "1992 · 校门正面的弧线",
+      "type": "A",
+      "location": "north-gate",
+      "target": {
+        "image": "videos/photos/xjtu-history/curated/targets/north-gate-1992.jpg",
+        "year": 1992,
+        "aspect": 1.5059,
+        "credit": "西安交通大学新闻网《图说交大 40 年·1992》",
+        "rights": "xjtu-permission-pending"
+      },
+      "solution": {
+        "position": [
+          0,
+          6,
+          -460
+        ],
+        "lookAt": [
+          0,
+          5,
+          -430
+        ],
+        "fov": 50,
+        "positionTolerance": 8,
+        "directionTolerance": 14,
+        "fovTolerance": 12,
+        "ignoreHeight": true,
+        "allowElevated": false,
+        "calibration": "approx"
+      },
+      "hints": [
+        "从北门外向校园看。",
+        "找到弧形的白色门楣，让“交通大学”四个字落在画面中间。",
+        "站在校门中轴线上，略低于门楣，向南看。"
+      ],
+      "story": "第四代北门在 1989 年国庆前夕基本完成、年底竣工，1991 年两侧浮雕落成；1992 年校新闻网称“新校门建成”。它内凹的弧形，让门前有限的地面显得开阔。",
+      "cardIds": [
+        "c-p0-north"
+      ],
+      "sourceIds": [
+        "S09",
+        "S11",
+        "S12"
+      ],
+      "truth": [
+        "史实"
+      ],
+      "releaseWave": "p0",
+      "status": "draft-calibrate",
+      "estimatedMinutes": 2,
+      "difficulty": 1,
+      "photoMode": "A",
+      "supportsTimeBonus": true
+    },
+    {
+      "id": "p1-site-1955",
+      "chapter": "ch1",
+      "order": 1,
+      "title": "1955 · 麦田里的校址",
+      "type": "C",
+      "location": "north-gate",
+      "target": {
+        "image": "videos/photos/xjtu-history/curated/targets/site-1955.jpg",
+        "year": 1955,
+        "aspect": 1.0063,
+        "credit": "西安交通大学西迁记忆网·历史照片",
+        "rights": "xjtu-permission-pending"
+      },
+      "solution": null,
+      "choices": [
+        "1955",
+        "1956",
+        "1981",
+        "2016"
+      ],
+      "answer": "1955",
+      "hints": [
+        "先看照片：没有校门、没有楼，只有一片麦田和一群人。",
+        "这是 1955 年 5 月，在唐代道政坊、常乐坊遗址上勘探新校址。",
+        "选择 1955。"
+      ],
+      "story": "1955 年 5 月，彭康校长与朱物华、朱麟五、任梦林等踏勘西安近郊。同年 10 月 26 日，新校址正式开工。",
+      "cardIds": [
+        "c-p1-site"
+      ],
+      "sourceIds": [
+        "S05",
+        "S16",
+        "S40"
+      ],
+      "truth": [
+        "史实"
+      ],
+      "releaseWave": "mvp",
+      "status": "draft-calibrate",
+      "estimatedMinutes": 2,
+      "difficulty": 1,
+      "photoMode": "C",
+      "supportsTimeBonus": false
+    },
+    {
+      "id": "p1-first-gate-1956",
+      "chapter": "ch1",
+      "order": 2,
+      "title": "1956 · 第一代校门",
+      "type": "C",
+      "location": "north-gate",
+      "target": {
+        "image": "videos/photos/xjtu-history/curated/targets/first-gate-1956.jpg",
+        "year": 1956,
+        "aspect": 1.3889,
+        "credit": "西安交通大学档案馆·校门变迁",
+        "rights": "xjtu-permission-pending"
+      },
+      "solution": null,
+      "choices": [
+        "1956",
+        "1959",
+        "1968",
+        "1989"
+      ],
+      "answer": "1956",
+      "hints": [
+        "它不是今天的弧梁，也不是 1959 年的拱门。",
+        "迁校后没有围墙和校门，校牌先挂在中心楼门柱；1956 年为国庆赶建临时牌坊。",
+        "选择 1956。"
+      ],
+      "story": "1956 年迁校后，校园还没有围墙和校门。为迎接迁校后的第一个国庆节，学校仿上海校门 1955 年的“国庆牌坊”赶建了第一代校门；1959 年它被拱形校门替代。",
+      "cardIds": [
+        "c-p1-first"
+      ],
+      "sourceIds": [
+        "S09"
+      ],
+      "truth": [
+        "史实"
+      ],
+      "releaseWave": "mvp",
+      "status": "draft-calibrate",
+      "estimatedMinutes": 2,
+      "difficulty": 1,
+      "photoMode": "C",
+      "supportsTimeBonus": false
+    },
+    {
+      "id": "p1-center-building-1959",
+      "chapter": "ch1",
+      "order": 3,
+      "title": "1959 · 西迁第一楼",
+      "type": "A",
+      "location": "center-building",
+      "target": {
+        "image": "videos/photos/xjtu-history/curated/targets/center-building-1959.jpg",
+        "year": 1959,
+        "aspect": 1.7769,
+        "credit": "西安交通大学西迁记忆网·历史照片",
+        "rights": "xjtu-permission-pending"
+      },
+      "solution": {
+        "position": [
+          0,
+          5,
+          -230
+        ],
+        "lookAt": [
+          0,
+          7,
+          -260
+        ],
+        "fov": 55,
+        "positionTolerance": 10,
+        "directionTolerance": 14,
+        "fovTolerance": 12,
+        "ignoreHeight": true,
+        "allowElevated": false,
+        "calibration": "approx"
+      },
+      "hints": [
+        "找到中一楼/老主楼群的红瓦坡顶。",
+        "旧照的长立面是对称的；让正门落在画面中间。",
+        "站在中一楼南侧，向北看。"
+      ],
+      "story": "1956 年 9 月 10 日首届开学典礼后，首批 4000 名学生在中心楼开课。学校“没有因为迁校而晚开一天学、迟上一门课、少做一个实验”。",
+      "cardIds": [
+        "c-p1-center"
+      ],
+      "sourceIds": [
+        "S19"
+      ],
+      "truth": [
+        "史实"
+      ],
+      "releaseWave": "mvp",
+      "status": "draft-calibrate",
+      "estimatedMinutes": 3,
+      "difficulty": 2,
+      "photoMode": "A",
+      "supportsTimeBonus": true
+    },
+    {
+      "id": "p2-library-north-1961",
+      "chapter": "ch2",
+      "order": 1,
+      "title": "1961 · 亚洲一流的图书馆",
+      "type": "A",
+      "location": "library-north",
+      "target": {
+        "image": "videos/photos/xjtu-history/curated/targets/library-north-1960s.jpg",
+        "year": 1961,
+        "aspect": 1.8672,
+        "credit": "西安交通大学西迁记忆网·历史照片",
+        "rights": "xjtu-permission-pending"
+      },
+      "solution": {
+        "position": [
+          0,
+          7,
+          -140
+        ],
+        "lookAt": [
+          0,
+          14,
+          -105
+        ],
+        "fov": 50,
+        "positionTolerance": 8,
+        "directionTolerance": 14,
+        "fovTolerance": 12,
+        "ignoreHeight": true,
+        "allowElevated": false,
+        "calibration": "approx"
+      },
+      "hints": [
+        "图书馆北馆的北立面。",
+        "旧照里长台阶和柱列很醒目；让立面的水平线保持水平。",
+        "站在北馆北侧，向南看。"
+      ],
+      "story": "1959 年 10 月动工、1961 年 6 月竣工；11,189 平方米、1,500 个阅览席位。当时馆舍规模居国内高校之首；据馆史，蒙哥马利参观时称它“亚洲一流”。",
+      "cardIds": [
+        "c-p2-library"
+      ],
+      "sourceIds": [
+        "S01",
+        "S02"
+      ],
+      "truth": [
+        "史实",
+        "回忆"
+      ],
+      "releaseWave": "mvp",
+      "status": "draft-calibrate",
+      "estimatedMinutes": 3,
+      "difficulty": 2,
+      "photoMode": "A",
+      "supportsTimeBonus": true
+    },
+    {
+      "id": "p2-campus-1959",
+      "chapter": "ch2",
+      "order": 2,
+      "title": "1959 · 校景一角",
+      "type": "A",
+      "location": "center-building",
+      "target": {
+        "image": "videos/photos/xjtu-history/curated/targets/campus-1959.jpg",
+        "year": 1959,
+        "aspect": 1.0116,
+        "credit": "西安交通大学西迁记忆网·历史照片",
+        "rights": "xjtu-permission-pending"
+      },
+      "solution": {
+        "position": [
+          0,
+          6,
+          -235
+        ],
+        "lookAt": [
+          0,
+          7,
+          -260
+        ],
+        "fov": 55,
+        "positionTolerance": 10,
+        "directionTolerance": 14,
+        "fovTolerance": 12,
+        "ignoreHeight": true,
+        "allowElevated": false,
+        "calibration": "approx"
+      },
+      "hints": [
+        "这是中心楼前的那条路，只是树和人都变了。",
+        "让主楼的台阶和门廊在画面里，但不要贴得太近。",
+        "站在中一楼南侧，略偏东或西，向北看。"
+      ],
+      "story": "1956 年 9 月，6000 余名师生员工及家属汇聚西安；教学、宿舍、道路、树木同时生长。照片里的校园，刚从麦田里站起来。",
+      "cardIds": [
+        "c-p2-campus"
+      ],
+      "sourceIds": [
+        "S05",
+        "S18"
+      ],
+      "truth": [
+        "史实",
+        "回忆"
+      ],
+      "releaseWave": "mvp",
+      "status": "draft-calibrate",
+      "estimatedMinutes": 3,
+      "difficulty": 2,
+      "photoMode": "A",
+      "supportsTimeBonus": true
+    },
+    {
+      "id": "p2-wutong-1956",
+      "chapter": "ch2",
+      "order": 3,
+      "title": "1956 · 把树也搬来",
+      "type": "B",
+      "location": "wutong-canteen",
+      "target": {
+        "image": "videos/photos/xjtu-history/curated/targets/wutong-avenue-green.jpg",
+        "year": 1956,
+        "aspect": 0.6675,
+        "credit": "西安交通大学新闻网《探寻交大校园里花草树木背后的故事》",
+        "rights": "xjtu-permission-pending"
+      },
+      "solution": {
+        "position": [
+          -160,
+          3,
+          240
+        ],
+        "lookAt": [
+          -163,
+          6,
+          210
+        ],
+        "fov": 50,
+        "positionTolerance": 10,
+        "directionTolerance": 14,
+        "fovTolerance": 12,
+        "ignoreHeight": true,
+        "allowElevated": false,
+        "calibration": "approx"
+      },
+      "hints": [
+        "找一条被梧桐树冠盖住的路。",
+        "让树冠在上方合拢，路在下方延伸；不要把镜头抬得太高。",
+        "站在梧桐大道上，沿路向树冠深处看。"
+      ],
+      "story": "1956 年，学校从上海运来雪松、腊梅、龙柏、樱花等；梧桐大道先种柳树，后发现不适合主干道，改种梧桐。1956 年计划栽树 10 万株。",
+      "cardIds": [
+        "c-p2-wutong"
+      ],
+      "sourceIds": [
+        "S18",
+        "S17"
+      ],
+      "truth": [
+        "史实",
+        "回忆"
+      ],
+      "releaseWave": "mvp",
+      "status": "draft-calibrate",
+      "estimatedMinutes": 3,
+      "difficulty": 2,
+      "photoMode": "B",
+      "supportsTimeBonus": true
+    },
+    {
+      "id": "p3-tengfei-1986",
+      "chapter": "ch3",
+      "order": 1,
+      "title": "1986 · 腾飞塔",
+      "type": "B",
+      "location": "tengfei-tower",
+      "target": {
+        "image": "videos/photos/xjtu-history/curated/targets/tengfei-current.jpg",
+        "year": 1986,
+        "aspect": 1.4262,
+        "credit": "西安交通大学新闻网《探寻交大校园里花草树木背后的故事》",
+        "rights": "xjtu-permission-pending"
+      },
+      "solution": {
+        "position": [
+          0,
+          4,
+          -145
+        ],
+        "lookAt": [
+          0,
+          10,
+          -195
+        ],
+        "fov": 48,
+        "positionTolerance": 8,
+        "directionTolerance": 14,
+        "fovTolerance": 12,
+        "ignoreHeight": true,
+        "allowElevated": false,
+        "calibration": "approx"
+      },
+      "hints": [
+        "找图书馆北侧那座高塔。",
+        "让塔尖居中，塔下女神和喷水池也在画面里。",
+        "站在塔南侧，向北看，稍微抬头。"
+      ],
+      "story": "腾飞塔建于 1986 年（建校 90 周年暨迁校 30 周年）；塔顶鸟形雕塑作腾飞状。塔下女子像被学生称为“不挂女神”，这是校园传说，不是校史事实。",
+      "cardIds": [
+        "c-p3-tengfei"
+      ],
+      "sourceIds": [
+        "S11"
+      ],
+      "truth": [
+        "史实",
+        "传说"
+      ],
+      "releaseWave": "v1",
+      "status": "draft-calibrate",
+      "estimatedMinutes": 3,
+      "difficulty": 2,
+      "photoMode": "B",
+      "supportsTimeBonus": true
+    },
+    {
+      "id": "p3-library-south-1990",
+      "chapter": "ch3",
+      "order": 2,
+      "title": "1990 · 南楼的塔",
+      "type": "A",
+      "location": "library-south",
+      "target": {
+        "image": "videos/photos/xjtu-history/curated/targets/library-south-1990.jpg",
+        "year": 1990,
+        "aspect": 1.4613,
+        "credit": "西安交通大学新闻网《【书香交大】走进图书馆》",
+        "rights": "xjtu-permission-pending"
+      },
+      "solution": {
+        "position": [
+          0,
+          7,
+          85
+        ],
+        "lookAt": [
+          0,
+          20,
+          43
+        ],
+        "fov": 50,
+        "positionTolerance": 8,
+        "directionTolerance": 14,
+        "fovTolerance": 12,
+        "ignoreHeight": true,
+        "allowElevated": false,
+        "calibration": "approx"
+      },
+      "hints": [
+        "南楼是 1990 年建成的那一栋，不是北馆。",
+        "让塔楼在画面中间，台阶在下方。",
+        "站在南楼南侧，向北看。"
+      ],
+      "story": "1985 年 10 月动工、1990 年初竣工；18,005 平方米、地面 11 层、49.75 米。它与北馆连成一体，是当时校园的地标。",
+      "cardIds": [
+        "c-p3-library"
+      ],
+      "sourceIds": [
+        "S02"
+      ],
+      "truth": [
+        "史实"
+      ],
+      "releaseWave": "v1",
+      "status": "draft-calibrate",
+      "estimatedMinutes": 3,
+      "difficulty": 2,
+      "photoMode": "A",
+      "supportsTimeBonus": true
+    },
+    {
+      "id": "p3-peng-kang-1986",
+      "chapter": "ch3",
+      "order": 3,
+      "title": "1986 · 西花园的校长",
+      "type": "B",
+      "location": "west-garden",
+      "target": {
+        "image": "videos/photos/xjtu-history/curated/targets/peng-kang-current.jpg",
+        "year": 1986,
+        "aspect": 1.0,
+        "credit": "项目渲染（X5 西园·彭康校长）",
+        "rights": "project-cc-by-4.0",
+        "imageYear": "current-render"
+      },
+      "solution": {
+        "position": [
+          -125,
+          4,
+          -190
+        ],
+        "lookAt": [
+          -138,
+          2,
+          -205
+        ],
+        "fov": 45,
+        "positionTolerance": 8,
+        "directionTolerance": 14,
+        "fovTolerance": 12,
+        "ignoreHeight": true,
+        "allowElevated": false,
+        "calibration": "approx"
+      },
+      "hints": [
+        "西花园。",
+        "找到那尊站立的铜像；让基座上的字可读。",
+        "从雕像正面略偏一侧看。"
+      ],
+      "story": "彭康 1901—1968；1953—1968 年任交通大学/西安交大党委书记、校长；1955 年选校址、1956 年率校西迁。1986 年 90 周年，西花园立起他的塑像。",
+      "cardIds": [
+        "c-p3-peng"
+      ],
+      "sourceIds": [
+        "S11"
+      ],
+      "truth": [
+        "史实"
+      ],
+      "releaseWave": "v1",
+      "status": "draft-calibrate",
+      "estimatedMinutes": 2,
+      "difficulty": 1,
+      "photoMode": "B",
+      "supportsTimeBonus": true
+    },
+    {
+      "id": "p3-yifu-1991",
+      "chapter": "ch3",
+      "order": 4,
+      "title": "1991 · 逸夫科学馆",
+      "type": "A",
+      "location": "yifu-science",
+      "target": {
+        "image": "videos/photos/xjtu-history/curated/targets/yifu-1991.jpg",
+        "year": 1991,
+        "aspect": 1.5422,
+        "credit": "西安交通大学新闻网《图说交大 40 年·1991》",
+        "rights": "xjtu-permission-pending"
+      },
+      "solution": {
+        "position": [
+          36,
+          6,
+          95
+        ],
+        "lookAt": [
+          107,
+          18,
+          58
+        ],
+        "fov": 40,
+        "positionTolerance": 10,
+        "directionTolerance": 14,
+        "fovTolerance": 12,
+        "ignoreHeight": true,
+        "allowElevated": false,
+        "calibration": "approx"
+      },
+      "hints": [
+        "找东区那座玻璃幕墙和尖角的科学馆。",
+        "旧照是落成典礼，人很多；今天只对建筑。",
+        "站在科学馆西南侧，朝东北看。"
+      ],
+      "story": "1987 年邵逸夫捐 1000 万港币；1991 年 4 月 5 日逸夫科学馆落成。1997、2005 年又捐建逸夫工程馆、逸夫外文楼。",
+      "cardIds": [
+        "c-p3-yifu"
+      ],
+      "sourceIds": [
+        "S12"
+      ],
+      "truth": [
+        "史实"
+      ],
+      "releaseWave": "v1",
+      "status": "draft-calibrate",
+      "estimatedMinutes": 3,
+      "difficulty": 2,
+      "photoMode": "A",
+      "supportsTimeBonus": true
+    },
+    {
+      "id": "p4-library-naming-1996",
+      "chapter": "ch4",
+      "order": 1,
+      "title": "1996 · 以钱学森之名",
+      "type": "A",
+      "location": "library-south",
+      "target": {
+        "image": "videos/photos/xjtu-history/curated/targets/library-naming-1996.jpg",
+        "year": 1996,
+        "aspect": 0.625,
+        "credit": "西安交通大学新闻网《图说交大 40 年·1996》",
+        "rights": "xjtu-permission-pending"
+      },
+      "solution": {
+        "position": [
+          0,
+          7,
+          80
+        ],
+        "lookAt": [
+          0,
+          18,
+          43
+        ],
+        "fov": 50,
+        "positionTolerance": 8,
+        "directionTolerance": 14,
+        "fovTolerance": 12,
+        "ignoreHeight": true,
+        "allowElevated": false,
+        "calibration": "approx"
+      },
+      "hints": [
+        "南楼入口，1996 年 4 月 8 日。",
+        "旧照里有“钱学森图书馆命名仪式”的横幅；让入口和钟在画面里。",
+        "站在南楼入口正南侧，向北看。"
+      ],
+      "story": "1995 年，经中央批准，具有百年历史的图书馆命名为“钱学森图书馆”；江泽民题写馆名。1996 年 4 月 8 日百年校庆期间举行命名仪式。",
+      "cardIds": [
+        "c-p4-library"
+      ],
+      "sourceIds": [
+        "S02",
+        "S11"
+      ],
+      "truth": [
+        "史实"
+      ],
+      "releaseWave": "v1",
+      "status": "draft-calibrate",
+      "estimatedMinutes": 3,
+      "difficulty": 2,
+      "photoMode": "A",
+      "supportsTimeBonus": true
+    },
+    {
+      "id": "p4-four-inventions-1996",
+      "chapter": "ch4",
+      "order": 2,
+      "title": "1996 · 四大发明",
+      "type": "A",
+      "location": "four-inventions",
+      "target": {
+        "image": "videos/photos/xjtu-history/curated/targets/four-inventions-2018.jpg",
+        "year": 1996,
+        "aspect": 1.4971,
+        "credit": "西安交通大学新闻网《图说交大 40 年·2018》",
+        "rights": "xjtu-permission-pending",
+        "imageYear": "2018"
+      },
+      "solution": {
+        "position": [
+          0,
+          8,
+          130
+        ],
+        "lookAt": [
+          10,
+          5,
+          102
+        ],
+        "fov": 50,
+        "positionTolerance": 10,
+        "directionTolerance": 14,
+        "fovTolerance": 12,
+        "ignoreHeight": true,
+        "allowElevated": false,
+        "calibration": "approx"
+      },
+      "hints": [
+        "图书馆南侧的广场。",
+        "旧照前景是一组方形雕塑；让雕塑在画面一侧，图书馆在远处。",
+        "站在广场南侧，向北偏东看。"
+      ],
+      "story": "1996 年 4 月，建校 100 周年暨迁校 40 周年，四大发明广场建成；深圳、兰州校友会及兰州市委等捐建；贾濯非设计。",
+      "cardIds": [
+        "c-p4-four"
+      ],
+      "sourceIds": [
+        "S11"
+      ],
+      "truth": [
+        "史实"
+      ],
+      "releaseWave": "v1",
+      "status": "draft-calibrate",
+      "estimatedMinutes": 3,
+      "difficulty": 2,
+      "photoMode": "A",
+      "supportsTimeBonus": true
+    },
+    {
+      "id": "p4-centenary-tree-1996",
+      "chapter": "ch4",
+      "order": 3,
+      "title": "1996 · 百年树人",
+      "type": "B",
+      "location": "centenary-tree",
+      "target": {
+        "image": "videos/photos/xjtu-history/curated/targets/centenary-tree-current.jpg",
+        "year": 1996,
+        "aspect": 1.3333,
+        "credit": "项目渲染（X4 百年树人·碑背）",
+        "rights": "project-cc-by-4.0",
+        "imageYear": "current-render"
+      },
+      "solution": {
+        "position": [
+          0,
+          5,
+          105
+        ],
+        "lookAt": [
+          0,
+          5,
+          84
+        ],
+        "fov": 50,
+        "positionTolerance": 8,
+        "directionTolerance": 14,
+        "fovTolerance": 12,
+        "ignoreHeight": true,
+        "allowElevated": false,
+        "calibration": "approx"
+      },
+      "hints": [
+        "四大发明广场中部，有一块暗红色石体。",
+        "绕到碑背；让刻字和浮雕占画面中心。",
+        "站在碑的南侧，向北看。"
+      ],
+      "story": "1996 年百年校庆纪念碑揭幕，碑上有“百年树人”四个大字；一面镌校志，一面镌周恩来总理关于交大迁校问题的亲笔信。",
+      "cardIds": [
+        "c-p4-centenary"
+      ],
+      "sourceIds": [
+        "S12"
+      ],
+      "truth": [
+        "史实"
+      ],
+      "releaseWave": "v1",
+      "status": "draft-calibrate",
+      "estimatedMinutes": 2,
+      "difficulty": 1,
+      "photoMode": "B",
+      "supportsTimeBonus": true
+    },
+    {
+      "id": "p4-south-gate-2000",
+      "chapter": "ch4",
+      "order": 4,
+      "title": "2000 · 三校合流",
+      "type": "B",
+      "location": "south-gate",
+      "target": {
+        "image": "gallery/x5/doneSouth.png",
+        "year": 2000,
+        "aspect": 1.6016,
+        "credit": "项目渲染（X5 南门·校名墙）",
+        "rights": "project-cc-by-4.0",
+        "imageYear": "current-render"
+      },
+      "solution": {
+        "position": [
+          0,
+          6,
+          620
+        ],
+        "lookAt": [
+          0,
+          5,
+          589
+        ],
+        "fov": 50,
+        "positionTolerance": 8,
+        "directionTolerance": 14,
+        "fovTolerance": 12,
+        "ignoreHeight": true,
+        "allowElevated": false,
+        "calibration": "approx"
+      },
+      "hints": [
+        "找写“西安交通大学”的校名墙。",
+        "把校名墙放在画面下方，活动中心放在上方。",
+        "站在南门外，向北看。"
+      ],
+      "story": "2000 年 4 月 17 日，西安交通大学、西安医科大学、陕西财经学院三校合并；南门为纪念三校合并而建。",
+      "cardIds": [
+        "c-p4-south"
+      ],
+      "sourceIds": [
+        "S12",
+        "S20"
+      ],
+      "truth": [
+        "史实"
+      ],
+      "releaseWave": "v1",
+      "status": "draft-calibrate",
+      "estimatedMinutes": 2,
+      "difficulty": 1,
+      "photoMode": "B",
+      "supportsTimeBonus": true
+    },
+    {
+      "id": "p4-main-e-2006",
+      "chapter": "ch4",
+      "order": 5,
+      "title": "2006 · 一马当先",
+      "type": "A",
+      "location": "main-building-e",
+      "target": {
+        "image": "videos/photos/xjtu-history/curated/targets/main-building-e-2006.jpg",
+        "year": 2006,
+        "aspect": 1.4949,
+        "credit": "西安交通大学新闻网《图说交大 40 年·2006》",
+        "rights": "xjtu-permission-pending"
+      },
+      "solution": {
+        "position": [
+          0,
+          10,
+          380
+        ],
+        "lookAt": [
+          0,
+          45,
+          235
+        ],
+        "fov": 40,
+        "positionTolerance": 12,
+        "directionTolerance": 14,
+        "fovTolerance": 12,
+        "ignoreHeight": true,
+        "allowElevated": false,
+        "calibration": "approx"
+      },
+      "hints": [
+        "找 23 层的新主楼 E。",
+        "旧照是远景；让主楼在画面中间，别贴太近。",
+        "站在主楼南侧，向北看，稍微抬头。"
+      ],
+      "story": "2006 年 4 月 8 日，建校 110 周年暨迁校 50 周年；新教学主楼 A—D 四层、E 座 23 层，2006 年启用。",
+      "cardIds": [
+        "c-p4-main"
+      ],
+      "sourceIds": [
+        "S12"
+      ],
+      "truth": [
+        "史实"
+      ],
+      "releaseWave": "v1",
+      "status": "draft-calibrate",
+      "estimatedMinutes": 3,
+      "difficulty": 2,
+      "photoMode": "A",
+      "supportsTimeBonus": true
+    },
+    {
+      "id": "p5-kangqiao-2001",
+      "chapter": "ch5",
+      "order": 1,
+      "title": "2001 · 康桥苑",
+      "type": "A",
+      "location": "kangqiao",
+      "target": {
+        "image": "videos/photos/xjtu-history/curated/targets/kangqiao-2001.jpg",
+        "year": 2001,
+        "aspect": 1.7778,
+        "credit": "西安交通大学新闻网《图说交大 40 年·2001》",
+        "rights": "xjtu-permission-pending"
+      },
+      "solution": {
+        "position": [
+          130,
+          7,
+          230
+        ],
+        "lookAt": [
+          189,
+          12,
+          208
+        ],
+        "fov": 50,
+        "positionTolerance": 10,
+        "directionTolerance": 14,
+        "fovTolerance": 12,
+        "ignoreHeight": true,
+        "allowElevated": false,
+        "calibration": "approx"
+      },
+      "hints": [
+        "找那座有中庭和扶梯的大食堂。",
+        "旧照从斜侧拍；让主立面和台阶都进来。",
+        "站在康桥苑西南侧，朝东北看。"
+      ],
+      "story": "2001 年 11 月 23 日开业；总面积 16,370 平方米，可同时容纳近万人就餐。名字取自《再别康桥》，据席酉民回忆，中庭有徐志摩诗。",
+      "cardIds": [
+        "c-p5-kangqiao"
+      ],
+      "sourceIds": [
+        "S12",
+        "S34"
+      ],
+      "truth": [
+        "史实",
+        "回忆"
+      ],
+      "releaseWave": "v1",
+      "status": "draft-calibrate",
+      "estimatedMinutes": 3,
+      "difficulty": 2,
+      "photoMode": "A",
+      "supportsTimeBonus": true
+    },
+    {
+      "id": "p5-museum-2018",
+      "chapter": "ch5",
+      "order": 2,
+      "title": "2018 · 西迁博物馆",
+      "type": "A",
+      "location": "museum",
+      "target": {
+        "image": "videos/photos/xjtu-history/curated/targets/museum-exterior-2026.jpg",
+        "year": 2018,
+        "aspect": 1.485,
+        "credit": "西安交通大学新闻网《【中国科协之声】报道交大西迁博物馆》",
+        "rights": "xjtu-permission-pending",
+        "imageYear": "2026"
+      },
+      "solution": {
+        "position": [
+          40,
+          7,
+          530
+        ],
+        "lookAt": [
+          65,
+          9,
+          505
+        ],
+        "fov": 50,
+        "positionTolerance": 10,
+        "directionTolerance": 14,
+        "fovTolerance": 12,
+        "ignoreHeight": true,
+        "allowElevated": false,
+        "calibration": "approx"
+      },
+      "hints": [
+        "南门内东侧的四层钢构建筑。",
+        "旧照是外立面；让门头和上方的字在画面里。",
+        "站在博物馆西南侧，朝东北看。"
+      ],
+      "story": "2018 年 4 月 19 日开工、12 月 11 日开放；占地约 940 平方米、建筑面积 3,760 平方米、4 层、全钢结构；展陈 2,400 平方米、2,200 余件展品。",
+      "cardIds": [
+        "c-p5-museum"
+      ],
+      "sourceIds": [
+        "S14",
+        "S28",
+        "S30"
+      ],
+      "truth": [
+        "史实"
+      ],
+      "releaseWave": "v1",
+      "status": "draft-calibrate",
+      "estimatedMinutes": 3,
+      "difficulty": 2,
+      "photoMode": "A",
+      "supportsTimeBonus": true
+    },
+    {
+      "id": "p5-westward-square-2016",
+      "chapter": "ch5",
+      "order": 3,
+      "title": "2016 · 西行之履",
+      "type": "A",
+      "location": "westward-square",
+      "target": {
+        "image": "videos/photos/xjtu-history/curated/targets/westward-square-2016.jpg",
+        "year": 2016,
+        "aspect": 1.4971,
+        "credit": "西安交通大学新闻网《图说交大 40 年·2016》",
+        "rights": "xjtu-permission-pending"
+      },
+      "solution": {
+        "position": [
+          -360,
+          4,
+          -225
+        ],
+        "lookAt": [
+          -382,
+          3,
+          -246
+        ],
+        "fov": 50,
+        "positionTolerance": 10,
+        "directionTolerance": 14,
+        "fovTolerance": 12,
+        "ignoreHeight": true,
+        "allowElevated": false,
+        "calibration": "approx"
+      },
+      "hints": [
+        "西二楼西南，找一条翻卷的金属带。",
+        "旧照里有八个脚印和六幅浮雕；让整组雕塑在画面里。",
+        "站在雕塑东南侧，朝西北看。"
+      ],
+      "story": "2016 年双甲子校庆，1989 级校友阎新锋捐赠；包括南洋公学纪念校门和西行之履。雕塑有六幅迁校浮雕、两组人物、八个脚印。",
+      "cardIds": [
+        "c-p5-westward"
+      ],
+      "sourceIds": [
+        "S11"
+      ],
+      "truth": [
+        "史实"
+      ],
+      "releaseWave": "v1",
+      "status": "draft-calibrate",
+      "estimatedMinutes": 3,
+      "difficulty": 2,
+      "photoMode": "A",
+      "supportsTimeBonus": true
+    },
+    {
+      "id": "p5-wutong-canteen-2014",
+      "chapter": "ch5",
+      "order": 4,
+      "title": "2014 · 梧桐苑",
+      "type": "B",
+      "location": "wutong-canteen",
+      "target": {
+        "image": "videos/photos/xjtu-history/curated/targets/wutong-canteen-current.jpg",
+        "year": 2014,
+        "aspect": 0.75,
+        "credit": "用户提供（梧桐苑东侧/梧桐道）",
+        "rights": "user-reference-pending",
+        "imageYear": "current-photo"
+      },
+      "solution": {
+        "position": [
+          -185,
+          5,
+          245
+        ],
+        "lookAt": [
+          -220,
+          8,
+          218
+        ],
+        "fov": 50,
+        "positionTolerance": 10,
+        "directionTolerance": 14,
+        "fovTolerance": 12,
+        "ignoreHeight": true,
+        "allowElevated": false,
+        "calibration": "approx"
+      },
+      "hints": [
+        "找西区生活区的三层食堂。",
+        "旧照是树荫下的东立面；让建筑在右侧，树冠在上方。",
+        "站在梧桐苑东侧/东南侧，朝西看。"
+      ],
+      "story": "2014 年 9 月 6 日启用；三层、3,600 平方米、约 3,000 人同时就餐；保留原西食堂学生喜欢的品种。",
+      "cardIds": [
+        "c-p5-wutong"
+      ],
+      "sourceIds": [
+        "S12"
+      ],
+      "truth": [
+        "史实"
+      ],
+      "releaseWave": "v1",
+      "status": "draft-calibrate",
+      "estimatedMinutes": 2,
+      "difficulty": 1,
+      "photoMode": "B",
+      "supportsTimeBonus": true
+    },
+    {
+      "id": "p6-east-garden-2026",
+      "chapter": "ch6",
+      "order": 1,
+      "title": "2026 · 东花园的桥",
+      "type": "B",
+      "location": "east-garden",
+      "target": {
+        "image": "videos/photos/xjtu-history/curated/targets/east-garden-current.jpg",
+        "year": 2026,
+        "aspect": 1.3333,
+        "credit": "项目渲染（X4 东花园·小桥）",
+        "rights": "project-cc-by-4.0",
+        "imageYear": "current-render"
+      },
+      "solution": {
+        "position": [
+          70,
+          3,
+          -135
+        ],
+        "lookAt": [
+          89,
+          2,
+          -160
+        ],
+        "fov": 50,
+        "positionTolerance": 10,
+        "directionTolerance": 14,
+        "fovTolerance": 12,
+        "ignoreHeight": true,
+        "allowElevated": false,
+        "calibration": "approx"
+      },
+      "hints": [
+        "找东花园的小湖和三孔石拱。",
+        "让桥和水中倒影在画面下半部。",
+        "站在桥的东南侧，朝西北看。"
+      ],
+      "story": "东花园有小湖、石桥、假山、亭。园丁文章说，文革后重新设计，东、西花园种上花卉和景观树；今天它们是校园里最像园林的角落。",
+      "cardIds": [
+        "c-p6-east"
+      ],
+      "sourceIds": [
+        "S18",
+        "S11"
+      ],
+      "truth": [
+        "史实",
+        "回忆"
+      ],
+      "releaseWave": "v1",
+      "status": "draft-calibrate",
+      "estimatedMinutes": 2,
+      "difficulty": 1,
+      "photoMode": "B",
+      "supportsTimeBonus": true
+    },
+    {
+      "id": "p6-wutong-festival-2026",
+      "chapter": "ch6",
+      "order": 2,
+      "title": "2026 · 梧桐叶落的时候",
+      "type": "B",
+      "location": "wutong-canteen",
+      "target": {
+        "image": "videos/photos/xjtu-history/curated/targets/wutong-avenue-autumn.jpg",
+        "year": 2026,
+        "aspect": 0.6675,
+        "credit": "西安交通大学新闻网《探寻交大校园里花草树木背后的故事》",
+        "rights": "xjtu-permission-pending",
+        "imageYear": "2024"
+      },
+      "solution": {
+        "position": [
+          -163,
+          3,
+          235
+        ],
+        "lookAt": [
+          -163,
+          7,
+          210
+        ],
+        "fov": 50,
+        "positionTolerance": 10,
+        "directionTolerance": 14,
+        "fovTolerance": 12,
+        "ignoreHeight": true,
+        "allowElevated": false,
+        "calibration": "approx"
+      },
+      "hints": [
+        "找一条秋天变成金色的路。",
+        "让树干在两侧形成拱，路在中间延伸。",
+        "站在梧桐大道上，看树冠深处。"
+      ],
+      "story": "秋季梧桐节：诗词、艺术创作、“叶王”争霸。梧桐大道上的落叶，是每年秋天校园最共同的照片。",
+      "cardIds": [
+        "c-p6-wutong"
+      ],
+      "sourceIds": [
+        "S17"
+      ],
+      "truth": [
+        "回忆"
+      ],
+      "releaseWave": "v1",
+      "status": "draft-calibrate",
+      "estimatedMinutes": 2,
+      "difficulty": 1,
+      "photoMode": "B",
+      "supportsTimeBonus": true
+    },
+    {
+      "id": "p6-blank-negative-2026",
+      "chapter": "ch6",
+      "order": 3,
+      "title": "2026 · 空白底片",
+      "type": "CREATE",
+      "location": "south-gate",
+      "target": null,
+      "solution": null,
+      "hints": [
+        "选一个你已解锁的地点。",
+        "不用对齐任何旧照片；拍下此刻。",
+        "把一句想对 2026 年说的话写在明信片上。"
+      ],
+      "story": "最后一格底片是空的。你可以拍树、拍人、拍一扇门；这是属于你的 2026。",
+      "cardIds": [
+        "c-p6-blank"
+      ],
+      "sourceIds": [
+        "S20"
+      ],
+      "truth": [
+        "创作"
+      ],
+      "releaseWave": "v1",
+      "status": "draft",
+      "estimatedMinutes": 5,
+      "difficulty": 1,
+      "photoMode": "CREATE",
+      "supportsTimeBonus": false
+    }
+  ],
+  "sideQuests": [
+    {
+      "id": "q-gates",
+      "title": "一门四世",
+      "chapter": "ch1",
+      "location": "north-gate",
+      "type": "ordering",
+      "trigger": "完成 p1-first-gate-1956 后",
+      "steps": [
+        "打开校门时间轴。",
+        "把 1956、1958、1968、1992 四张校门照片按顺序排好。",
+        "点开“慧识界”浮雕，读 1991 年说明。",
+        "再看 2026 年新浮雕的新闻卡。"
+      ],
+      "rewardCard": "c-q-gates",
+      "rewardItems": [
+        "贴纸：校门四世"
+      ],
+      "sourceIds": [
+        "S09",
+        "S11",
+        "S33"
+      ],
+      "truth": [
+        "史实"
+      ],
+      "releaseWave": "mvp"
+    },
+    {
+      "id": "q-24",
+      "title": "24 齿",
+      "chapter": "ch0",
+      "location": "siyuan-stone",
+      "type": "detail-hunt",
+      "trigger": "完成 p0-siyuan-1981 后",
+      "steps": [
+        "靠近饮水思源碑。",
+        "拉近齿轮，数一数 24 齿。",
+        "读“24 节气/24 小时”的解释。"
+      ],
+      "rewardCard": "c-q-24",
+      "rewardItems": [
+        "贴纸：齿轮"
+      ],
+      "sourceIds": [
+        "S11",
+        "S23"
+      ],
+      "truth": [
+        "史实"
+      ],
+      "releaseWave": "p0"
+    },
+    {
+      "id": "q-1896",
+      "title": "1896",
+      "chapter": "ch0",
+      "location": "siyuan-stone",
+      "type": "riddle",
+      "trigger": "完成 p0-siyuan-1981 后",
+      "steps": [
+        "找到 1896。",
+        "回答：为什么是 1896，而不是 1897？",
+        "读校徽/建校说明。"
+      ],
+      "rewardCard": "c-q-1896",
+      "rewardItems": [
+        "年代卡 1896"
+      ],
+      "sourceIds": [
+        "S11",
+        "S23"
+      ],
+      "truth": [
+        "史实"
+      ],
+      "releaseWave": "p0"
+    },
+    {
+      "id": "q-footprints",
+      "title": "八个脚印",
+      "chapter": "ch5",
+      "location": "westward-square",
+      "type": "detail-hunt",
+      "trigger": "完成 p5-westward-square-2016 后",
+      "steps": [
+        "在西迁之履上找到 8 个脚印。",
+        "逐一点亮，每一点出一句迁校关键词。",
+        "读完“向科学进军，建设大西北”。"
+      ],
+      "rewardCard": "c-q-footprints",
+      "rewardItems": [
+        "贴纸：脚印"
+      ],
+      "sourceIds": [
+        "S11"
+      ],
+      "truth": [
+        "史实"
+      ],
+      "releaseWave": "v1"
+    },
+    {
+      "id": "q-goddess",
+      "title": "不挂女神",
+      "chapter": "ch3",
+      "location": "tengfei-tower",
+      "type": "legend",
+      "trigger": "完成 p3-tengfei-1986 后",
+      "steps": [
+        "找塔下女子像。",
+        "读“校园传说”说明。",
+        "选择相信/当作玩笑/不参与。"
+      ],
+      "rewardCard": "c-q-goddess",
+      "rewardItems": [
+        "贴纸：女神像"
+      ],
+      "sourceIds": [
+        "S11"
+      ],
+      "truth": [
+        "传说"
+      ],
+      "releaseWave": "v1"
+    },
+    {
+      "id": "q-clock",
+      "title": "图书馆的钟",
+      "chapter": "ch3",
+      "location": "library-south",
+      "type": "sound",
+      "trigger": "完成 p3-library-south-1990 后",
+      "steps": [
+        "在南楼找到钟。",
+        "听/读“东方红→茉莉花→东方红”的回忆。",
+        "在自由拍照里选“暮色”试一次。"
+      ],
+      "rewardCard": "c-q-clock",
+      "rewardItems": [
+        "声音卡：图书馆的钟"
+      ],
+      "sourceIds": [
+        "S02",
+        "S08"
+      ],
+      "truth": [
+        "回忆"
+      ],
+      "releaseWave": "v1"
+    },
+    {
+      "id": "q-kangqiao",
+      "title": "再别康桥",
+      "chapter": "ch5",
+      "location": "kangqiao",
+      "type": "text",
+      "trigger": "完成 p5-kangqiao-2001 后",
+      "steps": [
+        "找“康桥”二字。",
+        "读命名来源与徐志摩诗。",
+        "在明信片里写一句“带走的云彩”。"
+      ],
+      "rewardCard": "c-q-kangqiao",
+      "rewardItems": [
+        "贴纸：康桥"
+      ],
+      "sourceIds": [
+        "S34",
+        "S12"
+      ],
+      "truth": [
+        "回忆"
+      ],
+      "releaseWave": "v1"
+    },
+    {
+      "id": "q-ticket",
+      "title": "一张乘车证",
+      "chapter": "ch5",
+      "location": "museum",
+      "type": "object",
+      "trigger": "完成 p5-museum-2018 后",
+      "steps": [
+        "在博物馆/卡片里找乘车证。",
+        "读“向科学进军，建设大西北”。",
+        "把车票放进明信片。"
+      ],
+      "rewardCard": "c-q-ticket",
+      "rewardItems": [
+        "物件卡：乘车证"
+      ],
+      "sourceIds": [
+        "S16",
+        "S28"
+      ],
+      "truth": [
+        "史实"
+      ],
+      "releaseWave": "v1"
+    }
+  ],
+  "cards": [
+    {
+      "id": "c-p0-siyuan",
+      "title": "1981 · 饮水思源",
+      "year": 1981,
+      "type": "place",
+      "body": "1981 年 4 月，85 周年暨西迁 25 周年，北门内立起饮水思源碑。铁砧、锻锤、齿轮、中西书籍，砧座刻着 1896。",
+      "image": "videos/photos/xjtu-history/curated/targets/siyuan-current.jpg",
+      "unlock": "p0-siyuan-1981",
+      "sourceIds": [
+        "S11"
+      ],
+      "truth": [
+        "史实"
+      ],
+      "releaseWave": "p0"
+    },
+    {
+      "id": "c-p0-north",
+      "title": "1992 · 北门",
+      "year": 1992,
+      "type": "place",
+      "body": "第四代北门 1989 年基本建成，1991 年浮雕落成；1992 年见诸报道。内凹的弧形，让门前有限的地面显得开阔。",
+      "image": "videos/photos/xjtu-history/curated/targets/north-gate-1992.jpg",
+      "unlock": "p0-north-gate-1992",
+      "sourceIds": [
+        "S09",
+        "S11",
+        "S12"
+      ],
+      "truth": [
+        "史实"
+      ],
+      "releaseWave": "p0"
+    },
+    {
+      "id": "c-p1-site",
+      "title": "1955 · 麦田上的校址",
+      "year": 1955,
+      "type": "place",
+      "body": "1955 年 5 月，彭康校长与朱物华、朱麟五、任梦林等踏勘西安近郊，选定兴庆宫遗址南侧的麦田。",
+      "image": "videos/photos/xjtu-history/curated/targets/site-1955.jpg",
+      "unlock": "p1-site-1955",
+      "sourceIds": [
+        "S05",
+        "S16"
+      ],
+      "truth": [
+        "史实"
+      ],
+      "releaseWave": "mvp"
+    },
+    {
+      "id": "c-p1-first",
+      "title": "1956 · 第一代校门",
+      "year": 1956,
+      "type": "era",
+      "body": "迁校后没有围墙和校门。1956 年为国庆赶建临时牌坊，仿上海校门 1955 年的“国庆牌坊”；1959 年被拱形校门替代。",
+      "image": "videos/photos/xjtu-history/curated/targets/first-gate-1956.jpg",
+      "unlock": "p1-first-gate-1956",
+      "sourceIds": [
+        "S09"
+      ],
+      "truth": [
+        "史实"
+      ],
+      "releaseWave": "mvp"
+    },
+    {
+      "id": "c-p1-center",
+      "title": "1959 · 西迁第一楼",
+      "year": 1959,
+      "type": "place",
+      "body": "中心楼 1956 年建成。1956 年 9 月 10 日开学典礼后，首批 4000 名学生在中心楼开课。2014 年，老主楼群列入陕西省文物保护单位。",
+      "image": "videos/photos/xjtu-history/curated/targets/center-building-1959.jpg",
+      "unlock": "p1-center-building-1959",
+      "sourceIds": [
+        "S19"
+      ],
+      "truth": [
+        "史实"
+      ],
+      "releaseWave": "mvp"
+    },
+    {
+      "id": "c-p2-library",
+      "title": "1961 · 图书馆北馆",
+      "year": 1961,
+      "type": "place",
+      "body": "1959 年 10 月动工、1961 年 6 月竣工；11,189 平方米、1,500 个阅览席位。它是当时国内高校规模最大的馆舍之一。",
+      "image": "videos/photos/xjtu-history/curated/targets/library-north-1960s.jpg",
+      "unlock": "p2-library-north-1961",
+      "sourceIds": [
+        "S01",
+        "S02"
+      ],
+      "truth": [
+        "史实"
+      ],
+      "releaseWave": "mvp"
+    },
+    {
+      "id": "c-p2-campus",
+      "title": "1959 · 校景一角",
+      "year": 1959,
+      "type": "place",
+      "body": "1956 年 9 月，6000 余名师生员工及家属汇聚西安；教学、宿舍、道路、树木同时生长。",
+      "image": "videos/photos/xjtu-history/curated/targets/campus-1959.jpg",
+      "unlock": "p2-campus-1959",
+      "sourceIds": [
+        "S05",
+        "S18"
+      ],
+      "truth": [
+        "史实",
+        "回忆"
+      ],
+      "releaseWave": "mvp"
+    },
+    {
+      "id": "c-p2-wutong",
+      "title": "1956 · 把树也搬来",
+      "year": 1956,
+      "type": "plant",
+      "body": "1956 年从上海运来雪松、腊梅、龙柏、樱花等；梧桐大道先种柳树，后改种梧桐。1956 年计划栽树 10 万株。",
+      "image": "videos/photos/xjtu-history/curated/targets/wutong-avenue-green.jpg",
+      "unlock": "p2-wutong-1956",
+      "sourceIds": [
+        "S18",
+        "S17"
+      ],
+      "truth": [
+        "史实",
+        "回忆"
+      ],
+      "releaseWave": "mvp"
+    },
+    {
+      "id": "c-p3-tengfei",
+      "title": "1986 · 腾飞塔",
+      "year": 1986,
+      "type": "place",
+      "body": "腾飞塔建于 1986 年，90 周年暨迁校 30 周年；塔顶鸟形雕塑作腾飞状。塔下女子像是学生口中的“不挂女神”，属校园传说。",
+      "image": "videos/photos/xjtu-history/curated/targets/tengfei-current.jpg",
+      "unlock": "p3-tengfei-1986",
+      "sourceIds": [
+        "S11"
+      ],
+      "truth": [
+        "史实",
+        "传说"
+      ],
+      "releaseWave": "v1"
+    },
+    {
+      "id": "c-p3-library",
+      "title": "1990 · 南楼的塔",
+      "year": 1990,
+      "type": "place",
+      "body": "1985 年 10 月动工、1990 年初竣工；18,005 平方米、地面 11 层、49.75 米。与北馆连成一体。",
+      "image": "videos/photos/xjtu-history/curated/targets/library-south-1990.jpg",
+      "unlock": "p3-library-south-1990",
+      "sourceIds": [
+        "S02"
+      ],
+      "truth": [
+        "史实"
+      ],
+      "releaseWave": "v1"
+    },
+    {
+      "id": "c-p3-peng",
+      "title": "1986 · 西花园的校长",
+      "year": 1986,
+      "type": "person",
+      "body": "彭康 1901—1968；1953—1968 年任党委书记、校长；1955 年选校址、1956 年率校西迁。1986 年 90 周年，西花园立起塑像。",
+      "image": "videos/photos/xjtu-history/curated/targets/peng-kang-current.jpg",
+      "unlock": "p3-peng-kang-1986",
+      "sourceIds": [
+        "S11"
+      ],
+      "truth": [
+        "史实"
+      ],
+      "releaseWave": "v1"
+    },
+    {
+      "id": "c-p3-yifu",
+      "title": "1991 · 逸夫科学馆",
+      "year": 1991,
+      "type": "place",
+      "body": "1987 年邵逸夫捐 1000 万港币；1991 年 4 月 5 日落成。1997、2005 年又捐建逸夫工程馆、逸夫外文楼。",
+      "image": "videos/photos/xjtu-history/curated/targets/yifu-1991.jpg",
+      "unlock": "p3-yifu-1991",
+      "sourceIds": [
+        "S12"
+      ],
+      "truth": [
+        "史实"
+      ],
+      "releaseWave": "v1"
+    },
+    {
+      "id": "c-p4-library",
+      "title": "1996 · 以钱学森之名",
+      "year": 1996,
+      "type": "place",
+      "body": "1995 年经中央批准，图书馆命名为“钱学森图书馆”；江泽民题写馆名。1996 年 4 月 8 日举行命名仪式。",
+      "image": "videos/photos/xjtu-history/curated/targets/library-naming-1996.jpg",
+      "unlock": "p4-library-naming-1996",
+      "sourceIds": [
+        "S02",
+        "S11"
+      ],
+      "truth": [
+        "史实"
+      ],
+      "releaseWave": "v1"
+    },
+    {
+      "id": "c-p4-four",
+      "title": "1996 · 四大发明广场",
+      "year": 1996,
+      "type": "place",
+      "body": "1996 年 4 月建成；深圳、兰州校友会及兰州市委等捐建；贾濯非设计。四组雕塑曾获第三届全国城市雕塑作品展优秀作品奖。",
+      "image": "videos/photos/xjtu-history/curated/targets/four-inventions-2018.jpg",
+      "unlock": "p4-four-inventions-1996",
+      "sourceIds": [
+        "S11"
+      ],
+      "truth": [
+        "史实"
+      ],
+      "releaseWave": "v1"
+    },
+    {
+      "id": "c-p4-centenary",
+      "title": "1996 · 百年树人",
+      "year": 1996,
+      "type": "place",
+      "body": "1996 年百年校庆纪念碑揭幕；“百年树人”四个大字；一面校志，一面周恩来总理关于交大迁校问题的亲笔信。",
+      "image": "videos/photos/xjtu-history/curated/targets/centenary-tree-current.jpg",
+      "unlock": "p4-centenary-tree-1996",
+      "sourceIds": [
+        "S12"
+      ],
+      "truth": [
+        "史实"
+      ],
+      "releaseWave": "v1"
+    },
+    {
+      "id": "c-p4-south",
+      "title": "2000 · 三校合流",
+      "year": 2000,
+      "type": "place",
+      "body": "2000 年 4 月 17 日，西安交通大学、西安医科大学、陕西财经学院三校合并；南门为纪念三校合并而建。",
+      "image": "videos/photos/xjtu-history/curated/targets/south-gate-2000.jpg",
+      "unlock": "p4-south-gate-2000",
+      "sourceIds": [
+        "S12",
+        "S20"
+      ],
+      "truth": [
+        "史实"
+      ],
+      "releaseWave": "v1"
+    },
+    {
+      "id": "c-p4-main",
+      "title": "2006 · 一马当先",
+      "year": 2006,
+      "type": "place",
+      "body": "2006 年 4 月 8 日，建校 110 周年暨迁校 50 周年；新教学主楼 A—D 四层、E 座 23 层，2006 年启用。",
+      "image": "videos/photos/xjtu-history/curated/targets/main-building-e-2006.jpg",
+      "unlock": "p4-main-e-2006",
+      "sourceIds": [
+        "S12"
+      ],
+      "truth": [
+        "史实"
+      ],
+      "releaseWave": "v1"
+    },
+    {
+      "id": "c-p5-kangqiao",
+      "title": "2001 · 康桥苑",
+      "year": 2001,
+      "type": "place",
+      "body": "2001 年 11 月 23 日开业；16,370 平方米、近万人同时就餐。名字取自《再别康桥》，据席酉民回忆，中庭有徐志摩诗。",
+      "image": "videos/photos/xjtu-history/curated/targets/kangqiao-2001.jpg",
+      "unlock": "p5-kangqiao-2001",
+      "sourceIds": [
+        "S12",
+        "S34"
+      ],
+      "truth": [
+        "史实",
+        "回忆"
+      ],
+      "releaseWave": "v1"
+    },
+    {
+      "id": "c-p5-museum",
+      "title": "2018 · 西迁博物馆",
+      "year": 2018,
+      "type": "place",
+      "body": "2018 年 4 月 19 日开工、12 月 11 日开放；4 层钢构、3,760 平方米、展陈 2,400 平方米、展线 699 米、2,200 余件展品。",
+      "image": "videos/photos/xjtu-history/curated/targets/museum-exterior-2026.jpg",
+      "unlock": "p5-museum-2018",
+      "sourceIds": [
+        "S14",
+        "S28",
+        "S30"
+      ],
+      "truth": [
+        "史实"
+      ],
+      "releaseWave": "v1"
+    },
+    {
+      "id": "c-p5-westward",
+      "title": "2016 · 西行之履",
+      "year": 2016,
+      "type": "object",
+      "body": "2016 年双甲子校庆，1989 级校友阎新锋捐赠；南洋公学纪念校门、西迁之履、六幅迁校浮雕、八个脚印。",
+      "image": "videos/photos/xjtu-history/curated/targets/westward-square-2016.jpg",
+      "unlock": "p5-westward-square-2016",
+      "sourceIds": [
+        "S11"
+      ],
+      "truth": [
+        "史实"
+      ],
+      "releaseWave": "v1"
+    },
+    {
+      "id": "c-p5-wutong",
+      "title": "2014 · 梧桐苑",
+      "year": 2014,
+      "type": "place",
+      "body": "2014 年 9 月 6 日启用；三层、3,600 平方米、约 3,000 人同时就餐；保留原西食堂学生喜欢的品种。",
+      "image": "videos/photos/xjtu-history/curated/targets/wutong-canteen-current.jpg",
+      "unlock": "p5-wutong-canteen-2014",
+      "sourceIds": [
+        "S12"
+      ],
+      "truth": [
+        "史实"
+      ],
+      "releaseWave": "v1"
+    },
+    {
+      "id": "c-p6-east",
+      "title": "2026 · 东花园",
+      "year": 2026,
+      "type": "place",
+      "body": "东花园有小湖、石桥、假山、亭。模型有石桥；唐文治、叶恭绰像未建，留待扩展包。",
+      "image": "videos/photos/xjtu-history/curated/targets/east-garden-current.jpg",
+      "unlock": "p6-east-garden-2026",
+      "sourceIds": [
+        "S18",
+        "S11"
+      ],
+      "truth": [
+        "史实",
+        "回忆"
+      ],
+      "releaseWave": "v1"
+    },
+    {
+      "id": "c-p6-wutong",
+      "title": "2026 · 梧桐叶落",
+      "year": 2026,
+      "type": "plant",
+      "body": "秋季梧桐节：诗词、艺术创作、“叶王”争霸。梧桐大道上的落叶，是每年秋天校园最共同的照片。",
+      "image": "videos/photos/xjtu-history/curated/targets/wutong-avenue-autumn.jpg",
+      "unlock": "p6-wutong-festival-2026",
+      "sourceIds": [
+        "S17"
+      ],
+      "truth": [
+        "回忆"
+      ],
+      "releaseWave": "v1"
+    },
+    {
+      "id": "c-p6-blank",
+      "title": "2026 · 空白底片",
+      "year": 2026,
+      "type": "text",
+      "body": "最后一格底片是空的。你可以拍树、拍人、拍一扇门；这是属于你的 2026。",
+      "image": null,
+      "unlock": "p6-blank-negative-2026",
+      "sourceIds": [
+        "S20"
+      ],
+      "truth": [
+        "创作"
+      ],
+      "releaseWave": "v1"
+    },
+    {
+      "id": "c-q-gates",
+      "title": "一门四世",
+      "year": 1956,
+      "type": "era",
+      "body": "1956 临时牌坊、1959 拱形木门、1968 混凝土立柱、1989/1992 内凹弧形北门；2026 又添四块新浮雕。",
+      "image": "videos/photos/xjtu-history/curated/targets/fourth-gate-1992.jpg",
+      "unlock": "q-gates",
+      "sourceIds": [
+        "S09",
+        "S11",
+        "S33"
+      ],
+      "truth": [
+        "史实"
+      ],
+      "releaseWave": "mvp"
+    },
+    {
+      "id": "c-q-24",
+      "title": "24 齿",
+      "year": 1981,
+      "type": "object",
+      "body": "齿轮 24 齿，寓意一年 24 节气、一日 24 小时；铁砧、锻锤、书籍，砧座 1896。",
+      "image": "videos/photos/xjtu-history/curated/targets/siyuan-current.jpg",
+      "unlock": "q-24",
+      "sourceIds": [
+        "S11",
+        "S23"
+      ],
+      "truth": [
+        "史实"
+      ],
+      "releaseWave": "p0"
+    },
+    {
+      "id": "c-q-1896",
+      "title": "1896",
+      "year": 1896,
+      "type": "object",
+      "body": "1896 是学校创办年；1897 是藏书楼、购书等后续事件，不要混。",
+      "image": "videos/photos/xjtu-history/curated/targets/siyuan-current.jpg",
+      "unlock": "q-1896",
+      "sourceIds": [
+        "S11",
+        "S23"
+      ],
+      "truth": [
+        "史实"
+      ],
+      "releaseWave": "p0"
+    },
+    {
+      "id": "c-q-footprints",
+      "title": "八个脚印",
+      "year": 2016,
+      "type": "object",
+      "body": "西迁之履八个脚印，六幅迁校浮雕，两组人物；一步一印，皆是家国担当。",
+      "image": "videos/photos/xjtu-history/curated/targets/westward-square-2016.jpg",
+      "unlock": "q-footprints",
+      "sourceIds": [
+        "S11"
+      ],
+      "truth": [
+        "史实"
+      ],
+      "releaseWave": "v1"
+    },
+    {
+      "id": "c-q-goddess",
+      "title": "不挂女神",
+      "year": 1986,
+      "type": "legend",
+      "body": "塔下女子像被学生称为“不挂女神”，传说考试前拜一拜能带来好运。它是校园民俗，不是校史事实。",
+      "image": "videos/photos/xjtu-history/curated/targets/tengfei-current.jpg",
+      "unlock": "q-goddess",
+      "sourceIds": [
+        "S11"
+      ],
+      "truth": [
+        "传说"
+      ],
+      "releaseWave": "v1"
+    },
+    {
+      "id": "c-q-clock",
+      "title": "图书馆的钟",
+      "year": 1990,
+      "type": "sound",
+      "body": "校友记得南楼大钟报时“东方红”，2010 年前后改为“茉莉花”，后来改回；是否每天响，现场为准。",
+      "image": "videos/photos/xjtu-history/curated/targets/library-south-1990.jpg",
+      "unlock": "q-clock",
+      "sourceIds": [
+        "S02",
+        "S08"
+      ],
+      "truth": [
+        "回忆"
+      ],
+      "releaseWave": "v1"
+    },
+    {
+      "id": "c-q-kangqiao",
+      "title": "再别康桥",
+      "year": 2001,
+      "type": "text",
+      "body": "“康桥”取自《再别康桥》；据席酉民回忆，中庭有徐志摩诗。",
+      "image": "videos/photos/xjtu-history/curated/targets/kangqiao-2001.jpg",
+      "unlock": "q-kangqiao",
+      "sourceIds": [
+        "S34",
+        "S12"
+      ],
+      "truth": [
+        "回忆"
+      ],
+      "releaseWave": "v1"
+    },
+    {
+      "id": "c-q-ticket",
+      "title": "一张乘车证",
+      "year": 1956,
+      "type": "object",
+      "body": "1956 年乘车证上印着“向科学进军，建设大西北”。一张票，终点不是城市，是一代人的选择。",
+      "image": "videos/photos/xjtu-history/curated/targets/museum-ticket-2026.jpg",
+      "unlock": "q-ticket",
+      "sourceIds": [
+        "S16",
+        "S28"
+      ],
+      "truth": [
+        "史实"
+      ],
+      "releaseWave": "v1"
+    }
+  ],
+  "collectibles": {
+    "people": [
+      {
+        "id": "sheng-xuanhuai",
+        "name": "盛宣怀",
+        "years": "1844—1916",
+        "role": "南洋公学创办人",
+        "image": "videos/photos/sheng-xuanhuai/09-sheng-xuanhuai-front.jpg",
+        "fact": "1896 年创办南洋公学，也创办北洋大学堂；主张“自强首在储才，储才必先兴学”。",
+        "sourceIds": [
+          "S11",
+          "S20"
+        ],
+        "truth": "史实"
+      },
+      {
+        "id": "tang-wenzhi",
+        "name": "唐文治",
+        "years": "1865—1954",
+        "role": "1907—1920 年掌校",
+        "image": "videos/photos/xjtu-history/dxwh/17593-01.png",
+        "fact": "国学大师、工学先驱；首创电机、航海等工程学科；东花园塑像 1986 年落成。",
+        "sourceIds": [
+          "S11"
+        ],
+        "truth": "史实"
+      },
+      {
+        "id": "ye-gongchuo",
+        "name": "叶恭绰",
+        "years": "1881—1968",
+        "role": "1921 年合并四校、定名交通大学",
+        "image": "videos/photos/xjtu-history/dxwh/17594-01.png",
+        "fact": "以交通救国；东花园塑像 1991 年落成。",
+        "sourceIds": [
+          "S11"
+        ],
+        "truth": "史实"
+      },
+      {
+        "id": "peng-kang",
+        "name": "彭康",
+        "years": "1901—1968",
+        "role": "校长、党委书记",
+        "image": "videos/photos/xjtu-history/people/images/pk-01.jpg",
+        "fact": "1955 年选校址、1956 年率校西迁；西花园塑像 1986 年落成。",
+        "sourceIds": [
+          "S11"
+        ],
+        "truth": "史实"
+      },
+      {
+        "id": "qian-xuesen",
+        "name": "钱学森",
+        "years": "1911—2009",
+        "role": "1934 年机械工程系毕业",
+        "image": "gallery/x4/doneHead.png",
+        "fact": "1959 年回校；1995 年图书馆以他命名；2001 年题词。",
+        "sourceIds": [
+          "S11",
+          "S05"
+        ],
+        "truth": "史实"
+      },
+      {
+        "id": "zhong-zhaolin",
+        "name": "钟兆琳",
+        "years": "1901—1990",
+        "role": "电机工程教育家",
+        "image": "videos/photos/xjtu-history/people/images/zzl-01.png",
+        "fact": "中国电机工程教育先驱；1957 年西迁；“决不能失信于西北人民”。",
+        "sourceIds": [
+          "S11",
+          "S27"
+        ],
+        "truth": "史实"
+      },
+      {
+        "id": "chen-daxie",
+        "name": "陈大燮",
+        "years": "1903—1978",
+        "role": "热力工程学先驱、副校长",
+        "image": "videos/photos/xjtu-history/people/images/cdx-01.jpg",
+        "fact": "西迁重要带头人；2016 年塑像落成；遗嘱设奖学金。",
+        "sourceIds": [
+          "S11"
+        ],
+        "truth": "史实"
+      },
+      {
+        "id": "chen-xuejun",
+        "name": "陈学俊",
+        "years": "1919—2017",
+        "role": "锅炉专业、西迁教授",
+        "image": "videos/photos/xjtu-history/people/images/cxj-01.png",
+        "fact": "1957 年锅炉教研组主任；将上海房产交公、举家西迁（据 2018 年报道）。",
+        "sourceIds": [
+          "S07",
+          "S16"
+        ],
+        "truth": "史实",
+        "note": "生卒年以公开资料为准，使用前复核。"
+      },
+      {
+        "id": "zhou-huijiu",
+        "name": "周惠久",
+        "years": "1909—1999",
+        "role": "材料强度专家",
+        "image": "videos/photos/xjtu-history/people/images/zhj-01.png",
+        "fact": "1958 年西迁；1998 年塑像。",
+        "sourceIds": [
+          "S11"
+        ],
+        "truth": "史实"
+      },
+      {
+        "id": "zhu-cheng",
+        "name": "朱城",
+        "years": "待核",
+        "role": "西迁力学教师",
+        "image": "videos/photos/xjtu-history/people/images/zc-01.jpg",
+        "fact": "创办工程力学专业；著“中国版《材料力学》”（据 2018 年报道）。",
+        "sourceIds": [
+          "S16"
+        ],
+        "truth": "回忆"
+      },
+      {
+        "id": "xie-youbai",
+        "name": "谢友柏",
+        "years": "待核",
+        "role": "西迁青年教师、后院士",
+        "image": "videos/photos/xjtu-history/people/images/xyb-01.jpg",
+        "fact": "从零建实验室；轴承系统动力学。",
+        "sourceIds": [
+          "S16"
+        ],
+        "truth": "回忆"
+      },
+      {
+        "id": "hu-naisai",
+        "name": "胡奈赛",
+        "years": "待核",
+        "role": "1956 年西迁学生、后教授",
+        "image": null,
+        "fact": "回忆“校园是一片麦田，夜里能听到狼嚎”；2026 年作为西迁老同志代表出席博物馆展陈升级活动。",
+        "sourceIds": [
+          "S16",
+          "S28"
+        ],
+        "truth": "回忆"
+      }
+    ],
+    "objects": [
+      {
+        "id": "obj-gear",
+        "name": "24 齿齿轮",
+        "image": "videos/photos/xjtu-history/curated/targets/siyuan-current.jpg",
+        "fact": "饮水思源碑顶齿轮 24 齿，寓意 24 节气/24 小时。",
+        "sourceIds": [
+          "S11",
+          "S23"
+        ],
+        "truth": "史实"
+      },
+      {
+        "id": "obj-1896",
+        "name": "1896",
+        "image": "videos/photos/xjtu-history/curated/targets/siyuan-current.jpg",
+        "fact": "砧座数字，表示学校创办年。",
+        "sourceIds": [
+          "S11",
+          "S23"
+        ],
+        "truth": "史实"
+      },
+      {
+        "id": "obj-library-record",
+        "name": "图书馆记",
+        "image": "gallery/x4/doneQ.png",
+        "fact": "钱学森图书馆记、铜像与南馆入口。",
+        "sourceIds": [
+          "S11",
+          "S02"
+        ],
+        "truth": "史实"
+      },
+      {
+        "id": "obj-pillars",
+        "name": "校史沿革石柱",
+        "image": null,
+        "fact": "2001 年前后建，10 根；记录 1896—2000 的关键节点。当前模型未建。",
+        "sourceIds": [
+          "S11"
+        ],
+        "truth": "史实"
+      },
+      {
+        "id": "obj-footprints",
+        "name": "八个脚印",
+        "image": "videos/photos/xjtu-history/curated/targets/westward-square-2016.jpg",
+        "fact": "西迁之履上的八个脚印，象征西迁师生“向科学进军，建设大西北”的步伐。",
+        "sourceIds": [
+          "S11"
+        ],
+        "truth": "史实"
+      },
+      {
+        "id": "obj-replica-gate",
+        "name": "南洋公学纪念校门",
+        "image": "videos/photos/xjtu-history/curated/targets/westward-gate-2016.jpg",
+        "fact": "2016 年双甲子校庆，仿 1906 年南洋公学老校门；高约 11 米、宽约 10 米。",
+        "sourceIds": [
+          "S11"
+        ],
+        "truth": "史实"
+      },
+      {
+        "id": "obj-ticket",
+        "name": "西迁专列乘车证",
+        "image": "videos/photos/xjtu-history/curated/targets/museum-ticket-2026.jpg",
+        "fact": "“向科学进军，建设大西北”；2026 年展陈升级有四联票。",
+        "sourceIds": [
+          "S16",
+          "S28"
+        ],
+        "truth": "史实"
+      },
+      {
+        "id": "obj-badge",
+        "name": "交大员工家属证章",
+        "image": null,
+        "fact": "2018 年报道中的西迁文物；可用于扩展卡。",
+        "sourceIds": [
+          "S16"
+        ],
+        "truth": "史实"
+      },
+      {
+        "id": "obj-kangqiao",
+        "name": "康桥",
+        "image": "videos/photos/xjtu-history/curated/targets/kangqiao-2001.jpg",
+        "fact": "康桥苑的名字取自《再别康桥》。",
+        "sourceIds": [
+          "S34"
+        ],
+        "truth": "回忆"
+      },
+      {
+        "id": "obj-wutong-leaf",
+        "name": "梧桐叶",
+        "image": "videos/photos/xjtu-history/curated/targets/wutong-avenue-autumn.jpg",
+        "fact": "秋天梧桐大道的叶子；梧桐节有“叶王”争霸。",
+        "sourceIds": [
+          "S17"
+        ],
+        "truth": "回忆"
+      },
+      {
+        "id": "obj-cherry",
+        "name": "樱花瓣",
+        "image": "videos/photos/xjtu-history/curated/targets/cherry-current.jpg",
+        "fact": "春季樱花；2026 年第五届春见樱花节 3 月 28 日—4 月 3 日。",
+        "sourceIds": [
+          "S17"
+        ],
+        "truth": "史实"
+      },
+      {
+        "id": "obj-centenary-inscription",
+        "name": "百年树人题字",
+        "image": "gallery/x4/doneStone.png",
+        "fact": "1996 年百年校庆纪念碑，一面校志、一面总理信。",
+        "sourceIds": [
+          "S12"
+        ],
+        "truth": "史实"
+      }
+    ],
+    "plants": [
+      {
+        "id": "plant-wutong",
+        "name": "梧桐",
+        "image": "videos/photos/xjtu-history/curated/targets/wutong-avenue-autumn.jpg",
+        "fact": "1956 年从上海运树；梧桐大道先柳后梧桐；2015 年有 1500 多棵。",
+        "sourceIds": [
+          "S18",
+          "S17"
+        ],
+        "truth": "史实"
+      },
+      {
+        "id": "plant-cherry",
+        "name": "樱花",
+        "image": "videos/photos/xjtu-history/curated/targets/cherry-current.jpg",
+        "fact": "1956 年从上海运来；春季东/西花园樱花小道。",
+        "sourceIds": [
+          "S17",
+          "S20"
+        ],
+        "truth": "史实"
+      },
+      {
+        "id": "plant-cedar",
+        "name": "雪松",
+        "image": "videos/photos/xjtu-history/web-articles/images/trees-history-07.jpg",
+        "fact": "1956 年从上海运来，一节车皮装 7—8 棵；校园雪松在西北罕见。",
+        "sourceIds": [
+          "S18"
+        ],
+        "truth": "史实"
+      },
+      {
+        "id": "plant-juniper",
+        "name": "龙柏",
+        "image": null,
+        "fact": "1956 年从上海运来；一节车皮装 8—10 棵。",
+        "sourceIds": [
+          "S18"
+        ],
+        "truth": "史实"
+      },
+      {
+        "id": "plant-white-pine",
+        "name": "白皮松",
+        "image": null,
+        "fact": "蓝田辋川车家沟移植；校医院门前的一棵。",
+        "sourceIds": [
+          "S17"
+        ],
+        "truth": "回忆"
+      },
+      {
+        "id": "plant-peony",
+        "name": "牡丹",
+        "image": "videos/photos/xjtu-history/web-articles/images/trees-history-11.jpg",
+        "fact": "1956 年从山东运来；腾飞塔周围曾种牡丹与桂花。",
+        "sourceIds": [
+          "S18",
+          "S17"
+        ],
+        "truth": "史实"
+      },
+      {
+        "id": "plant-magnolia",
+        "name": "玉兰",
+        "image": "videos/photos/xjtu-history/web-articles/images/trees-history-12.jpg",
+        "fact": "春季玉兰；2024 年树木文章提到校园玉兰。",
+        "sourceIds": [
+          "S17"
+        ],
+        "truth": "史实"
+      },
+      {
+        "id": "plant-osmanthus",
+        "name": "桂花",
+        "image": "videos/photos/xjtu-history/web-articles/images/trees-history-14.png",
+        "fact": "1956 年从上海运来；腾飞塔周围曾种牡丹与桂花。",
+        "sourceIds": [
+          "S18",
+          "S17"
+        ],
+        "truth": "史实"
+      }
+    ],
+    "eras": [
+      {
+        "year": 1896,
+        "label": "南洋公学",
+        "note": "盛宣怀在上海创办。"
+      },
+      {
+        "year": 1921,
+        "label": "交通大学",
+        "note": "叶恭绰等合并四校。"
+      },
+      {
+        "year": 1956,
+        "label": "迁校西安",
+        "note": "主体西迁，9 月 10 日首次开学典礼。"
+      },
+      {
+        "year": 1959,
+        "label": "西安交通大学",
+        "note": "7 月 31 日两部分分别独立。"
+      },
+      {
+        "year": 1981,
+        "label": "饮水思源碑",
+        "note": "85 周年暨迁校 25 周年。"
+      },
+      {
+        "year": 1986,
+        "label": "腾飞塔",
+        "note": "90 周年暨迁校 30 周年。"
+      },
+      {
+        "year": 1996,
+        "label": "百年校庆",
+        "note": "钱学森图书馆命名、四大发明、百年树人。"
+      },
+      {
+        "year": 2000,
+        "label": "三校合并",
+        "note": "西安交大、西安医科大学、陕西财经学院。"
+      },
+      {
+        "year": 2006,
+        "label": "新主楼",
+        "note": "110 周年暨迁校 50 周年。"
+      },
+      {
+        "year": 2016,
+        "label": "双甲子",
+        "note": "120 周年暨迁校 60 周年；西迁广场。"
+      },
+      {
+        "year": 2018,
+        "label": "西迁博物馆",
+        "note": "12 月 11 日开放。"
+      },
+      {
+        "year": 2026,
+        "label": "百卅",
+        "note": "130 周年暨迁校 70 周年。"
+      }
+    ]
+  },
+  "supplies": [
+    {
+      "id": "sup-guide",
+      "name": "思源导览厅",
+      "location": "guide-hall",
+      "kind": "guide",
+      "action": "存档 / 地图 / 序章入口",
+      "effect": "save",
+      "dailyLimit": 0,
+      "modelStatus": "virtual-marker",
+      "sourceIds": [
+        "S39"
+      ]
+    },
+    {
+      "id": "sup-library",
+      "name": "钱学森图书馆",
+      "location": "library-south",
+      "kind": "library",
+      "action": "馆藏检索（1 次提示）/ 闭馆音乐",
+      "effect": "hint+1",
+      "dailyLimit": 1,
+      "modelStatus": "present",
+      "sourceIds": [
+        "S02"
+      ]
+    },
+    {
+      "id": "sup-museum",
+      "name": "西迁博物馆",
+      "location": "museum",
+      "kind": "museum",
+      "action": "来源查看 / 乘车证",
+      "effect": "source-view",
+      "dailyLimit": 0,
+      "modelStatus": "present",
+      "sourceIds": [
+        "S14"
+      ]
+    },
+    {
+      "id": "sup-activity",
+      "name": "思源学生活动中心",
+      "location": "student-activity-center",
+      "kind": "activity",
+      "action": "今日挑战 / 路线报名",
+      "effect": "daily-challenge",
+      "dailyLimit": 1,
+      "modelStatus": "present",
+      "sourceIds": [
+        "S12"
+      ]
+    },
+    {
+      "id": "sup-kangqiao",
+      "name": "康桥苑",
+      "location": "kangqiao",
+      "kind": "canteen",
+      "action": "休息 / 灵感 +1 / 菜单",
+      "effect": "inspiration+1",
+      "dailyLimit": 1,
+      "modelStatus": "present",
+      "sourceIds": [
+        "S12",
+        "S34"
+      ]
+    },
+    {
+      "id": "sup-wutong",
+      "name": "梧桐苑",
+      "location": "wutong-canteen",
+      "kind": "canteen",
+      "action": "休息 / 灵感 +1",
+      "effect": "inspiration+1",
+      "dailyLimit": 1,
+      "modelStatus": "present",
+      "sourceIds": [
+        "S12"
+      ]
+    },
+    {
+      "id": "sup-print",
+      "name": "打印 / 冲洗点",
+      "location": "south-gate",
+      "kind": "print",
+      "action": "冲洗明信片 / 贴纸",
+      "effect": "postcard",
+      "dailyLimit": 0,
+      "modelStatus": "virtual-marker",
+      "sourceIds": [
+        "S12"
+      ]
+    },
+    {
+      "id": "sup-vending",
+      "name": "无人售货机",
+      "location": "kangqiao",
+      "kind": "vending",
+      "action": "固定贴纸 / 饮料",
+      "effect": "sticker",
+      "dailyLimit": 1,
+      "modelStatus": "virtual-marker",
+      "sourceIds": [
+        "S12"
+      ]
+    },
+    {
+      "id": "sup-water",
+      "name": "饮水点",
+      "location": "siyuan-stone",
+      "kind": "water",
+      "action": "灵感 +1 / 读“饮水思源”",
+      "effect": "inspiration+1",
+      "dailyLimit": 1,
+      "modelStatus": "virtual-marker",
+      "sourceIds": [
+        "S11"
+      ]
+    }
+  ],
+  "routes": [
+    {
+      "id": "route-main",
+      "name": "记忆主线",
+      "type": "story",
+      "mode": [
+        "cloud"
+      ],
+      "durationMinutes": "90-120",
+      "stops": [
+        {
+          "puzzle": "p0-siyuan-1981"
+        },
+        {
+          "puzzle": "p0-north-gate-1992"
+        },
+        {
+          "puzzle": "p1-site-1955"
+        },
+        {
+          "puzzle": "p1-first-gate-1956"
+        },
+        {
+          "puzzle": "p1-center-building-1959"
+        },
+        {
+          "puzzle": "p2-library-north-1961"
+        },
+        {
+          "puzzle": "p2-campus-1959"
+        },
+        {
+          "puzzle": "p2-wutong-1956"
+        },
+        {
+          "puzzle": "p3-tengfei-1986"
+        },
+        {
+          "puzzle": "p3-library-south-1990"
+        },
+        {
+          "puzzle": "p3-peng-kang-1986"
+        },
+        {
+          "puzzle": "p3-yifu-1991"
+        },
+        {
+          "puzzle": "p4-library-naming-1996"
+        },
+        {
+          "puzzle": "p4-four-inventions-1996"
+        },
+        {
+          "puzzle": "p4-centenary-tree-1996"
+        },
+        {
+          "puzzle": "p4-south-gate-2000"
+        },
+        {
+          "puzzle": "p4-main-e-2006"
+        },
+        {
+          "puzzle": "p5-kangqiao-2001"
+        },
+        {
+          "puzzle": "p5-museum-2018"
+        },
+        {
+          "puzzle": "p5-westward-square-2016"
+        },
+        {
+          "puzzle": "p5-wutong-canteen-2014"
+        },
+        {
+          "puzzle": "p6-east-garden-2026"
+        },
+        {
+          "puzzle": "p6-wutong-festival-2026"
+        },
+        {
+          "puzzle": "p6-blank-negative-2026"
+        }
+      ],
+      "unlock": "start",
+      "notes": "按章节顺序；也可先做已解锁章节。"
+    },
+    {
+      "id": "route-130",
+      "name": "百卅寻踪",
+      "type": "on-site",
+      "mode": [
+        "cloud",
+        "onsite"
+      ],
+      "durationMinutes": "25-35 云游 / 90-120 实地",
+      "stops": [
+        {
+          "order": 1,
+          "label": "北门",
+          "location": "north-gate",
+          "puzzle": "p0-north-gate-1992",
+          "checkinCode": "XQ-01"
+        },
+        {
+          "order": 2,
+          "label": "饮水思源碑",
+          "location": "siyuan-stone",
+          "puzzle": "p0-siyuan-1981",
+          "checkinCode": "XQ-02"
+        },
+        {
+          "order": 3,
+          "label": "中一楼",
+          "location": "center-building",
+          "puzzle": "p1-center-building-1959",
+          "checkinCode": "XQ-03"
+        },
+        {
+          "order": 4,
+          "label": "腾飞塔",
+          "location": "tengfei-tower",
+          "puzzle": "p3-tengfei-1986",
+          "checkinCode": "XQ-04"
+        },
+        {
+          "order": 5,
+          "label": "图书馆北馆",
+          "location": "library-north",
+          "puzzle": "p2-library-north-1961",
+          "checkinCode": "XQ-05"
+        },
+        {
+          "order": 6,
+          "label": "图书馆南楼",
+          "location": "library-south",
+          "puzzle": "p3-library-south-1990",
+          "checkinCode": "XQ-06"
+        },
+        {
+          "order": 7,
+          "label": "四大发明广场",
+          "location": "four-inventions",
+          "puzzle": "p4-four-inventions-1996",
+          "checkinCode": "XQ-07"
+        },
+        {
+          "order": 8,
+          "label": "百年树人",
+          "location": "centenary-tree",
+          "puzzle": "p4-centenary-tree-1996",
+          "checkinCode": "XQ-08"
+        },
+        {
+          "order": 9,
+          "label": "主楼 E",
+          "location": "main-building-e",
+          "puzzle": "p4-main-e-2006",
+          "checkinCode": "XQ-09"
+        },
+        {
+          "order": 10,
+          "label": "南门 / 活动中心",
+          "location": "south-gate",
+          "puzzle": "p4-south-gate-2000",
+          "checkinCode": "XQ-10"
+        },
+        {
+          "order": 11,
+          "label": "西迁博物馆",
+          "location": "museum",
+          "puzzle": "p5-museum-2018",
+          "checkinCode": "XQ-11"
+        },
+        {
+          "order": 12,
+          "label": "西迁广场",
+          "location": "westward-square",
+          "puzzle": "p5-westward-square-2016",
+          "checkinCode": "XQ-12"
+        }
+      ],
+      "unlock": {
+        "requiresPuzzles": [
+          "p0-north-gate-1992",
+          "p0-siyuan-1981"
+        ]
+      },
+      "notes": "不采集 GPS；二维码只用 URL。云游与实地共用同一套卡片。",
+      "safetyNote": "只走公共区域；不进入教室/实验室/宿舍/施工区；不爬栏杆、不上屋顶；雨雪天改用云游。"
+    },
+    {
+      "id": "route-sound",
+      "name": "声音漫步",
+      "type": "sound",
+      "mode": [
+        "cloud",
+        "onsite"
+      ],
+      "durationMinutes": "20-30",
+      "stops": [
+        {
+          "location": "east-garden",
+          "sound": "snd-cherry"
+        },
+        {
+          "location": "wutong-canteen",
+          "sound": "snd-wutong"
+        },
+        {
+          "location": "kangqiao",
+          "sound": "snd-canteen"
+        },
+        {
+          "location": "library-south",
+          "sound": "snd-library-chime"
+        },
+        {
+          "location": "north-gate",
+          "sound": "snd-train"
+        },
+        {
+          "location": "center-building",
+          "sound": "snd-first-broadcast"
+        }
+      ],
+      "unlock": {
+        "requiresChapter": "ch2"
+      },
+      "notes": "只播放已声明/实录的声音；其余用文字卡替代。"
+    }
+  ],
+  "sounds": [
+    {
+      "id": "snd-first-broadcast",
+      "title": "1956 年第一次播音",
+      "location": "center-building",
+      "fact": "1956 年开学典礼第二天，广播台第一次播音：“同学们早上好！交大广播台今天第一次播音开始！”",
+      "durationSec": 10,
+      "factLabel": "史实",
+      "license": "text-only / recreate",
+      "status": "to-record",
+      "sourceIds": [
+        "S03"
+      ]
+    },
+    {
+      "id": "snd-train",
+      "title": "1956 西迁专列",
+      "location": "north-gate",
+      "fact": "1956 年 8 月 10 日，专列从上海徐家汇出发。",
+      "durationSec": 8,
+      "factLabel": "史实",
+      "license": "to-license",
+      "status": "to-record",
+      "sourceIds": [
+        "S05",
+        "S16"
+      ]
+    },
+    {
+      "id": "snd-class-bell",
+      "title": "上下课铃（卡农）",
+      "location": "center-building",
+      "fact": "校友回忆：主楼课间铃是卡农。以校方现行铃声音源为准。",
+      "durationSec": 20,
+      "factLabel": "回忆",
+      "license": "to-confirm",
+      "status": "to-license",
+      "sourceIds": [
+        "S08"
+      ]
+    },
+    {
+      "id": "snd-library-chime",
+      "title": "图书馆的钟",
+      "location": "library-south",
+      "fact": "校友记得报时“东方红”，2010 年前后改“茉莉花”，后来改回。",
+      "durationSec": 15,
+      "factLabel": "回忆",
+      "license": "to-license",
+      "status": "to-license",
+      "sourceIds": [
+        "S02",
+        "S08"
+      ]
+    },
+    {
+      "id": "snd-wutong",
+      "title": "梧桐叶声",
+      "location": "wutong-canteen",
+      "fact": "秋季梧桐大道，风过树冠。",
+      "durationSec": 30,
+      "factLabel": "环境",
+      "license": "field-record",
+      "status": "to-record",
+      "sourceIds": [
+        "S17"
+      ]
+    },
+    {
+      "id": "snd-cherry",
+      "title": "樱花季鸟鸣",
+      "location": "east-garden",
+      "fact": "春季东/西花园，鸟鸣与人声。",
+      "durationSec": 20,
+      "factLabel": "环境",
+      "license": "field-record",
+      "status": "to-record",
+      "sourceIds": [
+        "S17"
+      ]
+    },
+    {
+      "id": "snd-canteen",
+      "title": "食堂环境",
+      "location": "kangqiao",
+      "fact": "康桥苑/梧桐苑，中午或傍晚。",
+      "durationSec": 30,
+      "factLabel": "环境",
+      "license": "field-record",
+      "status": "to-record",
+      "sourceIds": [
+        "S12"
+      ]
+    },
+    {
+      "id": "snd-library-closing",
+      "title": "闭馆音乐",
+      "location": "library-south",
+      "fact": "图书馆闭馆音乐；曲目会变化，2026 年曾征集。",
+      "durationSec": 25,
+      "factLabel": "当前",
+      "license": "to-license",
+      "status": "to-license",
+      "sourceIds": [
+        "S35"
+      ]
+    }
+  ],
+  "aerialChallenges": [
+    {
+      "id": "aerial-01",
+      "title": "钱学森图书馆与中轴",
+      "source": "videos/raw/2024-09-22-campus/DJI_0828.MP4",
+      "timeHint": "约 25% / 65%",
+      "target": null,
+      "status": "to-extract",
+      "rights": "user-owned; confirm"
+    },
+    {
+      "id": "aerial-02",
+      "title": "主楼群与南侧庭院",
+      "source": "videos/raw/2024-09-22-campus/DJI_0840.MP4 / DJI_0846.MP4",
+      "timeHint": "待选",
+      "target": null,
+      "status": "to-extract",
+      "rights": "user-owned; confirm"
+    },
+    {
+      "id": "aerial-03",
+      "title": "思源广场与南门",
+      "source": "videos/raw/2024-09-22-campus/DJI_0845.MP4",
+      "timeHint": "约 21% / 71%",
+      "target": null,
+      "status": "to-extract",
+      "rights": "user-owned; confirm"
+    },
+    {
+      "id": "aerial-04",
+      "title": "东南运动区",
+      "source": "videos/raw/2024-09-22-campus/DJI_0844.MP4",
+      "timeHint": "约 68% / 95%",
+      "target": null,
+      "status": "to-extract",
+      "rights": "user-owned; confirm"
+    },
+    {
+      "id": "aerial-05",
+      "title": "校园与城市天际线",
+      "source": "videos/raw/2024-09-22-campus/DJI_0841.MP4",
+      "timeHint": "约 6% / 35%",
+      "target": null,
+      "status": "to-extract",
+      "rights": "user-owned; confirm"
+    },
+    {
+      "id": "aerial-06",
+      "title": "2026 新航拍",
+      "source": "videos/actual-shooting/",
+      "timeHint": "模型定版后选",
+      "target": null,
+      "status": "later",
+      "rights": "user-owned; confirm"
+    }
+  ],
+  "historyLayers": [
+    {
+      "id": "layer-tang-xingqing",
+      "title": "唐兴庆宫",
+      "period": "714—732",
+      "note": "校北门外；1.35 平方公里，含花萼相辉楼、勤政务本楼、春明门等。",
+      "sourceIds": [
+        "S10"
+      ],
+      "status": "to-draw"
+    },
+    {
+      "id": "layer-daozheng-changle",
+      "title": "道政坊 / 常乐坊",
+      "period": "隋唐",
+      "note": "校园正好位于道政、常乐两坊旧址；常乐坊即“胭脂坡”所在。",
+      "sourceIds": [
+        "S10"
+      ],
+      "status": "to-draw"
+    },
+    {
+      "id": "layer-east-market",
+      "title": "唐东市",
+      "period": "唐",
+      "note": "校西围墙外；0.92 平方公里、220 行、八门；会昌三年大火。",
+      "sourceIds": [
+        "S10"
+      ],
+      "status": "to-draw"
+    },
+    {
+      "id": "layer-jia-city",
+      "title": "唐夹城 / 春明门",
+      "period": "726/732",
+      "note": "校东侧；夹城宽约 23 米、全长 7,970 米；春明门大街宽 120 米。",
+      "sourceIds": [
+        "S10"
+      ],
+      "status": "to-draw"
+    },
+    {
+      "id": "layer-yanzhi",
+      "title": "胭脂坡",
+      "period": "唐—宋",
+      "note": "校本部南区；长安城六坡之第四坡；宋称沙坡，明称鲍陂原。",
+      "sourceIds": [
+        "S10"
+      ],
+      "status": "to-draw"
+    },
+    {
+      "id": "layer-xipan",
+      "title": "西畔沟",
+      "period": "1955 前",
+      "note": "宽 40—80 米、深 5—10 米；钱学森图书馆主楼就坐落在沟道中。",
+      "sourceIds": [
+        "S10"
+      ],
+      "status": "to-draw"
+    },
+    {
+      "id": "layer-ming-qin",
+      "title": "明秦王府 / 墓葬区",
+      "period": "明",
+      "note": "校园西南；出土唐开成残石、柱基等；明秦王府宦官墓园。",
+      "sourceIds": [
+        "S10"
+      ],
+      "status": "to-draw"
+    }
+  ],
+  "dailyChallenges": [
+    {
+      "id": "daily-slot",
+      "type": "camera",
+      "title": "今日机位",
+      "frequency": "daily",
+      "rule": "从已解锁地点中抽 1 个，使用固定目标图和一组时段/天气；不重复抽卡。",
+      "reward": "贴纸 / 灵感 +1",
+      "seed": "date"
+    },
+    {
+      "id": "daily-leaf",
+      "type": "photo",
+      "title": "今日一叶",
+      "frequency": "daily",
+      "rule": "在指定地点拍一张叶/花/雪/光的照片；不评分。",
+      "reward": "植物贴纸",
+      "seed": "date"
+    },
+    {
+      "id": "daily-quote",
+      "type": "riddle",
+      "title": "今日一句",
+      "frequency": "daily",
+      "rule": "给一句带出处的校史原文，找对应地点/人物。",
+      "reward": "年代卡/人物卡",
+      "seed": "date"
+    },
+    {
+      "id": "weekly-route",
+      "type": "route",
+      "title": "每周路线",
+      "frequency": "weekly",
+      "rule": "3—5 个点位按顺序完成，本机计时。",
+      "reward": "路线徽章/明信片边框",
+      "seed": "week"
+    }
+  ],
+  "achievements": [
+    {
+      "id": "first-shot",
+      "title": "第一格",
+      "condition": "完成 p0-siyuan-1981",
+      "reward": "记忆修复员印章"
+    },
+    {
+      "id": "chapter-1",
+      "title": "麦田",
+      "condition": "完成第一章",
+      "reward": "第一章印章"
+    },
+    {
+      "id": "chapter-2",
+      "title": "把上海搬来",
+      "condition": "完成第二章",
+      "reward": "第二章印章"
+    },
+    {
+      "id": "all-main",
+      "title": "百卅长卷",
+      "condition": "完成 24 个主线",
+      "reward": "记忆长卷"
+    },
+    {
+      "id": "no-hint",
+      "title": "无提示",
+      "condition": "连续 5 题不使用提示",
+      "reward": "贴纸：无提示"
+    },
+    {
+      "id": "postcard",
+      "title": "寄出",
+      "condition": "生成并保存 1 张明信片",
+      "reward": "贴纸：邮票"
+    },
+    {
+      "id": "route-130",
+      "title": "百卅寻踪",
+      "condition": "完成 8/12 个路线点",
+      "reward": "路线徽章"
+    },
+    {
+      "id": "gates",
+      "title": "一门四世",
+      "condition": "完成 q-gates",
+      "reward": "贴纸：校门"
+    },
+    {
+      "id": "museum-ticket",
+      "title": "一张乘车证",
+      "condition": "完成 q-ticket",
+      "reward": "物件卡"
+    },
+    {
+      "id": "blank",
+      "title": "空白底片",
+      "condition": "完成 p6-blank-negative-2026",
+      "reward": "明信片边框"
+    }
+  ]
+}

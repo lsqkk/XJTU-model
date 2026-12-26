@@ -8,7 +8,8 @@ files are excluded from Git by default; see [docs/large-files.md](../docs/large-
 | Path | Contents |
 | --- | --- |
 | [`historical-projects/`](historical-projects/) | One copy of each distinct historical `.blend` milestone |
-| [`legacy-scripts/`](legacy-scripts/) | Stage scripts and working data moved out of the active folders |
+| [`historical-docs/`](historical-docs/) | Superseded stage handoffs, paused reviews, and completed film/web notes |
+| [`legacy-scripts/`](legacy-scripts/) | Stage scripts and working data moved out of active folders (`axis3/`, `x5/`, `heritage/`, `photo-pass/`, `route-one/`, `film/`, `exterior-park/`, `legacy-web-glb/`, `modeling-passes/`) |
 | [`original-docs/`](original-docs/) | Pre-organization delivery notes and the one-off organization script |
 
 The old `test-images/`, `logs/`, `frames-and-crops/`, `video-production/`, stale `file-index.csv` and exact

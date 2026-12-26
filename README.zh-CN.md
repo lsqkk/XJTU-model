@@ -32,9 +32,9 @@
   </a>
 </p>
 
-> **无需安装 Blender，打开浏览器即可漫游** — 点击进入 [兴庆校区实时三维网页漫游](https://lsqkk.github.io/XJTU-model/)，支持真实 OSM 蓝图加载、四大发明广场步行/自由飞行无缝切换、FXAA + CAS 自适应锐化、静止超清渲染、Cycles 同机位卷帘对比与本地持久化缓存。（[本地运行与优化说明](docs/library-web-tour.md)）
+> **无需安装 Blender，打开浏览器即可漫游与游玩** — 点击进入 [兴庆校区实时三维网页漫游 & 《时镜 · 交大记忆》](https://lsqkk.github.io/XJTU-model/)，在同一单页应用内零重载无缝切换自由漫游（真实 OSM 蓝图加载、步行/飞行、FXAA + CAS 自适应锐化、静止超清与 Cycles 卷帘对比）与 **《时镜 · 交大记忆》** 校园摄影考古游戏（7 章 24 主线底片、8 条支线、唐/明考古地层时空地图与 1080×1350/1920 明信片暗房）。（[网页漫游与优化说明](docs/library-web-tour.md) · [游戏交付与交接](docs/campus-memory-game/06-delivery-and-handoff.md)）
 
-当前 **X5** 版本基于 Blender 4.5.3 LTS，295 张贴图全部打包在一个 `.blend` 里——39 个 X5 机位、原始 432 帧相机时间轴，以及一座可以步行、航拍、任意角度渲染的校园。
+当前 **X5 v0.1.3** 版本基于 Blender 4.5.3 LTS，已将 23 个分区库与全部贴图打包进单个自包含 `.blend`（25,567 个对象、39 个 X5 机位与原始 432 帧相机时间轴），并正式合入路线 1 精细建模成果（学苑东道、主 A 下沉庭院与连桥、主 E 北接驳报告厅门厅、仲英穿院通道与宿舍、康桥苑西立面）。
 
 ## 目录
 
@@ -72,7 +72,7 @@
 
 ## 快速开始
 
-1. 下载 v0.1.2 的 [xingqing-campus.blend](https://github.com/lsqkk/XJTU-model/releases/download/v0.1.2/xingqing-campus.blend) 并放到仓库根目录。网页和实时展示仍使用 v0.1.0 的 [xingqing-campus.glb](https://github.com/lsqkk/XJTU-model/releases/download/v0.1.0/xingqing-campus.glb)。
+1. 下载 **v0.1.3** 的 [xingqing-campus.blend](https://github.com/lsqkk/XJTU-model/releases/download/v0.1.3/xingqing-campus.blend)（411.7 MiB，自包含）并放到仓库根目录。网页和实时展示另保留 v0.1.0 的 [xingqing-campus.glb](https://github.com/lsqkk/XJTU-model/releases/download/v0.1.0/xingqing-campus.glb)。
 2. 用 Blender 4.5.3 LTS 打开 `xingqing-campus.blend`。贴图已打包，无需运行脚本。场景单位为米，北向为 +Y。
 3. 网页、游戏或实时查看器使用 `xingqing-campus.glb`。
 4. 回看历史版本时，打开 `archive/historical-projects/` 下对应阶段的 `.blend`。
@@ -100,6 +100,8 @@
 | [项目记录](docs/project-notes.md) | 版本演进与各轮改动 |
 | [制作与复核](docs/production-and-review.md) | 建模阶段、脚本组织与复核流程 |
 | [Blender 分区工作工程](docs/modular-campus.md) | 本地分区建模、整场渲染与便携快照 |
+| [网页三维漫游与渲染](docs/library-web-tour.md) | MaterialX/OpenUSD 网页漫游、性能与树木优化及本地预览 |
+| [《时镜 · 交大记忆》游戏文档](docs/campus-memory-game/README.md) | 校园摄影考古单页游戏策划、史料、素材与交付交接 |
 | [布局预览与出图模式](docs/campus-preview-and-render.md) | 轻量全校布局、日常试帧和正式渲染 |
 | [历史质感与摄影测量](docs/history-texture-photogrammetry.md) | 历史细节处理、COLMAP 试验与照片纹理记录 |
 | [照片真实感复核](docs/photo-pass.md) | 图书馆照片真实感处理：方法、结果与经验 |

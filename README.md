@@ -32,9 +32,9 @@
   </a>
 </p>
 
-> **Explore right in your browser** — No Blender required. Open the [interactive Xingqing Campus 3D web tour](https://lsqkk.github.io/XJTU-model/) with an OSM blueprint loader, instant camera presets, FXAA + CAS adaptive sharpening, still-frame clarity boost, Cycles comparison slider, and persistent caching. ([Local setup & details](docs/library-web-tour.md))
+> **Explore or play right in your browser** — No Blender required. Open the [interactive Xingqing Campus 3D Web Tour & ChronoLens Memory Game](https://lsqkk.github.io/XJTU-model/) — seamlessly switch with zero reload between free-roam 3D exploration (OSM blueprint loader, walking/flight, FXAA + CAS adaptive sharpening, Cycles comparison slider) and **ChronoLens (《时镜 · 交大记忆》)**, a 7-chapter, 24-puzzle campus photography-archaeology game with archaeological map layers and a 1080×1350/1920 Postcard Darkroom Studio. ([Web tour details](docs/library-web-tour.md) · [Game design & handoff](docs/campus-memory-game/06-delivery-and-handoff.md))
 
-The current **X5** release is built for Blender 4.5.3 LTS and packs 295 textures into a single `.blend` — 39 X5 cameras, the original 432-frame camera timeline, and a campus you can walk, fly or render through.
+The current **X5 v0.1.3** release is built for Blender 4.5.3 LTS and packs all 23 modular libraries and textures into a single self-contained `.blend` (25,567 objects, 39 X5 cameras, and the original 432-frame camera timeline), including the promoted Route 1 refinements (Xueyuan East Road, Main Building A sunken court & footbridge, Main Building E north auditorium foyer, Zhongying courtyards, and Kangqiao west facade).
 
 ## Contents
 
@@ -72,7 +72,7 @@ Selected views from the X4 and X5 galleries. More: [32-camera X4 gallery with re
 
 ## Quick start
 
-1. Download [xingqing-campus.blend](https://github.com/lsqkk/XJTU-model/releases/download/v0.1.2/xingqing-campus.blend) from v0.1.2 and place it in the repository root. The optional web and real-time export [xingqing-campus.glb](https://github.com/lsqkk/XJTU-model/releases/download/v0.1.0/xingqing-campus.glb) is from v0.1.0.
+1. Download [xingqing-campus.blend](https://github.com/lsqkk/XJTU-model/releases/download/v0.1.3/xingqing-campus.blend) from **v0.1.3** (411.7 MiB, self-contained) and place it in the repository root. The optional web and real-time export [xingqing-campus.glb](https://github.com/lsqkk/XJTU-model/releases/download/v0.1.0/xingqing-campus.glb) is from v0.1.0.
 2. Open `xingqing-campus.blend` in Blender 4.5.3 LTS. Textures are packed, so no scripts are required. The scene is in metres with north on +Y.
 3. For web, game or real-time viewers, load `xingqing-campus.glb`.
 4. To look back at an earlier stage, open the matching file under [`archive/historical-projects/`](archive/historical-projects/).
@@ -100,6 +100,8 @@ The main `.blend` and `.glb` are published on the Releases page to keep the repo
 | [Project notes](docs/project-notes.md) | Version history and what changed in each pass |
 | [Production and review](docs/production-and-review.md) | Build stages, script organization and review workflow |
 | [Modular Blender workspace](docs/modular-campus.md) | Local zone editing, full-scene rendering and portable snapshots |
+| [Web tour & rendering](docs/library-web-tour.md) | MaterialX/OpenUSD web tour, performance optimization and local preview |
+| [ChronoLens memory game](docs/campus-memory-game/README.md) | Campus photography-archaeology SPA game design, content and handoff |
 | [Campus layout and render modes](docs/campus-preview-and-render.md) | Lightweight campus overview and render presets for editing and production |
 | [History, texture and photogrammetry](docs/history-texture-photogrammetry.md) | Heritage-detail work, COLMAP experiments and photo-texture notes |
 | [Photo-pass review](docs/photo-pass.md) | The library's photo-realism pass: method, results and lessons |

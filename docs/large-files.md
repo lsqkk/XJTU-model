@@ -21,7 +21,7 @@ The following large files stay in the working directory but are excluded from Gi
 
 | Path | Size | Handling |
 | --- | ---: | --- |
-| `xingqing-campus.blend` | 311.4 MiB | GitHub Release v0.1.2 |
+| `xingqing-campus.blend` | 411.7 MiB | GitHub Release v0.1.3 |
 | `xingqing-campus.glb` | 1.1 GB | GitHub Release v0.1.0 |
 | `archive/historical-projects/*.blend` | 2.72 GiB (17 files) | historical snapshots; optional archive release |
 | `videos/raw/` | about 25.7 GB | local source footage / external archive |
@@ -102,6 +102,10 @@ The preceding exterior revision was 299,809,816 bytes. SHA-256 is `8804AF28EF511
 ## Xingqing Palace survey release · v0.1.2
 
 The v0.1.2 `xingqing-campus.blend` is 326,562,446 bytes. SHA-256 is `0B252DB158F68D2BED43A43EC0A7968AEFA090126697D9DE67EE32FEE6A0FF8A`. The previous main file is preserved in `archive/historical-projects/xingqing-campus-before-park-survey.blend`. The project owner confirmed that the texture extracts packed in this release may be redistributed with the Blender file. Original reference photos and local comparison images are excluded from the release. The GLB remains available as a separate v0.1.0 asset.
+
+## Route 1 & ChronoLens release · v0.1.3
+
+The v0.1.3 `xingqing-campus.blend` is 431,713,561 bytes (411.7 MiB). SHA-256 is `FFF1B186765AA5AFD79B5C0EE85D9ED6C797F74B5E5BBF7710F69162F215C973`. Exported via `engineering/scripts/snapshot-campus.py` from the promoted Route 1 modular workspace (`engineering/campus-workspace/`, 23 packed libraries, 25,567 objects). The previous v0.1.2 release file is archived in `archive/historical-projects/xingqing-campus-v0.1.2.blend`. The companion web bundle `campus-web-pages.zip` (289.54 MiB, `campus-a2b42205f8b78059`) is published under Release `web-tour-v2`.
 
 ## Local modular workspace
 
