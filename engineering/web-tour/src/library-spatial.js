@@ -16,6 +16,8 @@ export function createCampusStream(index, options) {
   let waiting = [];
   let maxConcurrency = options.concurrency ?? 2;
   let prefetchRadius = options.prefetch ? 2 : 1;
+  let maxResidentGround = options.maxResident ?? (prefetchRadius >= 2 ? 8 : 6);
+  let maxResidentHigh = options.maxResidentHigh ?? 2;
 
   function coordinate(position) {
     return [Math.floor(position.x / cellSize), Math.floor(-position.z / cellSize)];
@@ -67,20 +69,22 @@ export function createCampusStream(index, options) {
 
   function prune(position, focus) {
     const [cx, cy] = coordinate(position);
-    const high = position.y > 95;
-    const maxRing = high ? 3 : prefetchRadius + 1;
+    const high = position.y > 82;
+    const maxRing = high ? 1 : prefetchRadius + 1;
     const near = tile => Math.min(metrics(position, tile).distance, metrics(focus, tile).distance);
     for (const [id, item] of resident) {
       const { x, y } = item.tile;
-      if (Math.max(Math.abs(x - cx), Math.abs(y - cy)) > maxRing && near(item.tile) > 210) {
+      if (Math.max(Math.abs(x - cx), Math.abs(y - cy)) > maxRing && near(item.tile) > (high ? 140 : 200)) {
         resident.delete(id);
         options.unload(item.value);
       }
     }
-    const limit = high ? 14 : (options.maxResident ?? (prefetchRadius >= 2 ? 10 : 8));
+    // High-altitude views rely primarily on merged full-campus context geometry; keep only 2-4 focal hero tiles
+    // instead of 14 heavy street-level detail tiles that waste millions of sub-pixel triangles on iGPU!
+    const limit = high ? maxResidentHigh : maxResidentGround;
     if (resident.size <= limit) return;
     const evict = [...resident.values()]
-      .filter(item => near(item.tile) > 165)
+      .filter(item => high ? near(item.tile) > 80 : near(item.tile) > 145)
       .sort((a, b) => a.visited - b.visited);
     while (resident.size > limit && evict.length) {
       const item = evict.shift();
@@ -92,13 +96,20 @@ export function createCampusStream(index, options) {
   function plan(position, focus = position, gaze = null) {
     const [x, y] = coordinate(position);
     const [fx, fy] = coordinate(focus);
-    const high = position.y > 95;
+    const high = position.y > 82;
+    const veryHigh = position.y > 125;
+    // At high aerial altitude, context already renders the whole campus; only keep the focal center tile(s).
+    if (veryHigh && maxResidentHigh <= 2) {
+      return catalog.map(tile => ({ tile, ...metrics(focus, tile, gaze) }))
+        .filter(item => item.tile.x === fx && item.tile.y === fy)
+        .sort((a, b) => a.distance - b.distance);
+    }
     return catalog.map(tile => ({ tile, ...metrics(focus, tile, gaze) }))
       .filter(item => {
         const { x: tx, y: ty } = item.tile;
         const atPlayer = Math.max(Math.abs(tx - x), Math.abs(ty - y));
         const atFocus = Math.max(Math.abs(tx - fx), Math.abs(ty - fy));
-        if (high) return atPlayer === 0 || atFocus <= 1;
+        if (high) return (tx === fx && ty === fy) || (maxResidentHigh >= 4 && atFocus <= 1 && item.distance < 130);
         return atPlayer <= prefetchRadius || atFocus <= 1 || item.distance < (prefetchRadius >= 2 ? 115 : 62);
       })
       .sort((a, b) => {
@@ -135,10 +146,11 @@ export function createCampusStream(index, options) {
   }
 
   return {
-    configure({ concurrency, prefetch }) {
+    configure({ concurrency, prefetch, maxResident, maxResidentHigh: nextHigh }) {
       if (Number.isFinite(concurrency)) maxConcurrency = Math.max(1, Math.min(4, concurrency));
       if (typeof prefetch === 'boolean') prefetchRadius = prefetch ? 2 : 1;
-      if (Number.isFinite(options.maxResident)) options.maxResident = Math.max(4, Math.min(18, options.maxResident));
+      if (Number.isFinite(maxResident)) maxResidentGround = Math.max(3, Math.min(12, maxResident));
+      if (Number.isFinite(nextHigh)) maxResidentHigh = Math.max(1, Math.min(6, nextHigh));
     },
     async initialize(position, gaze = null) {
       const first = plan(position, position, gaze)[0];

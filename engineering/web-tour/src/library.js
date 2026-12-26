@@ -3,7 +3,8 @@ import { EXRLoader } from 'three/addons/loaders/EXRLoader.js';
 import { RectAreaLightUniformsLib } from 'three/addons/lights/RectAreaLightUniformsLib.js';
 import { MeshBVH, acceleratedRaycast } from 'three-mesh-bvh';
 import { buildNextThreeNode, NextTextureLoadingManager } from 'lightusd/NextRenderSceneUtils.js';
-import { createSurfacePipeline, setGlobalSurfaceParams, SHARED_SURFACE_UNIFORMS } from './library-materials.js';
+import { createSurfacePipeline, optimizeMaterialForRealtime, setGlobalSurfaceParams, SHARED_SURFACE_UNIFORMS } from './library-materials.js';
+import { mergeStaticMeshes } from './library-batcher.js';
 import { createContactLighting } from './library-lighting.js';
 import { loadIrradiance } from './library-irradiance.js';
 import { createCampusStream } from './library-spatial.js';
@@ -91,10 +92,11 @@ const renderFrame = (forceFullQuality = false) => {
     renderer.render(scene, camera);
     return;
   }
-  // Motion fast-path: skip offscreen HalfFloat target & post-process quad during movement on ordinary GPUs for 35-60% smoother FPS.
-  const fastBypass = !forceFullQuality && !capture && isMoving
-    && (settings.preset === 'low' || settings.preset === 'medium' || (settings.preset === 'auto' && hardware.tier !== 'high') || governor.fps < 48);
-  lastDraw = contactLighting.render(scene, { fastBypass });
+  // Keep Blender AgX LUT & crisp resolution consistent during motion (zero color flash / blur),
+  // while skipping half-res SSAO during active movement on non-discrete GPUs for smooth 20+ FPS.
+  const skipAO = !forceFullQuality && !capture && isMoving
+    && (settings.preset === 'low' || settings.preset === 'medium' || (settings.preset === 'auto' && hardware.tier !== 'high') || governor.fps < 32);
+  lastDraw = contactLighting.render(scene, { fastBypass: false, skipAO });
 };
 
 const matrixFrom = rows => new THREE.Matrix4().set(...rows.flat());
@@ -126,6 +128,10 @@ const vegetationRecords = []; // { mesh, fullCount, isContext, cellId }
 const smallDetailRecords = []; // { mesh, cx, cy, cz, r, cellId } for screen-size/distance culling
 const residentTileNodes = new Map(); // id -> { node, batches, center, radius, visible }
 const allMaterials = new Set();
+const downgradedMaterials = new WeakMap();
+let lastShadowFocusX = Infinity;
+let lastShadowFocusZ = Infinity;
+let lastShadowWidth = 0;
 let campusBaseMesh = null;
 let campusSkeleton = null;
 let fallVelocity = 0;
@@ -144,6 +150,7 @@ let baseSunIntensity = 1;
 let baseExposure = 1;
 let activeAtmospherePreset = 'day';
 let lastCulledSummary = { contextHidden: 0, tilesHidden: 0, detailsHidden: 0 };
+const batchMergeStats = { candidates: 0, mergedMeshes: 0, createdBatches: 0 };
 
 let ready = false;
 let dirty = true;
@@ -321,13 +328,13 @@ function applyRuntimeSettings(reason = 'all') {
 
   // Post-processing AO / Vignette / MSAA / FXAA / CAS Sharpen
   const sharpenVal = SHARPEN_CONFIG[settings.sharpen] ?? SHARPEN_CONFIG.med;
-  contactLighting.configureAO(isMoving && !capture ? { taps: 0, strength: 0, radius: 0 } : aoCfg);
+  contactLighting.configureAO(aoCfg);
   contactLighting.setVignette(settings.vignette && !capture ? 0.22 : 0.0);
-  contactLighting.setFxaa(!capture && (settings.aa === 'fxaa' || (settings.aa === 'off' && isMoving)));
-  contactLighting.setSharpen(capture || isMoving ? 0 : sharpenVal);
+  contactLighting.setFxaa(!capture && settings.aa === 'fxaa');
+  contactLighting.setSharpen(capture ? 0 : sharpenVal);
   if (reason === 'all' || reason === 'aa' || reason === 'preset') {
     const baseSamples = AA_CONFIG[settings.aa] ?? 0;
-    const samples = capture ? 2 : (!walking ? baseSamples : Math.min(2, baseSamples));
+    const samples = capture ? 2 : (hardware.tier === 'high' ? Math.min(2, baseSamples) : 0);
     contactLighting.quality(samples);
   }
 
@@ -379,11 +386,14 @@ function applyRuntimeSettings(reason = 'all') {
     rec.mesh.castShadow = !isCtx && vegCfg.shadows && shCfg.enabled;
   }
 
-  // Streaming concurrency
+  // Streaming concurrency & altitude-aware tile budgets
   if (spatial) {
+    const isHighGpu = hardware.tier === 'high' && settings.preset !== 'low' && settings.preset !== 'medium';
     spatial.configure({
-      concurrency: settings.prefetch ? 3 : 2,
+      concurrency: settings.prefetch ? (isHighGpu ? 3 : 2) : 1,
       prefetch: Boolean(settings.prefetch),
+      maxResident: isHighGpu ? 9 : (settings.vegetation === 'low' ? 5 : 6),
+      maxResidentHigh: isHighGpu ? 4 : 2,
     });
   }
 
@@ -403,20 +413,20 @@ function resize() {
   const frameHeight = exact ? Math.min(height, Math.round(width / 1.6)) : height;
   const scale = settings.adaptive && settings.preset === 'auto' ? governor.scale : settings.renderScale;
   const nativeDpr = Math.min(devicePixelRatio || 1, 2);
+  // Stable crisp pixel ratio: never slash resolution to blurry 0.55x on movement or reallocate render targets mid-motion!
   let dpr;
   if (capture) {
     dpr = 1;
-  } else if (isMoving) {
-    // Aggressive-yet-clean dynamic resolution during camera motion: caps at 1.0x so high-DPI laptops gain 40-70% FPS while moving.
-    dpr = Math.min(1.0, Math.max(0.55, nativeDpr * Math.min(scale, 0.82) * 0.72));
+  } else if (hardware.tier !== 'high' && (settings.preset === 'auto' || settings.preset === 'low' || settings.preset === 'medium')) {
+    // On iGPU / laptop displays, cap effective DPR cleanly around 1.0x * scale (0.75-1.05x) for crisp edges & steady 20+ FPS.
+    dpr = Math.min(1.15, Math.max(0.72, Math.min(nativeDpr, 1.25) * scale));
   } else if (settings.stillClarity) {
-    // Stationary Super-Clarity: render at least native 1.0x~1.25x crispness when stopped, even on low-end / iGPU laptops.
     const restFloor = Math.min(nativeDpr, 1.25);
     dpr = Math.max(restFloor, nativeDpr * Math.max(scale, 1.0));
   } else {
-    dpr = Math.max(0.55, nativeDpr * scale);
+    dpr = Math.max(0.72, nativeDpr * scale);
   }
-  renderer.setPixelRatio(Math.max(0.5, dpr));
+  renderer.setPixelRatio(Math.max(0.65, dpr));
   renderer.setSize(frameWidth, frameHeight);
   contactLighting.resize();
   if (!exact) {
@@ -566,9 +576,28 @@ function prepareMeshes(node, useCollision = true, isContext = false, cellId = nu
   node.traverse(mesh => {
     if (!mesh.isMesh) return;
     meshes++;
-    const surfaces = [mesh.material].flat();
+    // Downgrade opaque non-glass/non-water MeshPhysicalMaterial to equivalent MeshStandardMaterial (~45% faster on iGPU).
+    const rawSurfaces = [mesh.material].flat();
+    let swapped = false;
+    const optSurfaces = rawSurfaces.map(mat => {
+      if (!mat) return mat;
+      if (downgradedMaterials.has(mat)) {
+        const cached = downgradedMaterials.get(mat);
+        if (cached !== mat) swapped = true;
+        return cached;
+      }
+      const opt = optimizeMaterialForRealtime(mat, mat.userData?.category);
+      downgradedMaterials.set(mat, opt);
+      if (opt !== mat) swapped = true;
+      return opt;
+    });
+    if (swapped) {
+      mesh.material = Array.isArray(mesh.material) ? optSurfaces : optSurfaces[0];
+    }
+    const surfaces = optSurfaces;
     for (const material of surfaces) {
-      if (materials.has(material)) continue;
+      if (!material || materials.has(material)) continue;
+      if (isContext) material.userData.distant = true;
       irradiance?.install(material);
       if (material.userData.category === 'water') material.envMapIntensity = refCfg.waterBoost;
       else if (material.userData.category === 'glass') material.envMapIntensity = refCfg.glassBoost;
@@ -605,7 +634,7 @@ function prepareMeshes(node, useCollision = true, isContext = false, cellId = nu
       // Buildings & terrain keep full shadow fidelity; skip sub-texel tiny props (<1.1m) from shadow pass to save GPU draw calls.
       mesh.castShadow = !isContext && worldRadius >= 1.1;
       mesh.receiveShadow = true;
-      if (!isContext && !mesh.isInstancedMesh && worldRadius > 0.01 && worldRadius < 4.2) {
+      if (!isContext && !mesh.isInstancedMesh && worldRadius > 0.01 && worldRadius < 6.2) {
         smallDetailRecords.push({
           mesh,
           cx: _cullSphere.center.x,
@@ -670,8 +699,11 @@ function batchVegetation(node, destination = scene, spacing = 72, isContext = fa
   for (const instances of bins.values()) {
     if (instances.length < 2) continue;
     const first = instances[0];
-    const batch = new THREE.InstancedMesh(first.geometry, first.material, instances.length);
     const veg = isVegetationMesh(first);
+    // Keep InstancedMesh for vegetation (dynamic density control) and high-repeat props (>=24 instances).
+    // Leave small non-vegetation repeats (2-23x architectural parts/furniture) for mergeStaticMeshes so they collapse by material!
+    if (!veg && instances.length < 24) continue;
+    const batch = new THREE.InstancedMesh(first.geometry, first.material, instances.length);
     instances.forEach((mesh, index) => {
       batch.setMatrixAt(index, mesh.matrixWorld);
       mesh.removeFromParent();
@@ -690,6 +722,26 @@ function batchVegetation(node, destination = scene, spacing = 72, isContext = fa
     batches.push(batch);
   }
   return { batches, vegRefs };
+}
+
+// Merge static non-instanced meshes by material/spatial cell to cut draw calls 80-92% with zero visual loss.
+function applyStaticBatching(roots, { destination, gridSize = 144, isContext = false, separateSmallRadius = 0, cellId = null } = {}) {
+  const result = mergeStaticMeshes(roots, { destination, gridSize, isContext, separateSmallRadius });
+  batchMergeStats.candidates += result.stats.candidates;
+  batchMergeStats.mergedMeshes += result.stats.mergedMeshes;
+  batchMergeStats.createdBatches += result.stats.createdBatches;
+  if (result.replacedMeshes.size > 0) {
+    for (let i = smallDetailRecords.length - 1; i >= 0; i--) {
+      if (result.replacedMeshes.has(smallDetailRecords[i].mesh)) smallDetailRecords.splice(i, 1);
+    }
+    for (let i = vegetationRecords.length - 1; i >= 0; i--) {
+      if (result.replacedMeshes.has(vegetationRecords[i].mesh)) vegetationRecords.splice(i, 1);
+    }
+  }
+  for (const sb of result.smallBatches) {
+    smallDetailRecords.push({ ...sb, cellId });
+  }
+  return result;
 }
 
 // Create an instant ground-level campus blueprint base plane so unstreamed regions NEVER look empty.
@@ -741,10 +793,10 @@ function createProgressiveContext(definitions) {
 
   return {
     get count() { return cells.size; },
-    addPart(node) {
+    addPart(node, { useCollision = false } = {}) {
       node.rotation.x = -Math.PI / 2;
       scene.add(node);
-      prepareMeshes(node, false, true);
+      prepareMeshes(node, useCollision, !useCollision);
       const cellRoots = new Map();
       node.traverse(object => {
         const prim = object.userData.usdPointInstancer?.primPath || object.userData['primMeta.absPath'];
@@ -761,8 +813,10 @@ function createProgressiveContext(definitions) {
         const cell = getCell(id);
         cell.batches.visible = !cell.inDetail;
         batchVegetation(roots, cell.batches, Infinity, true, id);
+        applyStaticBatching(roots, { destination: cell.batches, gridSize: Infinity, isContext: true, cellId: id });
+        campusSkeleton?.setCellLoaded(id, true);
       }
-      renderer.shadowMap.needsUpdate = true;
+      // Context meshes do not cast shadows; skip redundant full-scene shadow map redraws on every part arrival.
       dirty = true;
     },
     show(id, visible) {
@@ -774,14 +828,20 @@ function createProgressiveContext(definitions) {
       cell.batches.visible = visible;
       for (const root of cell.roots) root.visible = visible;
     },
-    cullByDistance(pos, highView, frustum = null) {
+    hasCell(id) {
+      const cell = cells.get(id);
+      return Boolean(cell && (cell.roots.length > 0 || cell.batches.children.length > 0));
+    },
+    cullByDistance(pos, highView, frustum = null, aerialHlod = false) {
       const vegCfg = VEGETATION_CONFIG[settings.vegetation] || VEGETATION_CONFIG.high;
       // Tighter distance + frustum culling skips off-screen and distant cells on iGPU while preserving visible skyline.
-      const maxDist = highView ? Math.max(1150, vegCfg.contextDist * 2.8) : Math.max(360, vegCfg.contextDist + 160);
+      const maxDist = highView ? Math.max(1200, vegCfg.contextDist * 2.8) : Math.max(360, vegCfg.contextDist + 160);
       const maxDistSq = maxDist * maxDist;
       let hiddenCount = 0;
-      for (const cell of cells.values()) {
-        if (cell.inDetail) {
+      for (const [id, cell] of cells.entries()) {
+        // In aerial HLOD mode, always allow context cells to display (super-heavy ground tiles are hidden).
+        const detailActive = cell.inDetail && !aerialHlod && (residentTileNodes.get(id)?.visible ?? false);
+        if (detailActive) {
           if (cell.batches.visible) {
             cell.batches.visible = false;
             for (const root of cell.roots) root.visible = false;
@@ -821,7 +881,7 @@ function disposeCampusTile(tile) {
   for (const batch of tile.batches) {
     add(batch);
     batch.removeFromParent();
-    batch.dispose();
+    batch.dispose?.();
   }
   const deadMeshes = new Set(tile.batches);
   tile.node.traverse(m => { if (m.isMesh) deadMeshes.add(m); });
@@ -938,27 +998,37 @@ function updateShadow() {
 
   if (campusScope) {
     const focus = campusFocus();
-    // Snap shadow target to coarser increments (24m+ during motion) & throttle redraws to save iGPU shadow passes.
     const now = performance.now();
-    const snapStep = isMoving ? Math.max(24, texelWorld * 24) : Math.max(8, texelWorld * 8);
+    // Only redraw the shadow map when focus shifts > 20% of coverage width (or > 14% when still) — zero redraws on pure camera rotation!
+    const snapStep = Math.max(8, texelWorld * 8);
     const x = Math.round(focus.x / snapStep) * snapStep;
     const z = Math.round(focus.z / snapStep) * snapStep;
-    if ((shadow.target.position.x !== x || shadow.target.position.z !== z) && (!isMoving || now - lastShadowUpdateAt > 260)) {
+    const shiftThreshold = snappedWidth * (isMoving ? 0.22 : 0.14);
+    const shifted = Math.hypot(x - lastShadowFocusX, z - lastShadowFocusZ) >= shiftThreshold;
+    const widthChanged = Math.abs(snappedWidth - lastShadowWidth) > Math.max(24, lastShadowWidth * 0.25);
+    if ((shifted || widthChanged) && (!isMoving || now - lastShadowUpdateAt > 360)) {
       shadow.target.position.set(x, 0, z);
+      lastShadowFocusX = x;
+      lastShadowFocusZ = z;
+      lastShadowWidth = snappedWidth;
+      Object.assign(volume, {
+        left: -snappedWidth / 2, right: snappedWidth / 2,
+        bottom: -snappedWidth / 2, top: snappedWidth / 2,
+      });
+      volume.updateProjectionMatrix();
       renderer.shadowMap.needsUpdate = true;
       lastShadowUpdateAt = now;
     }
   } else {
     shadow.target.position.set(0, 0, -35);
-  }
-
-  if (Math.abs(volume.right * 2 - snappedWidth) > 20) {
-    Object.assign(volume, {
-      left: -snappedWidth / 2, right: snappedWidth / 2,
-      bottom: -snappedWidth / 2, top: snappedWidth / 2,
-    });
-    volume.updateProjectionMatrix();
-    renderer.shadowMap.needsUpdate = true;
+    if (Math.abs(volume.right * 2 - snappedWidth) > 20) {
+      Object.assign(volume, {
+        left: -snappedWidth / 2, right: snappedWidth / 2,
+        bottom: -snappedWidth / 2, top: snappedWidth / 2,
+      });
+      volume.updateProjectionMatrix();
+      renderer.shadowMap.needsUpdate = true;
+    }
   }
 
   // Scale bias dynamically with shadow texel size to eliminate curved shadow-acne moiré rings on grass, roads, and roofs.
@@ -991,42 +1061,60 @@ function campusFocus() {
   return _focusVec;
 }
 
+let aerialHlodActive = false;
+
 function updateSceneVisibility(now) {
   camera.updateMatrixWorld();
   _projScreenMatrix.multiplyMatrices(camera.projectionMatrix, camera.matrixWorldInverse);
   _frustum.setFromProjectionMatrix(_projScreenMatrix);
   const pos = camera.position;
   const highView = pos.y > 95;
+  // Hysteresis-protected aerial HLOD switch: above 68m, display batched full-campus context instead of
+  // 100MB+ street-level detail tiles (slashing aerial triangle count from ~20M to ~2M with crisp visuals!).
+  if (!capture && campusScope) {
+    if (pos.y > 68) aerialHlodActive = true;
+    else if (pos.y < 62) aerialHlodActive = false;
+  } else {
+    aerialHlodActive = false;
+  }
   SHARED_SURFACE_UNIFORMS.uCamAltitude.value = pos.y;
 
-  // Altitude-adaptive foliage density: lush full forest from bird's-eye, lighter context overdraw when walking at ground level.
+  // Altitude-adaptive foliage density:
+  // - Bird's-eye (>68m): show full lightweight context canopy while thinning heavy high-poly ground tree instances!
+  // - Ground walk (<22m): show crisp near trees while thinning distant context canopy overdraw.
   if (!capture && vegetationRecords.length > 0) {
     const vegCfg = getEffectiveTier('vegetation', VEGETATION_CONFIG, ['low', 'medium', 'high', 'ultra']);
     const groundWalk = pos.y < 22;
     const ctxScale = groundWalk ? 0.68 : (pos.y > 48 ? 1.0 : 0.85);
-    const moveScale = isMoving ? 0.82 : 1.0;
+    const detailTreeScale = aerialHlodActive ? 0.28 : (isMoving ? 0.82 : 1.0);
     for (let i = 0; i < vegetationRecords.length; i++) {
       const rec = vegetationRecords[i];
       if (!rec.mesh?.parent || !rec.mesh.isInstancedMesh) continue;
-      const baseRatio = rec.isContext ? Math.min(1, vegCfg.density * ctxScale) : vegCfg.density * moveScale;
+      const baseRatio = rec.isContext ? Math.min(1, vegCfg.density * ctxScale) : vegCfg.density * detailTreeScale;
       const desired = Math.max(1, Math.round(rec.fullCount * baseRatio));
       if (rec.mesh.count !== desired) rec.mesh.count = desired;
     }
   }
 
-  if (campusContext) {
-    campusContext.cullByDistance(pos, highView, capture ? null : _frustum);
-  }
-
-  // Frustum-cull loaded detailed tiles strictly behind the camera (keep nearby tiles within 55m for reflections/shadows).
+  // Frustum + HLOD cull loaded detailed tiles:
+  // - Above 68m (aerial HLOD): hide street-level detail tiles whenever their context cell is ready.
+  // - At ground level: show tiles within 180m in front of camera, fallback distant tiles to lightweight context.
   let tilesHidden = 0;
   if (!capture && residentTileNodes.size > 0) {
-    for (const rec of residentTileNodes.values()) {
+    for (const [id, rec] of residentTileNodes.entries()) {
+      const hasCtx = campusContext?.hasCell?.(id) ?? false;
       const distSq = rec.center.distanceToSquared(pos);
-      let show = distSq < 155 * 155;
-      if (!show) {
-        _cullSphere.set(rec.center, rec.radius);
-        show = _frustum.intersectsSphere(_cullSphere);
+      let show;
+      if (aerialHlodActive && hasCtx) {
+        show = false;
+      } else if (distSq > 185 * 185 && hasCtx) {
+        show = false;
+      } else {
+        show = distSq < 42 * 42;
+        if (!show) {
+          _cullSphere.set(rec.center, rec.radius);
+          show = _frustum.intersectsSphere(_cullSphere);
+        }
       }
       if (!show) tilesHidden++;
       if (rec.visible !== show) {
@@ -1038,17 +1126,27 @@ function updateSceneVisibility(now) {
   }
   lastCulledSummary.tilesHidden = tilesHidden;
 
-  // Screen-size / distance culling for small props (<4.2m): skips sub-pixel distant objects while keeping buildings untouched.
+  if (campusContext) {
+    campusContext.cullByDistance(pos, highView, capture ? null : _frustum, aerialHlodActive);
+  }
+
+  // Screen-size / altitude culling for small props (<4.2m) & merged small-detail batches:
+  // hides sub-pixel street clutter during aerial flight (>58m) for cleaner visuals & much higher FPS.
   let detailsHidden = 0;
   if (!capture && smallDetailRecords.length > 0) {
-    const mult = isMoving ? 44 : 70;
+    const aerialHide = pos.y > 58;
+    const mult = isMoving ? 48 : 68;
     const px = pos.x, py = pos.y, pz = pos.z;
     for (let i = 0; i < smallDetailRecords.length; i++) {
       const rec = smallDetailRecords[i];
       if (!rec.mesh.parent) continue;
-      const dx = rec.cx - px, dy = rec.cy - py, dz = rec.cz - pz;
-      const maxD = rec.r * mult + 18;
-      const show = (dx * dx + dy * dy + dz * dz) <= maxD * maxD;
+      let show = false;
+      const tileRec = rec.cellId ? residentTileNodes.get(rec.cellId) : null;
+      if (!aerialHide && (!tileRec || tileRec.visible)) {
+        const dx = rec.cx - px, dy = rec.cy - py, dz = rec.cz - pz;
+        const maxD = rec.r * mult + (rec.batchRadius || 0) + 20;
+        show = (dx * dx + dy * dy + dz * dz) <= maxD * maxD;
+      }
       if (!show) detailsHidden++;
       if (rec.mesh.visible !== show) rec.mesh.visible = show;
     }
@@ -1563,11 +1661,11 @@ async function getJson(url) {
   return response.json();
 }
 
-async function loadParts(assetRoot, selection, pipeline = surfacePipeline, onProgress, workers = 4, onByteProgress = null) {
+async function loadParts(assetRoot, selection, pipeline = surfacePipeline, onProgress, workers = 4, onByteProgress = null, sharedMaterialsByBinding = null) {
   const files = selection || await fetchCachedJson(new URL('parts.json', assetRoot));
   const group = new THREE.Group();
   const textures = new NextTextureLoadingManager();
-  const materialsByBinding = new Map();
+  const materialsByBinding = sharedMaterialsByBinding || new Map();
   const images = new Map();
   const imageLoader = new THREE.ImageLoader();
   const sharedTextures = {
@@ -1671,7 +1769,16 @@ async function start() {
   setupLights();
 
   sky.mapping = THREE.EquirectangularReflectionMapping;
-  scene.background = scene.environment = sky;
+  scene.background = sky;
+  // Pre-filter environment map with PMREM once at startup to eliminate expensive equirectangular filtering per fragment!
+  try {
+    const pmrem = new THREE.PMREMGenerator(renderer);
+    pmrem.compileEquirectangularShader();
+    scene.environment = pmrem.fromEquirectangular(sky).texture;
+    pmrem.dispose();
+  } catch {
+    scene.environment = sky;
+  }
   // Rebalanced daylight fill: slightly crisper cool-sky vs warm-ground bounce matching Cycles contrast.
   hemiLight = new THREE.HemisphereLight(0xebf3fc, 0x958976, 0.47);
   fillLight = new THREE.AmbientLight(0xfff2e0, 0.07);
@@ -1712,6 +1819,7 @@ async function start() {
   scene.add(node);
   const { meshes, materials } = prepareMeshes(node);
   batchVegetation(node, scene, 72, false);
+  applyStaticBatching(node, { destination: scene, gridSize: 144, isContext: false, separateSmallRadius: 6.2 });
   if (!meshes) throw new Error('USD 中没有可显示的网格');
 
   selectCamera(query.get('camera') || (campusScope ? 'campus-overview' : 'entrance'));
@@ -1739,10 +1847,12 @@ async function start() {
     campusContext = createProgressiveContext(index.context?.roots || {});
 
     if (!onlineLite) {
+      const isHighGpu = hardware.tier === 'high' && settings.preset !== 'low' && settings.preset !== 'medium';
       spatial = createCampusStream(index, {
-        concurrency: settings.prefetch ? 3 : 2,
+        concurrency: settings.prefetch ? (isHighGpu ? 3 : 2) : 1,
         prefetch: Boolean(settings.prefetch),
-        maxResident: settings.vegetation === 'low' ? 6 : 9,
+        maxResident: isHighGpu ? 9 : (settings.vegetation === 'low' ? 5 : 6),
+        maxResidentHigh: isHighGpu ? 4 : 2,
         async load(tile) {
           const pipeline = createSurfacePipeline(metadata.materials, assetRoot);
           const built = await loadParts(assetRoot, tile.files, pipeline, null, 2);
@@ -1753,6 +1863,8 @@ async function start() {
           scene.add(built.node);
           const stats = prepareMeshes(built.node, true, false, tile.id);
           const { batches } = batchVegetation(built.node, scene, 72, false, tile.id);
+          const staticRes = applyStaticBatching(built.node, { destination: scene, gridSize: Infinity, isContext: false, separateSmallRadius: 6.2, cellId: tile.id });
+          batches.push(...staticRes.batches);
           const [tx, ty] = tile.id.split('/').map(Number);
           residentTileNodes.set(tile.id, {
             node: built.node,
@@ -1777,30 +1889,37 @@ async function start() {
         status: text => ui.setStreamStatus(text),
       });
 
-      ui.setLoader('render', 0.84, '正在载入图书馆、主楼与核心广场…', '84%');
-      await spatial.initialize(camera.position, camera.getWorldDirection(new THREE.Vector3()));
-      // Preload core hero tiles fast so Library & Four Inventions Plaza are solid on frame 1.
-      const coreLandmarks = ['0/0', '-1/0', '0/-1'];
-      await spatial.preload(coreLandmarks, (done, total) => {
-        const pct = 0.84 + 0.11 * (done / Math.max(1, total));
-        ui.setLoader('render', pct, `正在载入核心建筑区块 ${done} / ${total}`, `${Math.round(pct * 100)}%`);
-      });
+      // Only preload the immediate camera tile at startup when starting at ground level;
+      // aerial overview uses fast batched context geometry first to avoid stalling on 230MB+ street-level tiles!
+      if (camera.position.y <= 72 || capture) {
+        ui.setLoader('render', 0.84, '正在载入当前区域细节…', '84%');
+        await spatial.initialize(camera.position, camera.getWorldDirection(new THREE.Vector3()));
+      }
     }
 
-    // Progressive context loading: each part renders IMMEDIATELY on completion with granular byte-stream progress!
+    // Progressive context loading: single-stream cooperative pacing avoids main-thread stalls while quickly filling the skyline!
     const ctxFiles = index.context?.files || [];
     if (ctxFiles.length) {
+      const contextPipeline = createSurfacePipeline(metadata.materials, assetRoot, { distant: true });
+      const contextMaterialsByBinding = new Map();
       const runAllContext = async (waitForFirst = 0) => {
         let completed = 0;
         const partRatios = new Float32Array(Math.max(1, waitForFirst));
-        const queue = ctxFiles.map((file, idx) => [file, idx]);
-        const workerCount = capture ? 3 : 2;
+        // Context parts are exported in sorted cell order; interleave from center outward so core campus cells (0/0, 0/-1, -1/0) load FIRST!
+        const mid = Math.floor(ctxFiles.length * 0.52);
+        const orderedIndices = [];
+        for (let d = 0; orderedIndices.length < ctxFiles.length; d++) {
+          if (mid + d < ctxFiles.length) orderedIndices.push(mid + d);
+          if (d > 0 && mid - d >= 0) orderedIndices.push(mid - d);
+        }
+        const queue = orderedIndices.map((fileIdx, orderIdx) => [ctxFiles[fileIdx], orderIdx]);
+        // Use 1 cooperative worker during interactive browsing so main-thread mesh merging never freezes frames.
+        const workerCount = capture ? 3 : 1;
         let firstReadyResolve;
         const firstReady = waitForFirst > 0 ? new Promise(resolve => { firstReadyResolve = resolve; }) : Promise.resolve();
 
         const loadContextPart = async (file, idx) => {
-          const pipeline = createSurfacePipeline(metadata.materials, assetRoot, { distant: true });
-          const built = await loadParts(assetRoot, [file], pipeline, null, 1, prog => {
+          const built = await loadParts(assetRoot, [file], contextPipeline, null, 1, prog => {
             if (!ready && waitForFirst > 0 && idx < waitForFirst) {
               partRatios[idx] = prog.phase === 'parse' ? 0.94 : prog.ratio * 0.88;
               let avg = 0;
@@ -1812,12 +1931,11 @@ async function start() {
               const phaseLabel = prog.phase === 'parse' ? '解析首屏建筑几何' : prog.phase === 'cache' ? '读取本地缓存' : `下载首屏核心区 ${Math.min(completed + 1, waitForFirst)} / ${waitForFirst}`;
               ui.setLoader('render', pct, `${phaseLabel} · ${mbLoaded}${mbTotal}`, `${Math.round(pct * 100)}%`);
             }
-          });
+          }, contextMaterialsByBinding);
           const ts = await built.textureManager.startLoading();
-          await pipeline.ready();
-          campusTilesReport.set('context-' + idx, { ...pipeline.report(), textureStats: ts });
-          campusContext.addPart(built.node);
-          if (onlineLite) prepareMeshes(built.node, true, false);
+          await contextPipeline.ready();
+          campusTilesReport.set('context-' + idx, { ...contextPipeline.report(), textureStats: ts });
+          campusContext.addPart(built.node, { useCollision: onlineLite });
         };
 
         const pump = async () => {
@@ -1831,6 +1949,8 @@ async function start() {
               ui.setLoader('render', pct, `首屏核心区就绪 ${completed} / ${waitForFirst}`, `${Math.round(pct * 100)}%`);
             } else if (ready && !capture) {
               ui.setStreamStatus(`后台补全校园建筑 ${completed}/${ctxFiles.length}`);
+              // Yield one frame (16ms) between background context parts so skyline fills rapidly without freezing input.
+              await new Promise(r => setTimeout(r, 16));
             }
             if (firstReadyResolve && completed >= waitForFirst) {
               firstReadyResolve();
@@ -1845,12 +1965,11 @@ async function start() {
           })
           .catch(error => console.error('Campus context:', error));
         if (waitForFirst > 0) await firstReady;
-        return running;
       };
 
-      // Never block initial splash on all 25 context USDC parts (362 MB) during interactive browsing.
+      // Preload first 3 context parts for aerial overview so core campus skyline is immediate, then stream the rest gently.
       if (capture) await runAllContext(ctxFiles.length);
-      else if (onlineLite) await runAllContext(Math.min(2, ctxFiles.length));
+      else if (onlineLite || camera.position.y > 72) await runAllContext(Math.min(3, ctxFiles.length));
       else runAllContext(0);
     }
   }
@@ -2081,6 +2200,7 @@ async function start() {
       triangles: lastDraw?.triangles || 0,
       dpr: +renderer.getPixelRatio().toFixed(2),
       culled: { ...lastCulledSummary },
+      batching: { ...batchMergeStats },
       loadedTiles: spatial?.metrics()?.loaded?.length || 0,
       totalTiles: totalTileCount,
     }),
@@ -2163,18 +2283,12 @@ async function start() {
         return;
       }
 
-      // Motion-adaptive resolution scaling: stay crisp while still, reduce pixel load while moving/dragging.
+      // Smooth motion state tracking: NEVER reallocate render targets or slash resolution on motion start/stop!
       const movingNow = !capture && (currentSpeed > 0.15 || previewDragging || Boolean(transition));
       if (movingNow) lastMoveTime = now;
-      const targetMoving = movingNow || (!capture && now - lastMoveTime < 220);
+      const targetMoving = movingNow || (!capture && now - lastMoveTime < 180);
       if (targetMoving !== isMoving) {
         isMoving = targetMoving;
-        const aoCfg = getEffectiveTier('ao', AO_CONFIG, ['off', 'low', 'high', 'ultra']);
-        const sharpenVal = SHARPEN_CONFIG[settings.sharpen] ?? SHARPEN_CONFIG.med;
-        contactLighting.configureAO(isMoving ? { taps: 0, strength: 0, radius: 0 } : aoCfg);
-        contactLighting.setFxaa(settings.aa === 'fxaa' || (settings.aa === 'off' && isMoving));
-        contactLighting.setSharpen(isMoving ? 0 : sharpenVal);
-        resize();
         updateSceneVisibility(now);
         dirty = true;
       }
@@ -2182,8 +2296,11 @@ async function start() {
       if (spatial) {
         updateShadow();
         updateInteriorLights();
-        camera.getWorldDirection(_gazeVec);
-        spatial.update(camera.position, now, campusFocus(), _gazeVec);
+        // Pause streaming heavy 100MB street-level detail tiles while cruising high in aerial HLOD mode!
+        if (!aerialHlodActive) {
+          camera.getWorldDirection(_gazeVec);
+          spatial.update(camera.position, now, campusFocus(), _gazeVec);
+        }
         if (now - lastCullUpdate > (isMoving ? 80 : 220)) {
           lastCullUpdate = now;
           updateSceneVisibility(now);

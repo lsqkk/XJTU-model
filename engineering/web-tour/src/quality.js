@@ -4,7 +4,7 @@ export const PRESET_DEFINITIONS = {
   auto: { label: '自动', desc: '根据设备与实时帧率动态平衡画质与流畅度' },
   low: {
     label: '流畅',
-    renderScale: 0.70,
+    renderScale: 0.80,
     shadows: 'near',
     vegetation: 'low',
     ground: 'low',
@@ -16,7 +16,7 @@ export const PRESET_DEFINITIONS = {
   },
   medium: {
     label: '均衡',
-    renderScale: 0.82,
+    renderScale: 0.90,
     shadows: 'near',
     vegetation: 'medium',
     ground: 'medium',
@@ -251,23 +251,24 @@ export function createAdaptiveGovernor(initialScale = 1.0) {
       const avgMs = samples.reduce((a, b) => a + b, 0) / samples.length;
       const avgFps = 1000 / avgMs;
       let changed = null;
-      if (avgFps < 23 && (dynamicScale > Math.max(0.55, baseScale * 0.62) || tierHint > -2)) {
+      // Preserve crisp visuals: only intervene gently below 18 FPS, stepping down secondary tiers before touching resolution (floor 0.72).
+      if (avgFps < 18 && (tierHint > -2 || dynamicScale > Math.max(0.72, baseScale * 0.78))) {
         lastAdjust = now;
-        if (dynamicScale > Math.max(0.58, baseScale * 0.72)) {
-          dynamicScale = Math.max(0.58, +(dynamicScale - 0.1).toFixed(2));
-          changed = { type: 'scale', scale: dynamicScale, fps: Math.round(avgFps), direction: 'down' };
-        } else if (tierHint > -2) {
+        if (tierHint > -2) {
           tierHint--;
           changed = { type: 'tier', tierOffset: tierHint, fps: Math.round(avgFps), direction: 'down' };
+        } else if (dynamicScale > Math.max(0.72, baseScale * 0.78)) {
+          dynamicScale = Math.max(0.72, +(dynamicScale - 0.06).toFixed(2));
+          changed = { type: 'scale', scale: dynamicScale, fps: Math.round(avgFps), direction: 'down' };
         }
-      } else if (avgFps > 52 && (dynamicScale < baseScale || tierHint < 0)) {
+      } else if (avgFps > 34 && (dynamicScale < baseScale || tierHint < 0)) {
         lastAdjust = now;
-        if (tierHint < 0) {
+        if (dynamicScale < baseScale) {
+          dynamicScale = Math.min(baseScale, +(dynamicScale + 0.06).toFixed(2));
+          changed = { type: 'scale', scale: dynamicScale, fps: Math.round(avgFps), direction: 'up' };
+        } else if (tierHint < 0) {
           tierHint++;
           changed = { type: 'tier', tierOffset: tierHint, fps: Math.round(avgFps), direction: 'up' };
-        } else if (dynamicScale < baseScale) {
-          dynamicScale = Math.min(baseScale, +(dynamicScale + 0.08).toFixed(2));
-          changed = { type: 'scale', scale: dynamicScale, fps: Math.round(avgFps), direction: 'up' };
         }
       }
       return changed;

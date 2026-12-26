@@ -50,9 +50,12 @@ export async function loadIrradiance(assetRoot, campus) {
     install(material) {
       if (!material.isMeshStandardMaterial || material.userData.irradiance) return;
       material.userData.irradiance = true;
+      // Cycles baked irradiance is a smooth low-frequency volume field.
+      // Evaluate it per-vertex on distant context & foliage meshes to eliminate 3-9x 3D texture lookups per fragment!
+      const perVertex = Boolean(material.userData.distant || material.userData.category === 'vegetation');
       const base = material.onBeforeCompile.bind(material);
       const key = material.customProgramCacheKey();
-      material.customProgramCacheKey = () => key + '|cycles-irradiance-v2-' + domains.length;
+      material.customProgramCacheKey = () => key + '|cycles-irradiance-v3-' + domains.length + (perVertex ? '-vtx' : '-frag');
       material.onBeforeCompile = (shader, renderer) => {
         base(shader, renderer);
         for (const [i, domain] of domains.entries()) {
@@ -63,19 +66,7 @@ export async function loadIrradiance(assetRoot, campus) {
           shader.uniforms[prefix + 'Max'] = { value: domain.upper };
           shader.uniforms[prefix + 'Levels'] = { value: domain.levels };
         }
-        shader.vertexShader = 'varying vec3 vIrradianceWorld;\n' +
-          shader.vertexShader.replace('#include <project_vertex>', [
-            '#include <project_vertex>',
-            'vec4 lightP=vec4(transformed,1.);',
-            '#ifdef USE_INSTANCING',
-            'lightP=instanceMatrix*lightP;',
-            '#endif',
-            'vec3 lightWorld=(modelMatrix*lightP).xyz;',
-            'vIrradianceWorld=vec3(lightWorld.x,-lightWorld.z,lightWorld.y);',
-          ].join('\n'));
-        shader.fragmentShader = shader.fragmentShader.replace('#include <common>', [
-          '#include <common>',
-          'varying vec3 vIrradianceWorld;',
+        const volumeHelpers = [
           ...domains.flatMap((_, i) => [
             'uniform highp sampler3D irradiance' + i + ';',
             'uniform vec2 irradiance' + i + 'Min, irradiance' + i + 'Max;',
@@ -99,6 +90,62 @@ export async function loadIrradiance(assetRoot, campus) {
           ' vec3 f=smoothstep(vec3(0.),strip,delta);',
           ' return f.x*f.y*f.z;',
           '}',
+        ].join('\n');
+
+        if (perVertex) {
+          shader.vertexShader = 'varying vec4 vIrradiancePacked;\n' + volumeHelpers + '\n' +
+            shader.vertexShader.replace('#include <project_vertex>', [
+              '#include <project_vertex>',
+              'vec4 lightP=vec4(transformed,1.);vec3 lightN=normal;',
+              '#ifdef USE_INSTANCING',
+              'lightP=instanceMatrix*lightP;lightN=mat3(instanceMatrix)*lightN;',
+              '#endif',
+              'vec3 lightWorld=(modelMatrix*lightP).xyz;',
+              'vec3 irrW=vec3(lightWorld.x,-lightWorld.z,lightWorld.y);',
+              'vec3 wnV=normalize(mat3(modelMatrix)*lightN);',
+              'vec3 irrN=normalize(vec3(wnV.x,-wnV.z,wnV.y));',
+              'vec3 irrPt=irrW+irrN*.26;',
+              'vec3 accIrr=vec3(0.);float accW=0.;',
+              ...(wide ? [
+                'float irrWide=edgeWeight(irrW,irradiance2Min,irradiance2Max,irradiance2Levels[0],irradiance2Levels[9],vec3(36.,36.,5.));',
+                'if(irrWide>.001){',
+                ' accIrr=evaluateIrradiance(irradiance2,irrPt,irrN,irradiance2Min,irradiance2Max,irradiance2Grid,irradiance2Levels);',
+                ' accW=irrWide*.92;',
+                '}',
+              ] : []),
+              'float irrOut=edgeWeight(irrW,irradiance0Min,irradiance0Max,irradiance0Levels[0],irradiance0Levels[9],vec3(12.,12.,2.));',
+              'if(irrOut>.001){',
+              ' vec3 localIrr=evaluateIrradiance(irradiance0,irrPt,irrN,irradiance0Min,irradiance0Max,irradiance0Grid,irradiance0Levels);',
+              ' accIrr=mix(accIrr,localIrr,irrOut);',
+              ' accW=max(accW,irrOut*.95);',
+              '}',
+              'vIrradiancePacked=vec4(accIrr,accW);',
+            ].join('\n'));
+          shader.fragmentShader = shader.fragmentShader
+            .replace('#include <common>', '#include <common>\nvarying vec4 vIrradiancePacked;')
+            .replace('#include <lights_fragment_end>', [
+              '#include <lights_fragment_end>',
+              'if(vIrradiancePacked.a > .001){',
+              ' reflectedLight.indirectDiffuse=mix(reflectedLight.indirectDiffuse,material.diffuseColor*vIrradiancePacked.rgb,vIrradiancePacked.a);',
+              '}',
+            ].join('\n'));
+          return;
+        }
+
+        shader.vertexShader = 'varying vec3 vIrradianceWorld;\n' +
+          shader.vertexShader.replace('#include <project_vertex>', [
+            '#include <project_vertex>',
+            'vec4 lightP=vec4(transformed,1.);',
+            '#ifdef USE_INSTANCING',
+            'lightP=instanceMatrix*lightP;',
+            '#endif',
+            'vec3 lightWorld=(modelMatrix*lightP).xyz;',
+            'vIrradianceWorld=vec3(lightWorld.x,-lightWorld.z,lightWorld.y);',
+          ].join('\n'));
+        shader.fragmentShader = shader.fragmentShader.replace('#include <common>', [
+          '#include <common>',
+          'varying vec3 vIrradianceWorld;',
+          volumeHelpers,
         ].join('\n')).replace('#include <lights_fragment_end>', [
           '#include <lights_fragment_end>',
           'vec3 originalNormal=inverseTransformDirection(normal,viewMatrix);',

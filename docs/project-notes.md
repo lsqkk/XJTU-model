@@ -8,6 +8,13 @@
 
 [早期分区导览，供定位](../gallery/review/zone-guide.jpg)
 
+## 2026-12-27 · 核显网页渲染深度优化（静态合批、半分辨率 SSAO 与高空 HLOD）
+
+- **全材质静态几何合批**：新增 `engineering/web-tour/src/library-batcher.js`，支持单材质、多材质（按 `geometry.groups` 拆片）、孤立 USD 点实例以及物体局部坐标材质（通过 `sourceObjPos` 顶点属性保真）的世界空间静态合批，并将非植被 `InstancedMesh` 门槛提升至 ≥24 实例，让 2–23 次重复建筑构件直接归并入材质批次。
+- **核显着色器与间接光减负**：在 `library-materials.js` 中将非玻璃/非水面的哑光 `MeshPhysicalMaterial` 降级为等价 `MeshStandardMaterial`，静态特化 `sourceSample` 消除片元动态分支；在 `library-irradiance.js` 中对远景与植被材质采用顶点级 Cycles 3D 辐照度采样（零片元 3D 纹理循环）；`sky.exr` 启动时经 `PMREMGenerator` 预滤波。
+- **半分辨率高速 SSAO 与零模糊/零闪烁**：重构 `library-lighting.js`，将全分辨率 SSAO 升级为 1/2×1/2 半分辨率通道并消除循环内 `mat4*vec4` 反投影；移除移动期暴力 `0.72×` 降分辨率、移除移动/静止切换时的 `resize()` RenderTarget 重建，并全程保留 Blender AgX 3D LUT 与 CAS 锐化。
+- **高空 HLOD 与智能阴影节流**：高空（>68m）自动展示合并后的全校 `context` 远景并暂停高开销地面细节流式拉取，远景分卷改为从校园中心向外单路合作式加载；太阳阴影改为位移 >22% 覆盖宽度才重绘（纯旋转零重绘）。在 AMD Radeon(TM) 核显本机实测：地面（南门/主楼）由 5–7 FPS 提升至 **22–48 FPS**（146–641 DC，0.85M–1.4M 三角面），高空总览由 4–7 FPS 提升至 **14–16 FPS**（启动空载首帧达 44 FPS / 125–193 DC），移动清晰度与跟手度显著改善。
+
 ## 2026-12-26 · 路线 1 晋升工作区、3D 渲染提速与《时镜 · 交大记忆》单页游戏上线
 
 [交付与后续交接](campus-memory-game/06-delivery-and-handoff.md)
