@@ -38,6 +38,7 @@ export default defineConfig({
       input: {
         index: resolve(import.meta.dirname, 'index.html'),
         library: resolve(import.meta.dirname, 'library.html'),
+        game: resolve(import.meta.dirname, 'game.html'),
       },
     },
   },

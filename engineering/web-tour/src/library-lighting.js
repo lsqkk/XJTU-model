@@ -213,7 +213,8 @@ export function createContactLighting(renderer, camera, samples = 0) {
     },
     render(scene, { fastBypass = false } = {}) {
       const needsPost = hasDisplay || uniforms.aoTaps.value > 0 || useFxaa || uniforms.sharpen.value > 0.005 || uniforms.vignette.value > 0.001;
-      if (fastBypass && !hasDisplay && uniforms.aoTaps.value === 0) {
+      // Motion fast-path: skip offscreen HalfFloat render target & full-screen shader pass while moving on iGPU/low-mid tiers!
+      if (fastBypass) {
         renderer.setRenderTarget(null);
         renderer.render(scene, camera);
         return { ...renderer.info.render };

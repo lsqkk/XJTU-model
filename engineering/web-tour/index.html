@@ -7,10 +7,13 @@
   <title>西安交通大学 · 兴庆校区三维漫游</title>
   <meta name="description" content="西安交通大学兴庆校区实时三维数字孪生漫游：真实 OSM 蓝图加载、MaterialX/AgX 渲染、交互式校园地图与 Blender Cycles 卷帘对照。">
   <link rel="stylesheet" href="./src/library.css">
+  <link rel="stylesheet" href="./src/game/game.css">
 </head>
 <body>
   <main aria-label="兴庆校区三维漫游">
     <div id="viewport"></div>
+    <canvas id="cl-particles" class="cl-particles" aria-hidden="true"></canvas>
+    <div id="chronolens-root" class="cl-root" hidden></div>
 
     <!-- Fullscreen Architectural Blueprint Loading Screen -->
     <div id="loader" aria-live="polite" aria-label="正在加载三维校园">
@@ -61,6 +64,10 @@
       </div>
 
       <div class="action-bar" role="toolbar" aria-label="快捷工具">
+        <button id="btn-enter-chronolens" class="tool-btn accent-soft campus-only" style="display:inline-flex;align-items:center;gap:6px;border-color:rgba(216,164,92,0.55);color:#f6dfc0;background:rgba(216,164,92,0.16);" title="无缝切换至《时镜 · 交大记忆》校园摄影考古游戏（无需重新加载）">
+          <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3.5"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3"/></svg>
+          <span>时镜 · 记忆模式</span>
+        </button>
         <button id="review" class="tool-btn accent-soft" hidden title="与 Blender Cycles 同机位对比 (C)">对照</button>
         <button id="btn-hub-map" class="tool-btn campus-only" title="打开交互式校园地图 (M)">地图</button>
         <button id="btn-settings" class="tool-btn settings-trigger" title="画面与性能设置 (O)">
@@ -427,5 +434,6 @@
     </dialog>
   </main>
   <script type="module" src="./src/library.js"></script>
+  <script type="module" src="./src/game/main.js"></script>
 </body>
 </html>

@@ -16,6 +16,7 @@ export const SHARED_SURFACE_UNIFORMS = {
   uLeafBacklight: { value: 1.0 },
   uWaterRipple: { value: 0.85 },
   uBumpScale: { value: 1.0 },
+  uCamAltitude: { value: 15.0 },
 };
 
 const WATER_NAME_RE = /(water|pool|pond|lake|fountain|水面|池水|湖水|喷泉|海棠池|兴庆湖)/i;
@@ -30,12 +31,13 @@ export function classifyMaterial(sourceName = '', materialName = '', params = {}
   return 'architecture';
 }
 
-export function setGlobalSurfaceParams({ wind, alphaBoost, leafBacklight, waterRipple, bumpScale }) {
+export function setGlobalSurfaceParams({ wind, alphaBoost, leafBacklight, waterRipple, bumpScale, camAltitude }) {
   if (wind !== undefined) SHARED_SURFACE_UNIFORMS.uWind.value = wind;
   if (alphaBoost !== undefined) SHARED_SURFACE_UNIFORMS.uAlphaBoost.value = alphaBoost;
   if (leafBacklight !== undefined) SHARED_SURFACE_UNIFORMS.uLeafBacklight.value = leafBacklight ? 1.0 : 0.0;
   if (waterRipple !== undefined) SHARED_SURFACE_UNIFORMS.uWaterRipple.value = waterRipple;
   if (bumpScale !== undefined) SHARED_SURFACE_UNIFORMS.uBumpScale.value = bumpScale;
+  if (camAltitude !== undefined) SHARED_SURFACE_UNIFORMS.uCamAltitude.value = camAltitude;
 }
 const noiseSamples = new Uint8Array(128 ** 3);
 let seed = 914617;
@@ -312,6 +314,7 @@ function installPreviewChannels(material, options) {
     shader.uniforms.uLeafBacklight = SHARED_SURFACE_UNIFORMS.uLeafBacklight;
     shader.uniforms.uWaterRipple = SHARED_SURFACE_UNIFORMS.uWaterRipple;
     shader.uniforms.uBumpScale = SHARED_SURFACE_UNIFORMS.uBumpScale;
+    shader.uniforms.uCamAltitude = SHARED_SURFACE_UNIFORMS.uCamAltitude;
     const bindProjection = (name, config) => {
       const { u, v, z, w, box, photo, world } = config || identityProjection;
       shader.uniforms[name + 'U'] = { value: new Vector4(...u) };
@@ -325,7 +328,7 @@ function installPreviewChannels(material, options) {
     shader.uniforms.sourceGain = { value: new Vector3(...values.gain) };
     const uniforms = [
       bindProjection('sourceBase', base),
-      'uniform float uSurfaceTime,uSurfaceWind,uAlphaBoost,uLeafBacklight,uWaterRipple,uBumpScale;',
+      'uniform float uSurfaceTime,uSurfaceWind,uAlphaBoost,uLeafBacklight,uWaterRipple,uBumpScale,uCamAltitude;',
     ];
     if (roughness) {
       uniforms.push(bindProjection('sourceRough', roughness.projection), 'uniform sampler2D sourceRoughnessMap;');
@@ -405,21 +408,30 @@ function installPreviewChannels(material, options) {
     ].join('\n'));
     if (foliage || alphaMask) {
       shader.fragmentShader = shader.fragmentShader.replace('#include <alphatest_fragment>', [
+        'float fDist = length(vViewPosition);',
         'float mipSpread = max(length(dFdx(sourceUv)), length(dFdy(sourceUv)));',
-        // Gentle mip coverage lift prevents crowns vanishing at distance without turning leaves into harsh confetti noise.
-        'float covBoost = uAlphaBoost * clamp(mipSpread * ' + (distant ? '9.' : '6.') + ', 0., ' + (distant ? '0.62' : '0.42') + ');',
+        // Distance & altitude adaptive alpha coverage: crisp edges up close, fuller crowns from afar/aerial.
+        'float distFactor = smoothstep(14., 95., fDist);',
+        'float altFactor = smoothstep(16., 65., uCamAltitude);',
+        'float covBoost = uAlphaBoost * mix(0.18, ' + (distant ? '0.68' : '0.48') + ', max(distFactor, altFactor)) * clamp(mipSpread * 7.5, 0., 1.);',
         'diffuseColor.a = clamp(diffuseColor.a * (1. + covBoost), 0., 1.);',
+        // Smooth anti-aliased edge tightening up close to eliminate black stippled cutout fringes.
+        'if(fDist < 36.){ float fw = max(fwidth(diffuseColor.a), 0.001); diffuseColor.a = clamp((diffuseColor.a - 0.44) / max(fw * 1.15, 0.08) + 0.5, 0., 1.); }',
         '#include <alphatest_fragment>',
       ].join('\n'));
     }
     if (foliage) shader.fragmentShader = shader.fragmentShader.replace('#include <lights_fragment_end>', [
       '#include <lights_fragment_end>',
-      'reflectedLight.indirectDiffuse *= mix(0.76, 1.0, clamp((sourceNormal.z + 0.35) * 0.72, 0., 1.));',
+      // Soft canopy dome-normal & organic sunlit foliage tint: removes harsh flat-triangle paper look up close!
+      'float crownShade = clamp((sourceNormal.z + 0.55) * 0.65, 0.28, 1.0);',
+      'float leafVar = fract(sin(dot(floor(sourceWorld.xy * 1.4), vec2(12.9898, 78.233))) * 43758.5453);',
+      'vec3 canopyTint = mix(vec3(0.86, 0.94, 0.80), vec3(1.08, 1.05, 0.88), leafVar * 0.55 + crownShade * 0.45);',
+      'reflectedLight.indirectDiffuse *= canopyTint * mix(0.72, 1.06, crownShade);',
+      'reflectedLight.directDiffuse *= mix(vec3(0.88, 0.94, 0.84), vec3(1.06, 1.04, 0.90), crownShade);',
       '#if NUM_DIR_LIGHTS > 0',
       'if(uLeafBacklight > 0.01){',
-      ' float backLight=max(0.,-dot(normal,directionalLights[0].direction));',
-      // Skip expensive secondary shadowmap sampling on foliage backlight for distant/low-tier performance.
-      ' reflectedLight.directDiffuse+=material.diffuseColor*directionalLights[0].color*backLight*.13*uLeafBacklight;',
+      ' float backLight = pow(max(0., -dot(normal, directionalLights[0].direction)) * 0.6 + 0.4 * crownShade, 1.4);',
+      ' reflectedLight.directDiffuse += material.diffuseColor * directionalLights[0].color * vec3(1.08, 1.12, 0.78) * backLight * 0.22 * uLeafBacklight;',
       '}',
       '#endif',
     ].join('\n'));

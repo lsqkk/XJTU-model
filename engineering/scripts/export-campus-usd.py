@@ -171,18 +171,20 @@ def vegetation_lod(source, budget, scene, foliage):
         p, f, r = [], [], []
         copy_faces(p, f, r, source, shell_indices)
         temp = finish_faces(bpy.data.meshes.new("Woody surfaces"), source.materials, p, f, r, uv_name)
-        bark = simplify(temp, max(160, round(budget * .29)), scene)
+        # Keep higher bark fidelity so branches never collapse into giant hanging origami triangles.
+        bark = simplify(temp, max(480, round(budget * .42)), scene)
     p, f, r = [], [], []
     if bark:
         copy_faces(p, f, r, bark, range(len(bark.polygons)))
-    leaf_budget = max(32, round(budget * .75))
+    leaf_budget = max(48, round(budget * .72))
     for slot in sorted(foliage):
         candidates = np.flatnonzero(indices == slot)
         if not len(candidates):
             continue
-        count = min(len(candidates), max(8, round(leaf_budget * len(candidates) / np.count_nonzero(~shell))))
+        count = min(len(candidates), max(12, round(leaf_budget * len(candidates) / np.count_nonzero(~shell))))
         selection = ((np.arange(count) + .5) * len(candidates) / count).astype(np.int32)
-        expansion = min(4.8, math.sqrt(len(candidates) / count) * 1.2)
+        # Cap leaf expansion to 1.85x (was 4.8x) to prevent giant flat floating leaf cards up close.
+        expansion = min(1.85, math.sqrt(len(candidates) / count) * 1.05)
         copy_faces(p, f, r, source, candidates[selection], expansion)
     return finish_faces(bpy.data.meshes.new(source.name + " canopy LOD"), source.materials, p, f, r, uv_name)
 

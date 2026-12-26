@@ -8,6 +8,30 @@
 
 [早期分区导览，供定位](../gallery/review/zone-guide.jpg)
 
+## 2026-12-26 · 路线 1 晋升工作区、3D 渲染提速与《时镜 · 交大记忆》单页游戏上线
+
+[交付与后续交接](campus-memory-game/06-delivery-and-handoff.md)
+
+- **模型晋升与重导出**：将 `archive/historical-projects/route-one-main-buildings-review/` 的 22 个分区、共享库及总装正式晋升至 `engineering/campus-workspace/`（原工作区完整备份至 `archive/historical-projects/campus-workspace-before-route-one-promotion/`），修复 `xueyuan-east-road.blend` 相对库路径并重开核验通过（25,567 对象、0 缺失贴图）。基于新总装导出 OpenUSD / MaterialX 全校网页资产 `campus-a2b42205f8b78059`（274 分卷，去重 345 张贴图立省 148.51 MB）并打包 `.cache/web-tour/campus-web-pages.zip`。
+- **画质与流畅度专项优化**：新增 3D 视锥剔除（覆盖远景分卷、细节分卷及 <4.2m 小物件）、静态世界矩阵冻结、中低配/核显移动直出快路径（跳过移动期 HalfFloat 离屏后处理）、弹窗全暂停与静止降频；定位并修复树木低空折纸大三角问题（运行时剔除退化树枝三角 + 高度/距离自适应球面树冠着色与平滑镂空，并同步修复 `export-campus-usd.py` 树干/叶片保留策略）。
+- **《时镜 · 交大记忆》单页游戏升级**：与兴庆漫游整合为单一 `index.html` 零重载 SPA；支持鼠标锁定下左键/`Enter`/`Space` 拍照、滚轮变焦、`[`/`]` 调旧影透明度、右键/`Tab` 切鼠标；完整接入 7 章 24 主线（A/B/C/CREATE）、顶部方位罗盘、今昔卷帘对照、8 条支线、9 处补给点、唐/明考古地层时空地图、记忆馆、百卅寻踪、今日画面及 1080×1350/1920 明信片暗房，并压缩打包 45 张校史与校园图（90 张 WebP，6.63 MB）至 `engineering/web-tour/public/game/`。
+
+## 2026-12-26 · 路线 1 真实性修订报告
+
+[报告与工程入口](route-one-realism-report.md)。在独立复核工程中完成主 A 东侧连桥接门、仲英穿院通道和对景、主 E 门厅及沿线材质调整。按本轮最后要求停止出图和验收。此前渲染和核验属于修订过程中的版本。
+
+## 2026-12-26 · 路线 1 主楼东侧与桥下复核
+
+从暂停整套快照续作，复核工程位于 `archive/historical-projects/route-one-main-buildings-review/`。学苑东道、主 A 下沉庭院与蓝栏连桥、主 E 北接驳的报告厅门厅各有独立分区。用 0126 原片确认学苑东道红色竖牌与康桥苑西立面的朝向。路面修补、墙脚溅水、檐下雨迹、台阶和门把磨损按实拍位置处理。主 A 东侧按视频重做转角以及连桥尽端的玻璃门，补了仲英两条穿院通道、各内院立面、东 21 值班处、出门对景及西侧宿舍。空间尺寸、部分宿舍背面及报告厅门后区域仍有待核项。见[分区和复核记录](route-one-main-buildings-review.md)与[本地实拍对照](../gallery/review/route-one-main-buildings/index.html)。
+
+## 2026-12-26 · 路线 1 暂停，未验收
+
+见 [路线 1 交接](route-one-handoff.md)。当前进度保存在 archive/historical-projects/route-one-paused/，未覆盖日常分区和发布版。第一批 29 个机位供本地复核。下轮先核学苑东道、主 A 下沉空间与连桥、主 E 报告厅及沿线宿舍。最新分区、脚本和复核图存在版本差异，详见交接。
+
+## 2026-12-25 · 实拍前两条路线（暂停并交接）
+
+已按用户要求暂停建模并整理交接文档：[routes-12-handoff.md](routes-12-handoff.md)。已备份 5 个相关分区文件至 `archive/historical-projects/campus-workspace-before-routes12/`，生成 11 张贴图至 `engineering/references/route12-signs/`，并在 `perimeter-vegetation.blend` 隐藏 108 个路线内重叠低模 `乔木`。`campus-core.blend` 中的 Pass 1 草稿集合尚未链接进 `campus-assembly.blend`，故上轮 `diag1` 渲染仍为修改前原状。
+
 ## 兴庆校区与钱学森图书馆 MaterialX 网页漫游
 
 本地试玩从总装第 1 帧导出图书馆和全校（当前 `campus-7d220d92d0d6feb2`，259 个 USD 分卷，161 个细节区块与远景覆盖）。本轮修复了鸟瞰远景建筑塌陷破面（改用共面 `DISSOLVE` 并保留 ≤ 4,500 面建筑墙角与屋脊），升级双尺度 AO、太阳/天光重平衡与水体/玻璃/植被着色器，增加植被独立降密/阴影解耦与五档自适应画质预设（自动/流畅/均衡/高清/极高），并将加载体验升级为基于真实 `area.osm` 的蓝图扫描动画 + 全屏统一指令中心（`Esc` 呼出，`Q`/`E` 切换地图/导览/设置/快捷键）+ 雷达小地图 + Cycles 卷帘对比 + 柔和微音效。已校验 `index.html` 与 `library.html` 生产构建，并打包 `.cache/web-tour/web-tour-media.zip`（174.67 MB）用于 GitHub Release 与 Pages 部署。

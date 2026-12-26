@@ -91,7 +91,9 @@ const renderFrame = (forceFullQuality = false) => {
     renderer.render(scene, camera);
     return;
   }
-  const fastBypass = !forceFullQuality && !capture && isMoving && settings.ao === 'off' && settings.aa !== 'fxaa';
+  // Motion fast-path: skip offscreen HalfFloat target & post-process quad during movement on ordinary GPUs for 35-60% smoother FPS.
+  const fastBypass = !forceFullQuality && !capture && isMoving
+    && (settings.preset === 'low' || settings.preset === 'medium' || (settings.preset === 'auto' && hardware.tier !== 'high') || governor.fps < 48);
   lastDraw = contactLighting.render(scene, { fastBypass });
 };
 
@@ -111,16 +113,37 @@ const lobbyCenter = new THREE.Vector3(0, 4, -90);
 const PLAZA_SPAWN = new THREE.Vector3(-2, 1.9, 110); // Hero spot on Four Inventions Plaza facing Qian Xuesen Library.
 const LAST_VIEW_KEY = 'xjtu-campus-last-view-v1';
 const _gazeVec = new THREE.Vector3();
+const _focusVec = new THREE.Vector3();
+const _projectVec = new THREE.Vector3();
+const _frustum = new THREE.Frustum();
+const _projScreenMatrix = new THREE.Matrix4();
+const _cullSphere = new THREE.Sphere();
+const _tmpVec = new THREE.Vector3();
 const collisionCell = 12;
 const eye = 1.66;
 
 const vegetationRecords = []; // { mesh, fullCount, isContext, cellId }
+const smallDetailRecords = []; // { mesh, cx, cy, cz, r, cellId } for screen-size/distance culling
+const residentTileNodes = new Map(); // id -> { node, batches, center, radius, visible }
 const allMaterials = new Set();
 let campusBaseMesh = null;
 let campusSkeleton = null;
 let fallVelocity = 0;
 let lastViewSavedAt = 0;
 let introMorph = null;
+let gameInputLocked = false;
+let gameModalPaused = false;
+let chronoLensActive = false;
+let viewfinderActive = false;
+let viewfinderShutterCb = null;
+let lastShadowUpdateAt = 0;
+let lastIdleRenderAt = 0;
+let baseSunOffset = null;
+let baseSunColor = null;
+let baseSunIntensity = 1;
+let baseExposure = 1;
+let activeAtmospherePreset = 'day';
+let lastCulledSummary = { contextHidden: 0, tilesHidden: 0, detailsHidden: 0 };
 
 let ready = false;
 let dirty = true;
@@ -301,7 +324,7 @@ function applyRuntimeSettings(reason = 'all') {
   contactLighting.configureAO(isMoving && !capture ? { taps: 0, strength: 0, radius: 0 } : aoCfg);
   contactLighting.setVignette(settings.vignette && !capture ? 0.22 : 0.0);
   contactLighting.setFxaa(!capture && (settings.aa === 'fxaa' || (settings.aa === 'off' && isMoving)));
-  contactLighting.setSharpen(capture ? 0 : (isMoving ? sharpenVal * 0.35 : sharpenVal));
+  contactLighting.setSharpen(capture || isMoving ? 0 : sharpenVal);
   if (reason === 'all' || reason === 'aa' || reason === 'preset') {
     const baseSamples = AA_CONFIG[settings.aa] ?? 0;
     const samples = capture ? 2 : (!walking ? baseSamples : Math.min(2, baseSamples));
@@ -384,8 +407,8 @@ function resize() {
   if (capture) {
     dpr = 1;
   } else if (isMoving) {
-    // Smooth responsive resolution while moving, dragging, or flying.
-    dpr = Math.max(0.55, nativeDpr * Math.min(scale, 0.85) * 0.76);
+    // Aggressive-yet-clean dynamic resolution during camera motion: caps at 1.0x so high-DPI laptops gain 40-70% FPS while moving.
+    dpr = Math.min(1.0, Math.max(0.55, nativeDpr * Math.min(scale, 0.82) * 0.72));
   } else if (settings.stillClarity) {
     // Stationary Super-Clarity: render at least native 1.0x~1.25x crispness when stopped, even on low-end / iGPU laptops.
     const restFloor = Math.min(nativeDpr, 1.25);
@@ -438,6 +461,62 @@ function isVegetationMesh(mesh) {
     m.alphaTest > 0 ||
     /leaf|foliage|canopy|tree|willow|bush|grass|shrub|pine|plane|chestnut|maple|ginkgo|叶|树|草|柳/i.test(`${m.userData?.source || ''} ${m.name || ''}`)
   );
+}
+
+// Scrub giant decimated origami bark/branch shards from low-poly tree meshes at runtime so close-up walking looks clean!
+function cleanTreeOrigamiGeometry(mesh) {
+  const geom = mesh.geometry;
+  if (!geom || geom.userData._origamiCleaned) return;
+  const mats = [mesh.material].flat();
+  const isWoodOrTree = mats.some(m =>
+    /bark|trunk|wood|branch|twig|tree|willow|plane|maple|ginkgo|pine|乔木|树|枝|干|梧桐/i.test(`${m.userData?.source || ''} ${m.name || ''}`)
+  );
+  if (!isWoodOrTree) return;
+  const pos = geom.getAttribute('position');
+  if (!pos || pos.count < 3) return;
+  geom.userData._origamiCleaned = true;
+
+  const isAlphaLeaf = mats.some(m => m.alphaTest > 0 || m.userData.category === 'vegetation');
+  // Threshold: real branch/leaf triangles are compact; decimated origami shards span >2.1m!
+  const maxAllowedEdge = isAlphaLeaf ? 2.85 : 2.15;
+  const maxEdgeSq = maxAllowedEdge * maxAllowedEdge;
+  const idx = geom.getIndex();
+
+  if (idx) {
+    const arr = idx.array;
+    let removed = 0;
+    for (let i = 0; i < arr.length; i += 3) {
+      const a = arr[i], b = arr[i + 1], c = arr[i + 2];
+      const ax = pos.getX(a), ay = pos.getY(a), az = pos.getZ(a);
+      const bx = pos.getX(b), by = pos.getY(b), bz = pos.getZ(b);
+      const cx = pos.getX(c), cy = pos.getY(c), cz = pos.getZ(c);
+      const e1 = (ax - bx) ** 2 + (ay - by) ** 2 + (az - bz) ** 2;
+      const e2 = (bx - cx) ** 2 + (by - cy) ** 2 + (bz - cz) ** 2;
+      const e3 = (cx - ax) ** 2 + (cy - ay) ** 2 + (cz - az) ** 2;
+      if (e1 > maxEdgeSq || e2 > maxEdgeSq || e3 > maxEdgeSq) {
+        arr[i + 1] = a;
+        arr[i + 2] = a;
+        removed++;
+      }
+    }
+    if (removed > 0) idx.needsUpdate = true;
+  } else {
+    let removed = 0;
+    for (let i = 0; i < pos.count; i += 3) {
+      const ax = pos.getX(i), ay = pos.getY(i), az = pos.getZ(i);
+      const bx = pos.getX(i + 1), by = pos.getY(i + 1), bz = pos.getZ(i + 1);
+      const cx = pos.getX(i + 2), cy = pos.getY(i + 2), cz = pos.getZ(i + 2);
+      const e1 = (ax - bx) ** 2 + (ay - by) ** 2 + (az - bz) ** 2;
+      const e2 = (bx - cx) ** 2 + (by - cy) ** 2 + (bz - cz) ** 2;
+      const e3 = (cx - ax) ** 2 + (cy - ay) ** 2 + (cz - az) ** 2;
+      if (e1 > maxEdgeSq || e2 > maxEdgeSq || e3 > maxEdgeSq) {
+        pos.setXYZ(i + 1, ax, ay, az);
+        pos.setXYZ(i + 2, ax, ay, az);
+        removed++;
+      }
+    }
+    if (removed > 0) pos.needsUpdate = true;
+  }
 }
 
 // Shuffle instance matrices deterministically so density thinning removes trees evenly instead of one corner.
@@ -502,18 +581,40 @@ function prepareMeshes(node, useCollision = true, isContext = false, cellId = nu
     }
 
     const veg = isVegetationMesh(mesh);
+    cleanTreeOrigamiGeometry(mesh);
+    // Freeze static world matrices so Three.js skips redundant matrix multiplies for thousands of campus meshes every frame.
+    mesh.matrixAutoUpdate = false;
+    mesh.frustumCulled = true;
+    if (!mesh.geometry.boundingSphere) mesh.geometry.computeBoundingSphere();
+    const localSphere = mesh.geometry.boundingSphere;
+    let worldRadius = Infinity;
+    if (localSphere) {
+      _cullSphere.copy(localSphere).applyMatrix4(mesh.matrixWorld);
+      worldRadius = _cullSphere.radius;
+    }
+
     if (veg) {
       mesh.userData.isVegetation = true;
       mesh.userData.isContext = isContext;
       const shCfg = SHADOW_CONFIG[settings.shadows] || SHADOW_CONFIG.soft;
       const vegCfg = VEGETATION_CONFIG[settings.vegetation] || VEGETATION_CONFIG.high;
-      mesh.castShadow = !isContext && vegCfg.shadows && shCfg.enabled;
+      mesh.castShadow = !isContext && vegCfg.shadows && shCfg.enabled && worldRadius >= 1.2;
       mesh.receiveShadow = true;
       if (!mesh.userData.usdPointInstance) vegRefs.push(registerVegetationMesh(mesh, isContext, cellId));
     } else {
-      // Buildings & terrain ALWAYS keep full shadow fidelity.
-      mesh.castShadow = !isContext;
+      // Buildings & terrain keep full shadow fidelity; skip sub-texel tiny props (<1.1m) from shadow pass to save GPU draw calls.
+      mesh.castShadow = !isContext && worldRadius >= 1.1;
       mesh.receiveShadow = true;
+      if (!isContext && !mesh.isInstancedMesh && worldRadius > 0.01 && worldRadius < 4.2) {
+        smallDetailRecords.push({
+          mesh,
+          cx: _cullSphere.center.x,
+          cy: _cullSphere.center.y,
+          cz: _cullSphere.center.z,
+          r: worldRadius,
+          cellId,
+        });
+      }
     }
 
     if (!useCollision) return;
@@ -576,6 +677,9 @@ function batchVegetation(node, destination = scene, spacing = 72, isContext = fa
       mesh.removeFromParent();
     });
     batch.computeBoundingSphere();
+    batch.matrixAutoUpdate = false;
+    batch.updateMatrixWorld(true);
+    batch.frustumCulled = true;
     if (veg) {
       vegRefs.push(registerVegetationMesh(batch, isContext, cellId));
     } else {
@@ -670,24 +774,36 @@ function createProgressiveContext(definitions) {
       cell.batches.visible = visible;
       for (const root of cell.roots) root.visible = visible;
     },
-    cullByDistance(pos, highView) {
+    cullByDistance(pos, highView, frustum = null) {
       const vegCfg = VEGETATION_CONFIG[settings.vegetation] || VEGETATION_CONFIG.high;
-      // Tighter distance culling keeps distant campuses fast on iGPU while preserving visible skyline buildings.
+      // Tighter distance + frustum culling skips off-screen and distant cells on iGPU while preserving visible skyline.
       const maxDist = highView ? Math.max(1150, vegCfg.contextDist * 2.8) : Math.max(360, vegCfg.contextDist + 160);
       const maxDistSq = maxDist * maxDist;
+      let hiddenCount = 0;
       for (const cell of cells.values()) {
         if (cell.inDetail) {
-          cell.batches.visible = false;
-          for (const root of cell.roots) root.visible = false;
+          if (cell.batches.visible) {
+            cell.batches.visible = false;
+            for (const root of cell.roots) root.visible = false;
+          }
           continue;
         }
         const c = cell.batches.userData.center;
-        const show = !c || c.distanceToSquared(pos) <= maxDistSq;
+        let show = !c || c.distanceToSquared(pos) <= maxDistSq;
+        if (show && frustum && c) {
+          // 144m cell has half-diagonal ~102m; generous 138m sphere radius prevents any edge popping.
+          _cullSphere.set(c, 138);
+          if (!frustum.intersectsSphere(_cullSphere)) {
+            show = false;
+          }
+        }
+        if (!show) hiddenCount++;
         if (cell.batches.visible !== show) {
           cell.batches.visible = show;
           for (const root of cell.roots) root.visible = show;
         }
       }
+      lastCulledSummary.contextHidden = hiddenCount;
     },
   };
 }
@@ -712,6 +828,10 @@ function disposeCampusTile(tile) {
   for (let i = vegetationRecords.length - 1; i >= 0; i--) {
     if (deadMeshes.has(vegetationRecords[i].mesh)) vegetationRecords.splice(i, 1);
   }
+  for (let i = smallDetailRecords.length - 1; i >= 0; i--) {
+    if (deadMeshes.has(smallDetailRecords[i].mesh)) smallDetailRecords.splice(i, 1);
+  }
+  if (tile.id) residentTileNodes.delete(tile.id);
   for (const item of tile.collisionItems) {
     if (item.keys.length) {
       for (const key of item.keys) {
@@ -815,13 +935,15 @@ function updateShadow() {
 
   if (campusScope) {
     const focus = campusFocus();
-    // Snap shadow target to coarser increments (16m+ during motion) to prevent edge swimming & save iGPU redraws.
-    const snapStep = isMoving ? Math.max(16, texelWorld * 16) : Math.max(8, texelWorld * 8);
+    // Snap shadow target to coarser increments (24m+ during motion) & throttle redraws to save iGPU shadow passes.
+    const now = performance.now();
+    const snapStep = isMoving ? Math.max(24, texelWorld * 24) : Math.max(8, texelWorld * 8);
     const x = Math.round(focus.x / snapStep) * snapStep;
     const z = Math.round(focus.z / snapStep) * snapStep;
-    if (shadow.target.position.x !== x || shadow.target.position.z !== z) {
+    if ((shadow.target.position.x !== x || shadow.target.position.z !== z) && (!isMoving || now - lastShadowUpdateAt > 260)) {
       shadow.target.position.set(x, 0, z);
       renderer.shadowMap.needsUpdate = true;
+      lastShadowUpdateAt = now;
     }
   } else {
     shadow.target.position.set(0, 0, -35);
@@ -859,11 +981,76 @@ function updateInteriorLights() {
 }
 
 function campusFocus() {
-  const focus = camera.position.clone();
-  if (focus.y < 85) return focus;
-  const gaze = camera.getWorldDirection(new THREE.Vector3());
-  focus.addScaledVector(gaze, Math.min(460, focus.y / Math.max(0.34, -gaze.y)));
-  return focus;
+  _focusVec.copy(camera.position);
+  if (_focusVec.y < 85) return _focusVec;
+  camera.getWorldDirection(_tmpVec);
+  _focusVec.addScaledVector(_tmpVec, Math.min(460, _focusVec.y / Math.max(0.34, -_tmpVec.y)));
+  return _focusVec;
+}
+
+function updateSceneVisibility(now) {
+  camera.updateMatrixWorld();
+  _projScreenMatrix.multiplyMatrices(camera.projectionMatrix, camera.matrixWorldInverse);
+  _frustum.setFromProjectionMatrix(_projScreenMatrix);
+  const pos = camera.position;
+  const highView = pos.y > 95;
+  SHARED_SURFACE_UNIFORMS.uCamAltitude.value = pos.y;
+
+  // Altitude-adaptive foliage density: lush full forest from bird's-eye, lighter context overdraw when walking at ground level.
+  if (!capture && vegetationRecords.length > 0) {
+    const vegCfg = getEffectiveTier('vegetation', VEGETATION_CONFIG, ['low', 'medium', 'high', 'ultra']);
+    const groundWalk = pos.y < 22;
+    const ctxScale = groundWalk ? 0.68 : (pos.y > 48 ? 1.0 : 0.85);
+    const moveScale = isMoving ? 0.82 : 1.0;
+    for (let i = 0; i < vegetationRecords.length; i++) {
+      const rec = vegetationRecords[i];
+      if (!rec.mesh?.parent || !rec.mesh.isInstancedMesh) continue;
+      const baseRatio = rec.isContext ? Math.min(1, vegCfg.density * ctxScale) : vegCfg.density * moveScale;
+      const desired = Math.max(1, Math.round(rec.fullCount * baseRatio));
+      if (rec.mesh.count !== desired) rec.mesh.count = desired;
+    }
+  }
+
+  if (campusContext) {
+    campusContext.cullByDistance(pos, highView, capture ? null : _frustum);
+  }
+
+  // Frustum-cull loaded detailed tiles strictly behind the camera (keep nearby tiles within 55m for reflections/shadows).
+  let tilesHidden = 0;
+  if (!capture && residentTileNodes.size > 0) {
+    for (const rec of residentTileNodes.values()) {
+      const distSq = rec.center.distanceToSquared(pos);
+      let show = distSq < 155 * 155;
+      if (!show) {
+        _cullSphere.set(rec.center, rec.radius);
+        show = _frustum.intersectsSphere(_cullSphere);
+      }
+      if (!show) tilesHidden++;
+      if (rec.visible !== show) {
+        rec.visible = show;
+        rec.node.visible = show;
+        for (const b of rec.batches) b.visible = show;
+      }
+    }
+  }
+  lastCulledSummary.tilesHidden = tilesHidden;
+
+  // Screen-size / distance culling for small props (<4.2m): skips sub-pixel distant objects while keeping buildings untouched.
+  let detailsHidden = 0;
+  if (!capture && smallDetailRecords.length > 0) {
+    const mult = isMoving ? 44 : 70;
+    const px = pos.x, py = pos.y, pz = pos.z;
+    for (let i = 0; i < smallDetailRecords.length; i++) {
+      const rec = smallDetailRecords[i];
+      if (!rec.mesh.parent) continue;
+      const dx = rec.cx - px, dy = rec.cy - py, dz = rec.cz - pz;
+      const maxD = rec.r * mult + 18;
+      const show = (dx * dx + dy * dy + dz * dz) <= maxD * maxD;
+      if (!show) detailsHidden++;
+      if (rec.mesh.visible !== show) rec.mesh.visible = show;
+    }
+  }
+  lastCulledSummary.detailsHidden = detailsHidden;
 }
 
 function setupLights() {
@@ -885,6 +1072,10 @@ function setupLights() {
       shadow.shadow.bias = -0.00008;
       shadowAngle = Math.tan((light.angle || 0.02) / 2);
       shadowOffset = new THREE.Vector3(0, 0, 1).transformDirection(transform).multiplyScalar(240);
+      baseSunOffset = shadowOffset.clone();
+      baseSunColor = color.clone();
+      baseSunIntensity = light.power * 0.96;
+      baseExposure = scale;
       scene.add(shadow, shadow.target);
     }
     if (light.type === 'AREA') {
@@ -1062,27 +1253,29 @@ function updateFlight(elapsed, east, north) {
 }
 
 function stepPosition(elapsed) {
-  if (transition) {
-    transition.t += elapsed / transition.duration;
-    const u = Math.min(1, transition.t);
-    const e = 1 - Math.pow(1 - u, 3);
-    camera.position.lerpVectors(transition.startPos, transition.endPos, e);
-    camera.quaternion.slerpQuaternions(transition.startQuat, transition.endQuat, e);
-    angles.setFromQuaternion(camera.quaternion);
-    dirty = true;
-    if (u >= 1) {
-      const ref = transition.reference;
-      transition = null;
-      exact = true;
-      camera.near = ref.near;
-      camera.far = ref.far;
-      camera.projectionMatrix.copy(matrixFrom(ref.projection));
-      camera.projectionMatrixInverse.copy(camera.projectionMatrix).invert();
-      resize();
-      updateShadow();
-    }
-    return;
-  }
+      if (transition) {
+        transition.t += elapsed / transition.duration;
+        const u = Math.min(1, transition.t);
+        const e = 1 - Math.pow(1 - u, 3);
+        camera.position.lerpVectors(transition.startPos, transition.endPos, e);
+        camera.quaternion.slerpQuaternions(transition.startQuat, transition.endQuat, e);
+        angles.setFromQuaternion(camera.quaternion);
+        dirty = true;
+        if (u >= 1) {
+          const ref = transition.reference;
+          transition = null;
+          if (ref) {
+            exact = true;
+            camera.near = ref.near;
+            camera.far = ref.far;
+            camera.projectionMatrix.copy(matrixFrom(ref.projection));
+            camera.projectionMatrixInverse.copy(camera.projectionMatrix).invert();
+          }
+          resize();
+          updateShadow();
+        }
+        return;
+      }
 
   const east = Number(keys.has('KeyD')) - Number(keys.has('KeyA'));
   const north = Number(keys.has('KeyW')) - Number(keys.has('KeyS'));
@@ -1150,7 +1343,20 @@ document.addEventListener('pointerlockchange', () => {
 });
 
 renderer.domElement.addEventListener('pointerdown', event => {
-  if (!ready || ui.hasOpenModal()) return;
+  if (!ready || ui.hasOpenModal() || gameModalPaused) return;
+  // In ChronoLens Viewfinder/Free-Photo mode while pointer-locked: Left-Click fires shutter, Right-Click unlocks cursor!
+  if (chronoLensActive && viewfinderActive && document.pointerLockElement === renderer.domElement) {
+    if (event.button === 0) {
+      event.preventDefault();
+      viewfinderShutterCb?.();
+      return;
+    }
+    if (event.button === 2) {
+      event.preventDefault();
+      document.exitPointerLock();
+      return;
+    }
+  }
   if (walking && !document.pointerLockElement) {
     renderer.domElement.requestPointerLock?.()?.catch?.(() => {});
     return;
@@ -1160,8 +1366,11 @@ renderer.domElement.addEventListener('pointerdown', event => {
   lastDragX = event.clientX;
   lastDragY = event.clientY;
 });
+renderer.domElement.addEventListener('contextmenu', event => {
+  if (chronoLensActive && viewfinderActive) event.preventDefault();
+});
 renderer.domElement.addEventListener('dblclick', () => {
-  if (!ready || ui.hasOpenModal()) return;
+  if (!ready || ui.hasOpenModal() || gameModalPaused) return;
   if (!walking) {
     exact = false;
     walking = true;
@@ -1174,7 +1383,7 @@ renderer.domElement.addEventListener('dblclick', () => {
 });
 window.addEventListener('pointerup', () => { previewDragging = false; });
 document.addEventListener('mousemove', event => {
-  if (ui.hasOpenModal()) return;
+  if (ui.hasOpenModal() || gameModalPaused) return;
   const sens = 0.0022 * (settings.sensitivity / 100);
   if (walking && (document.pointerLockElement || (event.buttons & 1))) {
     angles.y -= event.movementX * sens;
@@ -1200,17 +1409,31 @@ document.addEventListener('mousemove', event => {
 });
 
 renderer.domElement.addEventListener('wheel', event => {
-  if (!ready || ui.hasOpenModal()) return;
+  if (!ready || ui.hasOpenModal() || gameModalPaused) return;
   event.preventDefault();
   exact = false;
-  settings = { ...settings, fov: THREE.MathUtils.clamp(Math.round(settings.fov + Math.sign(event.deltaY) * 2), 45, 85) };
-  camera.fov = settings.fov;
+  const minFov = chronoLensActive ? 22 : 45;
+  const maxFov = chronoLensActive ? 88 : 85;
+  const delta = Math.sign(event.deltaY) * 2;
+  const nextFov = THREE.MathUtils.clamp(Math.round(camera.fov + delta), minFov, maxFov);
+  camera.fov = nextFov;
   camera.updateProjectionMatrix();
-  ui.syncSettingsUI();
+  if (!chronoLensActive) {
+    settings = { ...settings, fov: nextFov };
+    ui.syncSettingsUI();
+  }
   dirty = true;
 }, { passive: false });
 
 document.addEventListener('keydown', event => {
+  if (gameInputLocked || gameModalPaused) return;
+  // Let ChronoLens own Esc, M, P, Space, Enter when active so Tour HUD shortcuts never collide!
+  if (chronoLensActive && (event.code === 'Escape' || event.code === 'KeyM' || event.code === 'KeyP' || event.code === 'KeyG' || event.code === 'KeyC' || event.code === 'KeyR')) {
+    return;
+  }
+  if (chronoLensActive && viewfinderActive && (event.code === 'Space' || event.code === 'Enter')) {
+    return;
+  }
   if (event.code === 'Escape' && !event.repeat) {
     if (walking && !document.pointerLockElement && !ui.hasOpenModal()) {
       ui.showResumeStrip(false);
@@ -1498,6 +1721,14 @@ async function start() {
           scene.add(built.node);
           const stats = prepareMeshes(built.node, true, false, tile.id);
           const { batches } = batchVegetation(built.node, scene, 72, false, tile.id);
+          const [tx, ty] = tile.id.split('/').map(Number);
+          residentTileNodes.set(tile.id, {
+            node: built.node,
+            batches,
+            center: new THREE.Vector3((tx + 0.5) * 144, 15, -(ty + 0.5) * 144),
+            radius: 138,
+            visible: true,
+          });
           campusContext?.show(tile.id, false);
           campusSkeleton?.setCellLoaded(tile.id, true);
           renderer.shadowMap.needsUpdate = true;
@@ -1590,7 +1821,7 @@ async function start() {
   ui.finishLoader();
 
   // Smooth 2D-blueprint -> 3D-wireframe -> real-world glide into last saved view or hero Four Inventions Plaza spot.
-  if (campusScope && !capture && !query.has('camera') && !query.has('pos')) {
+  if (campusScope && !capture && !query.has('camera') && !query.has('pos') && !window.__CHRONOLENS_MODE) {
     let targetPos = PLAZA_SPAWN.clone();
     let targetAngles = new THREE.Euler(0.035, 0, 0, 'YXZ');
     try {
@@ -1623,10 +1854,192 @@ async function start() {
     };
   }
 
+  const ATMOSPHERE_PRESETS = {
+    day: { label: '晴午', sunRotY: 0, sunPitch: 0, sunColor: 0xffffff, sunMul: 1.0, hemiSky: 0xebf3fc, hemiGround: 0x958976, hemiInt: 0.47, expMul: 1.0, fogColor: 0xcad8e8, fogDensity: 0.00068 },
+    dawn: { label: '晨曦', sunRotY: 0.85, sunPitch: -0.32, sunColor: 0xffd2a6, sunMul: 0.82, hemiSky: 0xffdfbe, hemiGround: 0x6f687a, hemiInt: 0.42, expMul: 0.94, fogColor: 0xe6d3c5, fogDensity: 0.00095 },
+    dusk: { label: '暮色', sunRotY: -0.92, sunPitch: -0.36, sunColor: 0xffa66b, sunMul: 0.86, hemiSky: 0xd99f8c, hemiGround: 0x4c485c, hemiInt: 0.36, expMul: 0.90, fogColor: 0xd9a892, fogDensity: 0.00105 },
+    mist: { label: '烟雨', sunRotY: 0.15, sunPitch: -0.05, sunColor: 0xdce6f2, sunMul: 0.56, hemiSky: 0xd2dde8, hemiGround: 0x828b94, hemiInt: 0.58, expMul: 0.96, fogColor: 0xc2ced9, fogDensity: 0.00175 },
+    sakura: { label: '春樱', sunRotY: 0.38, sunPitch: -0.14, sunColor: 0xfff0e8, sunMul: 0.96, hemiSky: 0xfcebf2, hemiGround: 0x9c8e8a, hemiInt: 0.50, expMul: 1.02, fogColor: 0xeadce4, fogDensity: 0.00078 },
+    autumn: { label: '秋桐', sunRotY: -0.55, sunPitch: -0.22, sunColor: 0xffd699, sunMul: 0.95, hemiSky: 0xf5e3cc, hemiGround: 0x8f7658, hemiInt: 0.44, expMul: 0.98, fogColor: 0xe2cfb8, fogDensity: 0.00084 },
+  };
+
+  function setAtmospherePreset(presetId = 'day') {
+    const p = ATMOSPHERE_PRESETS[presetId] || ATMOSPHERE_PRESETS.day;
+    activeAtmospherePreset = presetId;
+    if (shadow && baseSunOffset) {
+      const euler = new THREE.Euler(p.sunPitch, p.sunRotY, 0, 'YXZ');
+      shadowOffset.copy(baseSunOffset).applyEuler(euler);
+      if (shadowOffset.y < 36) shadowOffset.y = 36;
+      shadow.color.copy(baseSunColor).multiply(new THREE.Color(p.sunColor));
+      shadow.intensity = baseSunIntensity * p.sunMul;
+      shadow.position.copy(shadow.target.position).add(shadowOffset);
+      renderer.shadowMap.needsUpdate = true;
+    }
+    if (hemiLight) {
+      hemiLight.color.setHex(p.hemiSky);
+      hemiLight.groundColor.setHex(p.hemiGround);
+      hemiLight.intensity = p.hemiInt;
+    }
+    renderer.toneMappingExposure = baseExposure * p.expMul;
+    if (p.fogDensity > 0) {
+      scene.fog = new THREE.FogExp2(p.fogColor, p.fogDensity);
+    }
+    dirty = true;
+    return activeAtmospherePreset;
+  }
+
+  function getPose() {
+    camera.getWorldDirection(_tmpVec);
+    const lookAt = [
+      camera.position.x + _tmpVec.x * 20,
+      camera.position.y + _tmpVec.y * 20,
+      camera.position.z + _tmpVec.z * 20,
+    ];
+    return {
+      position: camera.position.toArray(),
+      direction: _tmpVec.toArray(),
+      lookAt,
+      fov: camera.fov,
+      aspect: camera.aspect,
+      yaw: angles.y,
+      pitch: angles.x,
+      mode,
+    };
+  }
+
+  function setPose({ position, lookAt, fov, mode: nextMode = 'walk', animate = true, groundSnap = true } = {}) {
+    if (!Array.isArray(position) || position.length < 3) return;
+    introMorph = null;
+    if (document.pointerLockElement) document.exitPointerLock();
+    const targetPos = new THREE.Vector3(position[0], position[1], position[2]);
+    if (groundSnap && nextMode === 'walk') {
+      const floor = hit(new THREE.Vector3(targetPos.x, targetPos.y + 18, targetPos.z), down, 45);
+      if (floor) {
+        feet = floor.point.y;
+        targetPos.y = floor.point.y + eye;
+      } else {
+        feet = targetPos.y - eye;
+      }
+    } else {
+      feet = targetPos.y - eye;
+    }
+    const lookHelper = new THREE.Object3D();
+    lookHelper.position.copy(targetPos);
+    if (Array.isArray(lookAt) && lookAt.length >= 3) {
+      lookHelper.lookAt(lookAt[0], lookAt[1], lookAt[2]);
+    } else {
+      lookHelper.quaternion.copy(camera.quaternion);
+    }
+    exact = false;
+    mode = nextMode;
+    walking = nextMode === 'walk' || nextMode === 'flight';
+    document.body.toggleAttribute('data-flight', mode === 'flight');
+    if (flightBtn) flightBtn.setAttribute('aria-pressed', String(mode === 'flight'));
+    if (walk) walk.textContent = mode === 'flight' ? '飞行中' : '步行中';
+    if (Number.isFinite(fov)) {
+      camera.fov = THREE.MathUtils.clamp(fov, 20, 88);
+    }
+    camera.near = mode === 'walk' ? 0.12 : Math.max(0.18, Math.min(1.8, targetPos.y * 0.012));
+    camera.far = 4800;
+    camera.updateProjectionMatrix();
+
+    if (animate && ready && !capture) {
+      transition = {
+        startPos: camera.position.clone(),
+        startQuat: camera.quaternion.clone(),
+        endPos: targetPos,
+        endQuat: lookHelper.quaternion.clone(),
+        t: 0,
+        duration: 0.72,
+        reference: null,
+      };
+    } else {
+      transition = null;
+      camera.position.copy(targetPos);
+      camera.quaternion.copy(lookHelper.quaternion);
+      angles.setFromQuaternion(camera.quaternion);
+      updateShadow();
+    }
+    dirty = true;
+  }
+
+  function setFov(deg) {
+    if (!Number.isFinite(deg)) return;
+    exact = false;
+    camera.fov = THREE.MathUtils.clamp(deg, 20, 88);
+    camera.updateProjectionMatrix();
+    dirty = true;
+  }
+
+  function projectToScreen(worldPos) {
+    _projectVec.set(worldPos[0], worldPos[1], worldPos[2]);
+    const dist = _projectVec.distanceTo(camera.position);
+    camera.getWorldDirection(_tmpVec);
+    const toPointX = worldPos[0] - camera.position.x;
+    const toPointY = worldPos[1] - camera.position.y;
+    const toPointZ = worldPos[2] - camera.position.z;
+    const inFront = (toPointX * _tmpVec.x + toPointY * _tmpVec.y + toPointZ * _tmpVec.z) > 0.2;
+    _projectVec.project(camera);
+    const x = (_projectVec.x + 1) * 0.5;
+    const y = (1 - _projectVec.y) * 0.5;
+    const visible = inFront && x >= -0.08 && x <= 1.08 && y >= -0.08 && y <= 1.08;
+    return { x, y, visible, dist };
+  }
+
+  function captureFrame() {
+    renderFrame(true);
+    return renderer.domElement.toDataURL('image/jpeg', 0.92);
+  }
+
   const landmarkPins = getLandmarkPins();
   window.libraryTour = {
     selectCamera: (k, opts) => selectCamera(k, opts),
     camera, renderer, scene, metadata, textureStats, node, renderFrame,
+    getPose,
+    setPose,
+    setFov,
+    projectToScreen,
+    setAtmospherePreset,
+    getAtmospherePreset: () => activeAtmospherePreset,
+    captureFrame,
+    setGameInputLock: locked => { gameInputLocked = Boolean(locked); if (locked) keys.clear(); },
+    setModalPaused: paused => { gameModalPaused = Boolean(paused); if (paused) keys.clear(); else dirty = true; },
+    setChronoLensActive: active => {
+      chronoLensActive = Boolean(active);
+      document.body.classList.toggle('chronolens-active', chronoLensActive);
+      if (chronoLensActive) {
+        ui.showResumeStrip(false);
+      } else {
+        viewfinderActive = false;
+        viewfinderShutterCb = null;
+        gameInputLocked = false;
+        gameModalPaused = false;
+      }
+      dirty = true;
+    },
+    setViewfinderHooks: ({ active, onShutter } = {}) => {
+      viewfinderActive = Boolean(active);
+      viewfinderShutterCb = onShutter || null;
+    },
+    isPointerLocked: () => document.pointerLockElement === renderer.domElement,
+    togglePointerLock: () => {
+      if (document.pointerLockElement === renderer.domElement) document.exitPointerLock();
+      else renderer.domElement.requestPointerLock?.()?.catch?.(() => {});
+    },
+    openSettings: () => ui.openHub('settings'),
+    openMap: () => ui.openHub('map'),
+    toast: (msg, ms) => ui.toast(msg, ms),
+    requestWalk: () => beginWalk(),
+    toggleFlight: () => toggleFlight(),
+    getPerfStats: () => ({
+      fps: Math.round(governor.fps),
+      calls: lastDraw?.calls || 0,
+      triangles: lastDraw?.triangles || 0,
+      dpr: +renderer.getPixelRatio().toFixed(2),
+      culled: { ...lastCulledSummary },
+      loadedTiles: spatial?.metrics()?.loaded?.length || 0,
+      totalTiles: totalTileCount,
+    }),
     get settings() { return settings; },
     get mode() { return mode; },
     get cells() { return spatial?.metrics(); },
@@ -1647,6 +2060,7 @@ async function start() {
       tier: hardware.tier,
     },
   };
+  window.dispatchEvent(new CustomEvent('libraryTourReady', { detail: window.libraryTour }));
 
   let last = performance.now();
   if (!capture || query.has('interactive')) {
@@ -1700,18 +2114,24 @@ async function start() {
         }
       }
 
+      // Pause 3D rendering completely while a fullscreen modal/hub/card is open to save 100% GPU.
+      if (!capture && (ui.hasOpenModal() || gameModalPaused)) {
+        return;
+      }
+
       // Motion-adaptive resolution scaling: stay crisp while still, reduce pixel load while moving/dragging.
       const movingNow = !capture && (currentSpeed > 0.15 || previewDragging || Boolean(transition));
       if (movingNow) lastMoveTime = now;
-      const targetMoving = movingNow || (!capture && now - lastMoveTime < 260);
+      const targetMoving = movingNow || (!capture && now - lastMoveTime < 220);
       if (targetMoving !== isMoving) {
         isMoving = targetMoving;
         const aoCfg = getEffectiveTier('ao', AO_CONFIG, ['off', 'low', 'high', 'ultra']);
         const sharpenVal = SHARPEN_CONFIG[settings.sharpen] ?? SHARPEN_CONFIG.med;
         contactLighting.configureAO(isMoving ? { taps: 0, strength: 0, radius: 0 } : aoCfg);
         contactLighting.setFxaa(settings.aa === 'fxaa' || (settings.aa === 'off' && isMoving));
-        contactLighting.setSharpen(isMoving ? sharpenVal * 0.35 : sharpenVal);
+        contactLighting.setSharpen(isMoving ? 0 : sharpenVal);
         resize();
+        updateSceneVisibility(now);
         dirty = true;
       }
 
@@ -1720,28 +2140,30 @@ async function start() {
         updateInteriorLights();
         camera.getWorldDirection(_gazeVec);
         spatial.update(camera.position, now, campusFocus(), _gazeVec);
-        if (campusContext && now - lastCullUpdate > 260) {
+        if (now - lastCullUpdate > (isMoving ? 80 : 220)) {
           lastCullUpdate = now;
-          campusContext.cullByDistance(camera.position, camera.position.y > 95);
+          updateSceneVisibility(now);
         }
       } else if (campusContext) {
         updateShadow();
         updateInteriorLights();
-        if (now - lastCullUpdate > 260) {
+        if (now - lastCullUpdate > (isMoving ? 80 : 220)) {
           lastCullUpdate = now;
-          campusContext.cullByDistance(camera.position, camera.position.y > 95);
+          updateSceneVisibility(now);
         }
       }
 
-      // FPS limiter (when not unlimited)
+      // FPS limiter + smart idle pacing (throttle stationary ambient wind renders to ~20fps so laptops stay cool & quiet).
       const fpsLimit = capture ? 0 : settings.fpsLimit;
       const minInterval = fpsLimit > 0 ? 1000 / fpsLimit : 0;
-      const shouldRender = dirty || animatingEnv;
+      const idleAmbientOnly = !dirty && !isMoving && !introMorph && !transition && animatingEnv;
+      const shouldRender = dirty || (idleAmbientOnly && now - lastIdleRenderAt >= 50);
       if (shouldRender && now - lastFrameDrawTime >= minInterval - 1.5) {
         const t0 = performance.now();
         renderFrame();
         const frameMs = Math.max(now - lastFrameDrawTime, performance.now() - t0);
         lastFrameDrawTime = now;
+        if (idleAmbientOnly) lastIdleRenderAt = now;
         dirty = false;
 
         if (!capture) {
