@@ -19,7 +19,8 @@
 - **AMD Radeon(TM) 核显 D3D11 实测**：
   - 冷启动首屏可交互：**28.06s**；二次访问（Cache API）：**17.31s**；`vite build` 通过（19.00s），92 个《时镜 · 交大记忆》资源就绪。
   - 地面机位：`main-hall` **58.4 FPS / 212 DC**、`north-axis` **53.1 FPS / 214 DC**、`south-gate` **62.7 FPS / 77 DC**。
-  - 仍待下轮继续收尾：全校高空 `campus-overview`（因 `global` 约 384 组 + 阴影重绘双倍计数）及 `entrance`（四大发明广场地面 `tile-30-30` 与 `ContextCell` 切换瞬间仍有 Z-fighting）需继续把高空压至 ≤400 DC / 25+ FPS。
+  - **`entrance`（四大发明广场）已修复并复拍验收**：定位到塔楼主体位于 `-1/0`（`tile-31-32`）、两翼与玻璃幕墙位于 `0/0` / `0/-1`，且 `entrance` 距塔楼中心约 200m 超过了原 `185m` 细节分卷剔除阈值；现已增强 `ContextCell` 深度偏置（`polygonOffset: 10 / 24`）、恢复 `cullByDistance` 作为 `ContextCell` 显隐唯一真相源、地面视角按视线前方焦点优先流式加载目标地标分卷，并将地面细节分卷显示阈值提升至 **`290m`**。复拍 `web-entrance.png`（0 报错）可见完整钟塔、塔身、红碑、广场铺装与人物树木。
+  - 仍待下轮继续收尾：全校高空 `campus-overview`（因 `global` 约 384 组 + 阴影重绘双倍计数）及 `entrance` 远望 200m 处玻璃幕墙轻微深度锯齿。
 
 ## 2026-12-27 · 网页漫游导出层远景预合并与极速首屏优化
 

@@ -816,17 +816,17 @@ function createProgressiveContext(definitions, chunkMetaList = [], premerged = f
           : new THREE.Vector3(0, 15, 0);
         const radius = meta?.radius || 220;
 
-        // Slightly bias pre-merged context depth so full-detail ground tiles win cleanly with zero z-fighting or holes.
+        // Strong depth bias on pre-merged context so full-detail ground tiles ALWAYS win cleanly across cell boundaries with zero z-fighting!
         // Collect reparenting targets BEFORE mutating children (never reparent inside node.traverse!).
         const toMoveArch = [];
         const toMoveCellArch = [];
         node.traverse(object => {
           if (object.isMesh && !object.userData.isVegetation && !object.userData.usdPointInstance) {
             for (const mat of [object.material].flat()) {
-              if (mat && mat.userData?.distant && !mat.polygonOffset) {
+              if (mat && mat.userData?.distant) {
                 mat.polygonOffset = true;
-                mat.polygonOffsetFactor = 4;
-                mat.polygonOffsetUnits = 8;
+                mat.polygonOffsetFactor = 10;
+                mat.polygonOffsetUnits = 24;
               }
             }
           }
@@ -942,7 +942,7 @@ function createProgressiveContext(definitions, chunkMetaList = [], premerged = f
             _cullSphere.set(ch.center, ch.radius);
             if (!frustum.intersectsSphere(_cullSphere)) show = false;
           }
-          // Per-cell core 4 split: hide ONLY the exact 144m core cell whose detail tile is visible!
+          // Single source of truth: hide ONLY the exact 144m core cell when its detail tile is ACTUALLY visible!
           if (ch.cellArchGroups && ch.cellArchGroups.size > 0) {
             for (const [cid, cg] of ch.cellArchGroups.entries()) {
               const detailOn = !aerialHlod && (residentTileNodes.get(cid)?.visible ?? false);
@@ -1106,6 +1106,13 @@ function selectCamera(key, { animate = false } = {}) {
   });
   const allowedReview = metadata.reviewCameras || (metadata.sourceImages ? ['interior', 'exterior', 'north', 'ground', 'roof'] : ['interior', 'exterior']);
   review.hidden = !allowedReview.includes(key) || !metadata.review;
+  if (campusScope && camera.position.y <= 72) {
+    // Ground-level view: prioritize the exact cell directly under the camera's look target so the hero landmark
+    // (e.g. Qian Xuesen Library viewed from Four Inventions Plaza) never lags behind with its low-res ContextCell!
+    const lookDir = camera.getWorldDirection(_tmpVec);
+    const lookFocus = camera.position.clone().addScaledVector(lookDir, Math.min(180, camera.position.y < 20 ? 110 : 60));
+    spatial?.update(camera.position, performance.now(), lookFocus, lookDir);
+  }
   dirty = true;
 }
 
@@ -1232,7 +1239,7 @@ function updateSceneVisibility(now) {
       let show;
       if (aerialHlodActive && hasCtx) {
         show = false;
-      } else if (distSq > 185 * 185 && hasCtx) {
+      } else if (distSq > 290 * 290 && hasCtx) {
         show = false;
       } else {
         show = distSq < 42 * 42;
