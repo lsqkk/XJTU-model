@@ -117,6 +117,7 @@ export function createContactLighting(renderer, camera, samples = 0) {
     displayMap: { value: null },
     displayShape: { value: new Vector2() },
     displayResolution: { value: 1 },
+    displayExposure: { value: 1.0 },
   };
   const material = new ShaderMaterial({
     uniforms,
@@ -132,36 +133,40 @@ export function createContactLighting(renderer, camera, samples = 0) {
       'uniform vec2 extent;',
       'uniform float aoActive, vignette, fxaaEnabled, sharpen;',
       '#ifdef USE_BLENDER_DISPLAY',
-      'uniform highp sampler3D displayMap;uniform vec2 displayShape;uniform float displayResolution;',
+      'uniform highp sampler3D displayMap;uniform vec2 displayShape;uniform float displayResolution, displayExposure;',
       '#endif',
       'varying vec2 screenUv;',
       'vec3 fetchColor(vec2 uv){',
-      ' if(fxaaEnabled < 0.5) return texture2D(image, uv).rgb;',
-      ' vec2 inv = 1. / max(vec2(1.), extent);',
-      ' vec3 rgbNW = texture2D(image, uv + vec2(-1., -1.) * inv).rgb;',
-      ' vec3 rgbNE = texture2D(image, uv + vec2( 1., -1.) * inv).rgb;',
-      ' vec3 rgbSW = texture2D(image, uv + vec2(-1.,  1.) * inv).rgb;',
-      ' vec3 rgbSE = texture2D(image, uv + vec2( 1.,  1.) * inv).rgb;',
-      ' vec3 rgbM  = texture2D(image, uv).rgb;',
-      ' const vec3 luma = vec3(0.299, 0.587, 0.114);',
-      ' float lumaNW = dot(rgbNW, luma);',
-      ' float lumaNE = dot(rgbNE, luma);',
-      ' float lumaSW = dot(rgbSW, luma);',
-      ' float lumaSE = dot(rgbSE, luma);',
-      ' float lumaM  = dot(rgbM,  luma);',
-      ' float lumaMin = min(lumaM, min(min(lumaNW, lumaNE), min(lumaSW, lumaSE)));',
-      ' float lumaMax = max(lumaM, max(max(lumaNW, lumaNE), max(lumaSW, lumaSE)));',
-      ' if (lumaMax - lumaMin < max(0.045, lumaMax * 0.11)) return rgbM;',
-      ' vec2 dir;',
-      ' dir.x = -((lumaNW + lumaNE) - (lumaSW + lumaSE));',
-      ' dir.y =  ((lumaNW + lumaSW) - (lumaNE + lumaSE));',
-      ' float dirReduce = max((lumaNW + lumaNE + lumaSW + lumaSE) * 0.03125, 0.0078125);',
-      ' float rcpDirMin = 1.0 / (min(abs(dir.x), abs(dir.y)) + dirReduce);',
-      ' dir = clamp(dir * rcpDirMin, vec2(-3.5), vec2(3.5)) * inv;',
-      ' vec3 rgbA = 0.5 * (texture2D(image, uv + dir * (1.0/3.0 - 0.5)).rgb + texture2D(image, uv + dir * (2.0/3.0 - 0.5)).rgb);',
-      ' vec3 rgbB = rgbA * 0.5 + 0.25 * (texture2D(image, uv + dir * -0.5).rgb + texture2D(image, uv + dir * 0.5).rgb);',
-      ' float lumaB = dot(rgbB, luma);',
-      ' return (lumaB < lumaMin || lumaB > lumaMax) ? rgbA : rgbB;',
+      ' vec3 rgbM = texture2D(image, uv).rgb;',
+      ' vec3 result = rgbM;',
+      ' if(fxaaEnabled >= 0.5){',
+      '  vec2 inv = 1. / max(vec2(1.), extent);',
+      '  vec3 rgbNW = texture2D(image, uv + vec2(-1., -1.) * inv).rgb;',
+      '  vec3 rgbNE = texture2D(image, uv + vec2( 1., -1.) * inv).rgb;',
+      '  vec3 rgbSW = texture2D(image, uv + vec2(-1.,  1.) * inv).rgb;',
+      '  vec3 rgbSE = texture2D(image, uv + vec2( 1.,  1.) * inv).rgb;',
+      '  const vec3 luma = vec3(0.299, 0.587, 0.114);',
+      '  float lumaNW = dot(rgbNW, luma);',
+      '  float lumaNE = dot(rgbNE, luma);',
+      '  float lumaSW = dot(rgbSW, luma);',
+      '  float lumaSE = dot(rgbSE, luma);',
+      '  float lumaM  = dot(rgbM,  luma);',
+      '  float lumaMin = min(lumaM, min(min(lumaNW, lumaNE), min(lumaSW, lumaSE)));',
+      '  float lumaMax = max(lumaM, max(max(lumaNW, lumaNE), max(lumaSW, lumaSE)));',
+      '  if (lumaMax - lumaMin >= max(0.045, lumaMax * 0.11)){',
+      '   vec2 dir;',
+      '   dir.x = -((lumaNW + lumaNE) - (lumaSW + lumaSE));',
+      '   dir.y =  ((lumaNW + lumaSW) - (lumaNE + lumaSE));',
+      '   float dirReduce = max((lumaNW + lumaNE + lumaSW + lumaSE) * 0.03125, 0.0078125);',
+      '   float rcpDirMin = 1.0 / (min(abs(dir.x), abs(dir.y)) + dirReduce);',
+      '   dir = clamp(dir * rcpDirMin, vec2(-3.5), vec2(3.5)) * inv;',
+      '   vec3 rgbA = 0.5 * (texture2D(image, uv + dir * (1.0/3.0 - 0.5)).rgb + texture2D(image, uv + dir * (2.0/3.0 - 0.5)).rgb);',
+      '   vec3 rgbB = rgbA * 0.5 + 0.25 * (texture2D(image, uv + dir * -0.5).rgb + texture2D(image, uv + dir * 0.5).rgb);',
+      '   float lumaB = dot(rgbB, luma);',
+      '   result = (lumaB < lumaMin || lumaB > lumaMax) ? rgbA : rgbB;',
+      '  }',
+      ' }',
+      ' return result;',
       '}',
       'void main(){',
       ' vec3 baseColor = fetchColor(screenUv);',
@@ -184,7 +189,7 @@ export function createContactLighting(renderer, camera, samples = 0) {
       '  baseColor *= texture2D(aoMap, screenUv).r;',
       ' }',
       ' #ifdef USE_BLENDER_DISPLAY',
-      '  vec3 mapped=clamp(log2(1.+max(vec3(0.),baseColor)*displayShape.x)/displayShape.y,0.,1.);',
+      '  vec3 mapped=clamp(log2(1.+max(vec3(0.),baseColor*displayExposure)*displayShape.x)/displayShape.y,0.,1.);',
       '  vec3 address=(mapped*(displayResolution-1.)+.5)/displayResolution;',
       '  vec3 outColor=texture(displayMap,address).rgb;',
       ' #else',
@@ -251,6 +256,9 @@ export function createContactLighting(renderer, camera, samples = 0) {
       material.defines = { USE_BLENDER_DISPLAY: '' };
       material.needsUpdate = true;
     },
+    setExposure(value) {
+      uniforms.displayExposure.value = Math.max(0.02, Math.min(8.0, Number(value) || 1.0));
+    },
     resize() {
       renderer.getDrawingBufferSize(uniforms.extent.value);
       const w = Math.max(1, uniforms.extent.value.x);
@@ -295,6 +303,7 @@ export function createContactLighting(renderer, camera, samples = 0) {
       }
 
       renderer.setRenderTarget(null);
+      uniforms.displayExposure.value = Math.max(0.02, Math.min(8.0, renderer.toneMappingExposure || 1.0));
       quad.render(renderer);
       return geometryDraw;
     },

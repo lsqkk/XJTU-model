@@ -19,12 +19,13 @@ const assembly = join(workspace, 'campus-assembly.blend');
 const blender = values.blender ? resolve(values.blender) : process.env.BLENDER_PATH || 'blender';
 const exporter = join(scripts, 'export-campus-usd.py');
 const partition = join(scripts, 'partition-campus-usd.py');
+const optimizer = join(scripts, 'optimize-campus-usd.py');
 const irradiance = join(scripts, 'bake-library-irradiance.py');
 const display = join(scripts, 'bake-display-lut.py');
 
 async function inputFiles() {
   const files = [
-    assembly, exporter, partition, irradiance, display, fileURLToPath(import.meta.url),
+    assembly, exporter, partition, optimizer, irradiance, display, fileURLToPath(import.meta.url),
     ...['export-library-usd.py', 'audit-web-materialx.py', 'partition-library-usd.py',
       'library-surface-graphs.py'].map(name => join(scripts, name)),
   ];
@@ -140,6 +141,11 @@ try {
     });
     await run(['-b','-t','4','--python-exit-code','1','-P',partition,'--',staging],
       join(cache,'campus-tiles.log'));
+    const optimizedStaging = staging + '-opt';
+    await run(['-b','--factory-startup','-P',optimizer,'--',staging,optimizedStaging],
+      join(cache,'campus-optimize.log'));
+    await rm(staging, { recursive:true, force:true });
+    await rename(optimizedStaging, staging);
     const reused = await reuseMatchingLighting(staging, input);
     if (!reused.campus) await run(['-b',assembly,'-t','9','--python-exit-code','1','-P',irradiance,'--',staging,'--campus','--samples','9'],
       join(cache,'campus-light.log'));

@@ -28,6 +28,8 @@ assets/trees/node_modules/
 # Raw source media kept locally
 /videos/raw/
 /videos/photos/panoramas/
+# XJTU history research images: local study only, not cleared for redistribution
+/videos/photos/xjtu-history/
 
 # OS / editor files
 .DS_Store
@@ -62,6 +64,12 @@ desktop.ini
 /videos/photos/xingqing-palace-park/
 /gallery/review/park-survey/*.png
 /gallery/review/park-survey/*.jpg
+
+# Route 1 local DJI comparisons and photo-derived signage
+/gallery/review/route-one/
+/gallery/route-one/*.jpg
+/gallery/review/route-one-main-buildings/
+/gallery/route-one-main-buildings/*.jpg
 
 # Local Route 2 material and comparison renders
 /gallery/review/route-two/

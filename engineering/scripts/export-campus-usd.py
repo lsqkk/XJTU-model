@@ -67,20 +67,21 @@ def context_asset(obj):
     return path.endswith(("/city-exterior.blend", "/xingqing-palace.blend", "/perimeter-vegetation.blend"))
 
 
-def simplify(mesh, budget, scene, architectural=False):
+def simplify(mesh, budget, scene, architectural=False, min_ratio=None):
     if not budget or len(mesh.polygons) <= budget:
         return mesh
-    if architectural and len(mesh.polygons) <= 4500:
+    if architectural and len(mesh.polygons) <= (4500 if min_ratio is None else 1200):
         # Already compact architectural mesh: keep walls, eaves, and roof ridges 100% intact.
         return mesh
     item = bpy.data.objects.new("Simplification source", mesh)
     scene.collection.objects.link(item)
+    floor_ratio = min_ratio if min_ratio is not None else (0.30 if architectural else 0.02)
     if architectural and len(mesh.polygons) <= 18000:
         # Preserve rectangular walls, roof ridges, UV seams, and material boundaries
         # using fast planar dissolve only on medium-sized architectural meshes.
         dissolve = item.modifiers.new("Planar dissolve", "DECIMATE")
         dissolve.decimate_type = "DISSOLVE"
-        dissolve.angle_limit = math.radians(4.5)
+        dissolve.angle_limit = math.radians(4.5 if min_ratio is None else 6.0)
         dissolve.use_dissolve_boundaries = False
         dissolve.delimit = {"UV", "MATERIAL", "SHARP"}
         depsgraph = bpy.context.evaluated_depsgraph_get()
@@ -89,12 +90,12 @@ def simplify(mesh, budget, scene, architectural=False):
         bpy.data.objects.remove(item, do_unlink=True)
         if not clean.polygons:
             return mesh
-        if len(clean.polygons) <= max(budget, 4800):
+        if len(clean.polygons) <= max(budget, 4800 if min_ratio is None else budget):
             return clean
         item = bpy.data.objects.new("Architecture collapse", clean)
         scene.collection.objects.link(item)
         modifier = item.modifiers.new("Viewport density", "DECIMATE")
-        modifier.ratio = max(0.38, budget / len(clean.polygons))
+        modifier.ratio = max(floor_ratio, budget / len(clean.polygons))
         modifier.delimit = {"UV", "MATERIAL", "SHARP"}
         depsgraph = bpy.context.evaluated_depsgraph_get()
         candidate = bpy.data.meshes.new_from_object(
@@ -102,7 +103,7 @@ def simplify(mesh, budget, scene, architectural=False):
         bpy.data.objects.remove(item, do_unlink=True)
         return candidate if candidate.polygons else clean
     modifier = item.modifiers.new("Viewport density", "DECIMATE")
-    modifier.ratio = max(0.30, budget / len(mesh.polygons)) if architectural else (budget / len(mesh.polygons))
+    modifier.ratio = max(floor_ratio, budget / len(mesh.polygons))
     modifier.delimit = {"UV", "MATERIAL", "SHARP"} if architectural else {"UV", "MATERIAL"}
     depsgraph = bpy.context.evaluated_depsgraph_get()
     candidate = bpy.data.meshes.new_from_object(
@@ -221,14 +222,14 @@ def stage_objects(source, output, metadata):
         near = original in library_objects or parent in library_objects
         far = context_asset(original) or bool(parent and context_asset(parent))
         tree = library.TREES.search(source_data.name) or any(library.TREES.search(m.name) for m in slots if m)
-        # Keep source library hero geometry; aggressively lighten mid/far/context foliage to eliminate overdraw & confetti noise.
+        # Keep source library hero geometry; aggressively lighten mid/far/context foliage and giant non-near global meshes.
         target = 0
         if tree:
             target = 5200 if near else 680 if far else 3000
         elif far:
-            target = 26_000
+            target = 18_000 if cell == "global" else 26_000
         elif not near:
-            target = 100_000
+            target = 45_000 if cell == "global" else 100_000
         key = (source_data, slots, target)
         if key not in geometry:
             mesh = bpy.data.meshes.new_from_object(obj, preserve_all_data_layers=True, depsgraph=depsgraph)
@@ -285,8 +286,9 @@ def stage_objects(source, output, metadata):
                 registered[name] = cell
         distant = [row for row in matrices if row[0] != "global" and row[5] >= 2.8]
         if distant:
-            limit = 200 if is_tree else min(4200, max(1200, len(mesh.polygons) // 2))
-            reduced = vegetation_lod(authored, limit, work, foliage) if foliage else simplify(mesh, limit, work, architectural=not is_tree)
+            # Protect landmark facade silhouettes (min_ratio=0.12 for arch) while keeping distant context compact.
+            limit = 220 if is_tree else min(2400, max(480, len(mesh.polygons) // 3))
+            reduced = vegetation_lod(authored, limit, work, foliage) if foliage else simplify(mesh, limit, work, architectural=not is_tree, min_ratio=0.12)
             name = f"ContextPrototype_{index:06d}"
             prototype = bpy.data.objects.new(name, reduced)
             export.collection.objects.link(prototype)

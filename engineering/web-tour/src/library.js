@@ -18,7 +18,8 @@ import {
   SHADOW_CONFIG, SHARPEN_CONFIG, VEGETATION_CONFIG, DEFAULT_SETTINGS,
   applyPreset, createAdaptiveGovernor, loadSettings, saveSettings,
 } from './quality.js';
-import { fetchCachedJson } from './library-cache.js';
+import { fetchCachedBuffer, fetchCachedJson } from './library-cache.js';
+import { createUsdWorkerPool } from './library-usd-pool.js';
 
 const viewport = document.querySelector('#viewport');
 const status = document.querySelector('#status');
@@ -151,6 +152,7 @@ let baseExposure = 1;
 let activeAtmospherePreset = 'day';
 let lastCulledSummary = { contextHidden: 0, tilesHidden: 0, detailsHidden: 0 };
 const batchMergeStats = { candidates: 0, mergedMeshes: 0, createdBatches: 0 };
+const usdPool = createUsdWorkerPool(4);
 
 let ready = false;
 let dirty = true;
@@ -773,10 +775,12 @@ function createCampusGroundBase() {
   return plane;
 }
 
-// Progressive campus context manager: adds each context part IMMEDIATELY as it arrives!
-function createProgressiveContext(definitions) {
+// Progressive campus context manager: supports both legacy per-cell prototypes and export-layer pre-merged radial chunks!
+function createProgressiveContext(definitions, chunkMetaList = [], premerged = false) {
   const cells = new Map();
   const detailedHidden = new Set();
+  const chunks = [];
+  const chunkMetaByFile = new Map(chunkMetaList.map((m, idx) => [m.file, { ...m, idx }]));
 
   function getCell(id) {
     if (!cells.has(id)) {
@@ -792,11 +796,99 @@ function createProgressiveContext(definitions) {
   }
 
   return {
-    get count() { return cells.size; },
-    addPart(node, { useCollision = false } = {}) {
+    get count() { return premerged ? chunks.length : cells.size; },
+    addPart(node, { useCollision = false, file = null } = {}) {
       node.rotation.x = -Math.PI / 2;
       scene.add(node);
       prepareMeshes(node, useCollision, !useCollision);
+
+      if (premerged) {
+        const meta = file ? chunkMetaByFile.get(file) : null;
+        const archGroup = new THREE.Group();
+        const treeBatches = new THREE.Group();
+        scene.add(archGroup, treeBatches);
+        const treeCellRoots = new Map();
+        const chunkCells = meta?.cells || [];
+        const cellGroupsMeta = meta?.cellGroups || null;
+        const cellArchGroups = new Map();
+        const center = meta?.center
+          ? new THREE.Vector3(meta.center[0], meta.center[1], meta.center[2])
+          : new THREE.Vector3(0, 15, 0);
+        const radius = meta?.radius || 220;
+
+        // Slightly bias pre-merged context depth so full-detail ground tiles win cleanly with zero z-fighting or holes.
+        // Collect reparenting targets BEFORE mutating children (never reparent inside node.traverse!).
+        const toMoveArch = [];
+        const toMoveCellArch = [];
+        node.traverse(object => {
+          if (object.isMesh && !object.userData.isVegetation && !object.userData.usdPointInstance) {
+            for (const mat of [object.material].flat()) {
+              if (mat && mat.userData?.distant && !mat.polygonOffset) {
+                mat.polygonOffset = true;
+                mat.polygonOffsetFactor = 4;
+                mat.polygonOffsetUnits = 8;
+              }
+            }
+          }
+          const prim = object.userData.usdPointInstancer?.primPath || object.userData['primMeta.absPath'];
+          if (!prim) return;
+          const parts = prim.split('/');
+          if (parts.length < 3) return;
+          const primName = parts[2];
+          if (primName.startsWith('ContextCell_') && cellGroupsMeta?.[primName]) {
+            if (object.isMesh) {
+              object.userData.isContext = true;
+              toMoveCellArch.push({ obj: object, cellId: cellGroupsMeta[primName] });
+            }
+          } else if (primName.startsWith('ContextChunk_')) {
+            if (object.isMesh) {
+              object.userData.isContext = true;
+              toMoveArch.push(object);
+            }
+          } else if (parts.length === 3) {
+            const id = definitions[primName];
+            if (!id) return;
+            const cell = getCell(id);
+            cell.roots.push(object);
+            object.visible = !cell.inDetail;
+            if (!treeCellRoots.has(id)) treeCellRoots.set(id, []);
+            treeCellRoots.get(id).push(object);
+          }
+        });
+        for (const obj of toMoveArch) archGroup.attach(obj);
+        for (const { obj, cellId } of toMoveCellArch) {
+          if (!cellArchGroups.has(cellId)) {
+            const g = new THREE.Group();
+            const [cx, cy] = cellId.split('/').map(Number);
+            g.userData.center = new THREE.Vector3((cx + 0.5) * 144, 15, -(cy + 0.5) * 144);
+            scene.add(g);
+            cellArchGroups.set(cellId, g);
+          }
+          cellArchGroups.get(cellId).attach(obj);
+        }
+        for (const [id, roots] of treeCellRoots) {
+          const cell = getCell(id);
+          cell.batches.visible = !cell.inDetail;
+          batchVegetation(roots, cell.batches, Infinity, true, id);
+          campusSkeleton?.setCellLoaded(id, true);
+        }
+        for (const cid of chunkCells) {
+          campusSkeleton?.setCellLoaded(cid, true);
+        }
+        chunks.push({
+          file,
+          kind: meta?.kind || 'ring',
+          cells: chunkCells,
+          archGroup,
+          cellArchGroups,
+          treeBatches,
+          center,
+          radius,
+        });
+        dirty = true;
+        return;
+      }
+
       const cellRoots = new Map();
       node.traverse(object => {
         const prim = object.userData.usdPointInstancer?.primPath || object.userData['primMeta.absPath'];
@@ -829,17 +921,53 @@ function createProgressiveContext(definitions) {
       for (const root of cell.roots) root.visible = visible;
     },
     hasCell(id) {
+      if (premerged) {
+        return chunks.some(ch => ch.cells.includes(id));
+      }
       const cell = cells.get(id);
       return Boolean(cell && (cell.roots.length > 0 || cell.batches.children.length > 0));
     },
     cullByDistance(pos, highView, frustum = null, aerialHlod = false) {
       const vegCfg = VEGETATION_CONFIG[settings.vegetation] || VEGETATION_CONFIG.high;
-      // Tighter distance + frustum culling skips off-screen and distant cells on iGPU while preserving visible skyline.
-      const maxDist = highView ? Math.max(1200, vegCfg.contextDist * 2.8) : Math.max(360, vegCfg.contextDist + 160);
+      const maxDist = highView ? Math.max(1300, vegCfg.contextDist * 3.0) : Math.max(380, vegCfg.contextDist + 180);
       const maxDistSq = maxDist * maxDist;
       let hiddenCount = 0;
+
+      if (premerged && chunks.length > 0) {
+        for (let i = 0; i < chunks.length; i++) {
+          const ch = chunks[i];
+          const dist = ch.center.distanceTo(pos);
+          let show = (dist - ch.radius) <= maxDist;
+          if (show && frustum) {
+            _cullSphere.set(ch.center, ch.radius);
+            if (!frustum.intersectsSphere(_cullSphere)) show = false;
+          }
+          // Per-cell core 4 split: hide ONLY the exact 144m core cell whose detail tile is visible!
+          if (ch.cellArchGroups && ch.cellArchGroups.size > 0) {
+            for (const [cid, cg] of ch.cellArchGroups.entries()) {
+              const detailOn = !aerialHlod && (residentTileNodes.get(cid)?.visible ?? false);
+              let cShow = show && !detailOn;
+              if (cShow && frustum && cg.userData.center) {
+                _cullSphere.set(cg.userData.center, 118);
+                if (!frustum.intersectsSphere(_cullSphere)) cShow = false;
+              }
+              if (!cShow) hiddenCount++;
+              if (cg.visible !== cShow) cg.visible = cShow;
+            }
+            if (ch.archGroup.visible) ch.archGroup.visible = false;
+            continue;
+          }
+          // On ground level, hide chunk arch meshes once ALL cells in the chunk have visible detail tiles
+          // (keeps neighboring landmarks visible while streaming; strong depth bias above keeps ground floor clean).
+          if (show && !aerialHlod && ch.cells.length > 0 && ch.cells.every(id => residentTileNodes.get(id)?.visible)) {
+            show = false;
+          }
+          if (!show) hiddenCount++;
+          if (ch.archGroup.visible !== show) ch.archGroup.visible = show;
+        }
+      }
+
       for (const [id, cell] of cells.entries()) {
-        // In aerial HLOD mode, always allow context cells to display (super-heavy ground tiles are hidden).
         const detailActive = cell.inDetail && !aerialHlod && (residentTileNodes.get(id)?.visible ?? false);
         if (detailActive) {
           if (cell.batches.visible) {
@@ -851,13 +979,10 @@ function createProgressiveContext(definitions) {
         const c = cell.batches.userData.center;
         let show = !c || c.distanceToSquared(pos) <= maxDistSq;
         if (show && frustum && c) {
-          // 144m cell has half-diagonal ~102m; generous 138m sphere radius prevents any edge popping.
           _cullSphere.set(c, 138);
-          if (!frustum.intersectsSphere(_cullSphere)) {
-            show = false;
-          }
+          if (!frustum.intersectsSphere(_cullSphere)) show = false;
         }
-        if (!show) hiddenCount++;
+        if (!premerged && !show) hiddenCount++;
         if (cell.batches.visible !== show) {
           cell.batches.visible = show;
           for (const root of cell.roots) root.visible = show;
@@ -1156,6 +1281,7 @@ function updateSceneVisibility(now) {
 
 function setupLights() {
   RectAreaLightUniformsLib.init();
+  // Restore calibrated Cycles exposure (Blender AgX LUT already encodes the filmic contrast curve).
   const scale = Math.pow(2, metadata.view.exposure);
   renderer.toneMappingExposure = scale;
   const shCfg = SHADOW_CONFIG[settings.shadows] || SHADOW_CONFIG.soft;
@@ -1682,57 +1808,45 @@ async function loadParts(assetRoot, selection, pipeline = surfacePipeline, onPro
   let next = 0;
   let complete = 0;
   const load = async () => {
-    const worker = new Worker(new URL('./library-usd-worker.js', import.meta.url), { type: 'module' });
-    try {
-      while (next < files.length) {
-        const file = files[next++];
-        const parsed = await new Promise((resolve, reject) => {
-          worker.onmessage = ({ data }) => {
-            if (data.progress) {
-              onByteProgress?.(data.progress, file, complete, files.length);
-              return;
-            }
-            if (data.error) reject(new Error(file + ' ' + data.error));
-            else resolve(data.plain);
-          };
-          worker.onerror = event => reject(new Error(event.message || 'LightUSD worker failed'));
-          worker.postMessage(new URL(file, assetRoot).href);
-        });
-        const built = buildNextThreeNode(parsed, {
-          skipTextures: false, lazyTextures: true, showCurves: false, pruneEmptyNodes: true,
-        });
-        const used = new Set();
-        function canonical(material) {
-          const path = material.userData.nextMaterial?.primPath;
-          if (!path) {
-            used.add(material);
-            return material;
-          }
-          const key = [path, material.side, material.vertexColors].join('|');
-          if (!materialsByBinding.has(key)) {
-            materialsByBinding.set(key, material);
-            used.add(material);
-          }
-          return materialsByBinding.get(key);
+    while (next < files.length) {
+      const file = files[next++];
+      const parsed = await usdPool.parse(
+        new URL(file, assetRoot).href,
+        file,
+        progress => onByteProgress?.(progress, file, complete, files.length)
+      );
+      const built = buildNextThreeNode(parsed, {
+        skipTextures: false, lazyTextures: true, showCurves: false, pruneEmptyNodes: true,
+      });
+      const used = new Set();
+      function canonical(material) {
+        const path = material.userData.nextMaterial?.primPath;
+        if (!path) {
+          used.add(material);
+          return material;
         }
-        built.node.traverse(mesh => {
-          if (!mesh.isMesh) return;
-          mesh.material = Array.isArray(mesh.material) ? mesh.material.map(canonical) : canonical(mesh.material);
-          for (const material of [mesh.material].flat()) pipeline.register(material, mesh.geometry);
-        });
-        for (const task of built.textureManager.tasks) {
-          for (const { material, mapProperty } of task.bindings) {
-            if (!used.has(material)) continue;
-            textures.queueTexture(material, mapProperty, sharedTextures, task.assetPath, task.colorRole,
-              { wrapS: task.wrapS, wrapT: task.wrapT }, task.materialXOps, task.colorTransform);
-          }
+        const key = [path, material.side, material.vertexColors].join('|');
+        if (!materialsByBinding.has(key)) {
+          materialsByBinding.set(key, material);
+          used.add(material);
         }
-        group.add(built.node);
-        complete++;
-        onProgress?.(complete, files.length, file);
+        return materialsByBinding.get(key);
       }
-    } finally {
-      worker.terminate();
+      built.node.traverse(mesh => {
+        if (!mesh.isMesh) return;
+        mesh.material = Array.isArray(mesh.material) ? mesh.material.map(canonical) : canonical(mesh.material);
+        for (const material of [mesh.material].flat()) pipeline.register(material, mesh.geometry);
+      });
+      for (const task of built.textureManager.tasks) {
+        for (const { material, mapProperty } of task.bindings) {
+          if (!used.has(material)) continue;
+          textures.queueTexture(material, mapProperty, sharedTextures, task.assetPath, task.colorRole,
+            { wrapS: task.wrapS, wrapT: task.wrapT }, task.materialXOps, task.colorTransform);
+        }
+      }
+      group.add(built.node);
+      complete++;
+      onProgress?.(complete, files.length, file);
     }
   };
   await Promise.all(Array.from({ length: Math.min(workers, files.length) }, load));
@@ -1752,17 +1866,35 @@ function getLandmarkPins() {
 
 async function start() {
   const began = performance.now();
+  const mark = (name) => {
+    window.__LOAD_TIMINGS = window.__LOAD_TIMINGS || {};
+    window.__LOAD_TIMINGS[name] = Math.round(performance.now() - began);
+  };
   ui.setLoader('download', 0.06, '正在连接校园资产索引…', '6%');
   const pointer = new URL('./library-assets/' + (campusScope ? 'campus-current.json' : 'current.json'), location.href);
   assetRoot = new URL((await getJson(pointer)).directory + '/', pointer);
   metadata = await fetchCachedJson(new URL('scene.json', assetRoot));
   surfacePipeline = createSurfacePipeline(metadata.materials, assetRoot);
 
-  ui.setLoader('download', 0.16, '正在加载 Cycles 间接光与色彩映射…', '16%');
-  const [sceneIrradiance, display, sky] = await Promise.all([
+  ui.setLoader('download', 0.14, '正在加载 Cycles 间接光与天空环境…', '14%');
+  const exrLoader = new EXRLoader();
+  const loadCachedSky = async () => {
+    const buf = await fetchCachedBuffer(new URL('sky.exr', assetRoot));
+    const parsed = exrLoader.parse(buf);
+    const tex = new THREE.DataTexture(parsed.data, parsed.width, parsed.height, parsed.format || THREE.RGBAFormat, parsed.type || THREE.HalfFloatType);
+    tex.colorSpace = parsed.colorSpace || THREE.LinearSRGBColorSpace;
+    tex.minFilter = THREE.LinearFilter;
+    tex.magFilter = THREE.LinearFilter;
+    tex.generateMipmaps = false;
+    tex.flipY = true;
+    tex.needsUpdate = true;
+    return tex;
+  };
+  const [sceneIrradiance, display, sky, tilesIndex] = await Promise.all([
     query.has('noirradiance') ? null : loadIrradiance(assetRoot, campusScope),
     query.has('nodisplay') ? null : loadDisplay(assetRoot),
-    new EXRLoader().loadAsync(new URL('sky.exr', assetRoot).href),
+    loadCachedSky().catch(() => exrLoader.loadAsync(new URL('sky.exr', assetRoot).href)),
+    campusScope ? fetchCachedJson(new URL('tiles.json', assetRoot)) : Promise.resolve(null),
   ]);
   irradiance = sceneIrradiance;
   contactLighting.setDisplay(display);
@@ -1779,7 +1911,7 @@ async function start() {
   } catch {
     scene.environment = sky;
   }
-  // Rebalanced daylight fill: slightly crisper cool-sky vs warm-ground bounce matching Cycles contrast.
+  // Rebalanced daylight fill: crisp cool-sky vs warm-ground bounce matching Cycles contrast.
   hemiLight = new THREE.HemisphereLight(0xebf3fc, 0x958976, 0.47);
   fillLight = new THREE.AmbientLight(0xfff2e0, 0.07);
   scene.add(hemiLight, fillLight);
@@ -1791,19 +1923,35 @@ async function start() {
     scene.add(campusSkeleton.group);
   }
 
-  ui.setLoader('parse', 0.24, '正在下载基础校园几何…', '24%');
+  ui.setLoader('parse', 0.22, '正在下载基础校园几何…', '22%');
+  // Prefetch the core campus context chunk #0 IN PARALLEL with global parts so Frame 1 shows ground + core landmarks fast!
+  const contextPipeline = (campusScope && tilesIndex?.context?.files?.length)
+    ? createSurfacePipeline(metadata.materials, assetRoot, { distant: true })
+    : null;
+  const contextMaterialsByBinding = new Map();
+  const isPremergedCtx = Boolean(tilesIndex?.context?.premerged);
+  const ctxFilesEarly = tilesIndex?.context?.files || [];
+  const coreCtxFile = (campusScope && ctxFilesEarly.length > 0 && isPremergedCtx) ? ctxFilesEarly[0] : null;
+  const coreCtxPromise = coreCtxFile
+    ? loadParts(assetRoot, [coreCtxFile], contextPipeline, null, 1, null, contextMaterialsByBinding).catch(err => {
+        console.warn('Core context prefetch failed:', err);
+        return null;
+      })
+    : null;
+
   const { node, textureManager } = await loadParts(assetRoot, null, surfacePipeline, (done, total) => {
-    const pct = 0.24 + 0.32 * (done / total);
+    const pct = 0.22 + 0.34 * (done / total);
     ui.setLoader('parse', pct, `正在解析基础分卷 ${done} / ${total}`, `${Math.round(pct * 100)}%`);
   }, 4, (prog, _file, done, total) => {
     const base = done / Math.max(1, total);
     const sub = (prog.phase === 'parse' ? 0.92 : prog.ratio * 0.85) / Math.max(1, total);
-    const pct = Math.min(0.56, 0.24 + 0.32 * (base + sub));
+    const pct = Math.min(0.56, 0.22 + 0.34 * (base + sub));
     const mb = (prog.loaded / 1048576).toFixed(1);
     const tot = prog.total ? ` / ${(prog.total / 1048576).toFixed(1)} MB` : ' MB';
     const verb = prog.phase === 'parse' ? '解析基础几何' : prog.phase === 'cache' ? '读取缓存' : '下载基础几何';
     ui.setLoader('parse', pct, `${verb} ${Math.min(done + 1, total)}/${total} · ${mb}${tot}`, `${Math.round(pct * 100)}%`);
   });
+  mark('globalPartsDone');
 
   ui.setLoader('textures', 0.58, '正在解码高清贴图…', '58%');
   const textureStats = await textureManager.startLoading({
@@ -1812,14 +1960,17 @@ async function start() {
       ui.setLoader('textures', 0.58 + 0.18 * p, `加载核心贴图 ${Math.round(p * 100)}%`, `${Math.round((0.58 + 0.18 * p) * 100)}%`);
     },
   });
+  mark('globalTexturesDone');
 
   ui.setLoader('textures', 0.78, '正在编译 PBR 与 MaterialX 材质…', '78%');
   await surfacePipeline.ready();
+  mark('globalPipelineReady');
   node.rotation.x = -Math.PI / 2;
   scene.add(node);
   const { meshes, materials } = prepareMeshes(node);
   batchVegetation(node, scene, 72, false);
   applyStaticBatching(node, { destination: scene, gridSize: 144, isContext: false, separateSmallRadius: 6.2 });
+  mark('globalMerged');
   if (!meshes) throw new Error('USD 中没有可显示的网格');
 
   selectCamera(query.get('camera') || (campusScope ? 'campus-overview' : 'entrance'));
@@ -1841,10 +1992,10 @@ async function start() {
   updateInteriorLights();
 
   if (campusScope) {
-    const index = await fetchCachedJson(new URL('tiles.json', assetRoot));
+    const index = tilesIndex || await fetchCachedJson(new URL('tiles.json', assetRoot));
     const onlineLite = Boolean(index.lite);
     totalTileCount = onlineLite ? Object.keys(index.context?.roots || {}).length : Object.keys(index.tiles).length;
-    campusContext = createProgressiveContext(index.context?.roots || {});
+    campusContext = createProgressiveContext(index.context?.roots || {}, index.context?.chunks || [], isPremergedCtx);
 
     if (!onlineLite) {
       const isHighGpu = hardware.tier === 'high' && settings.preset !== 'low' && settings.preset !== 'medium';
@@ -1890,52 +2041,62 @@ async function start() {
       });
 
       // Only preload the immediate camera tile at startup when starting at ground level;
-      // aerial overview uses fast batched context geometry first to avoid stalling on 230MB+ street-level tiles!
+      // aerial overview uses fast pre-merged context geometry first to avoid stalling on 230MB+ street-level tiles!
       if (camera.position.y <= 72 || capture) {
         ui.setLoader('render', 0.84, '正在载入当前区域细节…', '84%');
         await spatial.initialize(camera.position, camera.getWorldDirection(new THREE.Vector3()));
       }
     }
 
-    // Progressive context loading: single-stream cooperative pacing avoids main-thread stalls while quickly filling the skyline!
+    // Progressive context loading: pre-merged radial chunks load Core Campus (#0) FIRST in parallel with global!
     const ctxFiles = index.context?.files || [];
     if (ctxFiles.length) {
-      const contextPipeline = createSurfacePipeline(metadata.materials, assetRoot, { distant: true });
-      const contextMaterialsByBinding = new Map();
+      const ctxPipe = contextPipeline || createSurfacePipeline(metadata.materials, assetRoot, { distant: true });
       const runAllContext = async (waitForFirst = 0) => {
         let completed = 0;
         const partRatios = new Float32Array(Math.max(1, waitForFirst));
-        // Context parts are exported in sorted cell order; interleave from center outward so core campus cells (0/0, 0/-1, -1/0) load FIRST!
-        const mid = Math.floor(ctxFiles.length * 0.52);
-        const orderedIndices = [];
-        for (let d = 0; orderedIndices.length < ctxFiles.length; d++) {
-          if (mid + d < ctxFiles.length) orderedIndices.push(mid + d);
-          if (d > 0 && mid - d >= 0) orderedIndices.push(mid - d);
+        let orderedIndices;
+        if (isPremergedCtx) {
+          // Pre-merged chunks are already sorted radially from campus center outward (0 = core plaza/library/main hall).
+          orderedIndices = ctxFiles.map((_, i) => i);
+        } else {
+          const mid = Math.floor(ctxFiles.length * 0.52);
+          orderedIndices = [];
+          for (let d = 0; orderedIndices.length < ctxFiles.length; d++) {
+            if (mid + d < ctxFiles.length) orderedIndices.push(mid + d);
+            if (d > 0 && mid - d >= 0) orderedIndices.push(mid - d);
+          }
         }
         const queue = orderedIndices.map((fileIdx, orderIdx) => [ctxFiles[fileIdx], orderIdx]);
-        // Use 1 cooperative worker during interactive browsing so main-thread mesh merging never freezes frames.
-        const workerCount = capture ? 3 : 1;
+        // Persistent worker pool allows 2 concurrent pre-merged chunks without WASM spawn overhead or JS stall.
+        const workerCount = capture ? 3 : (isPremergedCtx ? 2 : 1);
         let firstReadyResolve;
         const firstReady = waitForFirst > 0 ? new Promise(resolve => { firstReadyResolve = resolve; }) : Promise.resolve();
 
         const loadContextPart = async (file, idx) => {
-          const built = await loadParts(assetRoot, [file], contextPipeline, null, 1, prog => {
-            if (!ready && waitForFirst > 0 && idx < waitForFirst) {
-              partRatios[idx] = prog.phase === 'parse' ? 0.94 : prog.ratio * 0.88;
-              let avg = 0;
-              for (let k = 0; k < waitForFirst; k++) avg += partRatios[k];
-              avg /= waitForFirst;
-              const pct = 0.80 + 0.16 * avg;
-              const mbLoaded = (prog.loaded / 1048576).toFixed(1);
-              const mbTotal = prog.total ? ` / ${(prog.total / 1048576).toFixed(1)} MB` : ' MB';
-              const phaseLabel = prog.phase === 'parse' ? '解析首屏建筑几何' : prog.phase === 'cache' ? '读取本地缓存' : `下载首屏核心区 ${Math.min(completed + 1, waitForFirst)} / ${waitForFirst}`;
-              ui.setLoader('render', pct, `${phaseLabel} · ${mbLoaded}${mbTotal}`, `${Math.round(pct * 100)}%`);
-            }
-          }, contextMaterialsByBinding);
+          let built;
+          if (idx === 0 && coreCtxPromise && file === coreCtxFile) {
+            built = await coreCtxPromise;
+          }
+          if (!built) {
+            built = await loadParts(assetRoot, [file], ctxPipe, null, 1, prog => {
+              if (!ready && waitForFirst > 0 && idx < waitForFirst) {
+                partRatios[idx] = prog.phase === 'parse' ? 0.94 : prog.ratio * 0.88;
+                let avg = 0;
+                for (let k = 0; k < waitForFirst; k++) avg += partRatios[k];
+                avg /= waitForFirst;
+                const pct = 0.80 + 0.16 * avg;
+                const mbLoaded = (prog.loaded / 1048576).toFixed(1);
+                const mbTotal = prog.total ? ` / ${(prog.total / 1048576).toFixed(1)} MB` : ' MB';
+                const phaseLabel = prog.phase === 'parse' ? '解析首屏核心建筑' : prog.phase === 'cache' ? '读取本地缓存' : `下载首屏核心区 ${Math.min(completed + 1, waitForFirst)} / ${waitForFirst}`;
+                ui.setLoader('render', pct, `${phaseLabel} · ${mbLoaded}${mbTotal}`, `${Math.round(pct * 100)}%`);
+              }
+            }, contextMaterialsByBinding);
+          }
           const ts = await built.textureManager.startLoading();
-          await contextPipeline.ready();
-          campusTilesReport.set('context-' + idx, { ...contextPipeline.report(), textureStats: ts });
-          campusContext.addPart(built.node, { useCollision: onlineLite });
+          await ctxPipe.ready();
+          campusTilesReport.set('context-' + idx, { ...ctxPipe.report(), textureStats: ts });
+          campusContext.addPart(built.node, { useCollision: onlineLite, file });
         };
 
         const pump = async () => {
@@ -1949,8 +2110,8 @@ async function start() {
               ui.setLoader('render', pct, `首屏核心区就绪 ${completed} / ${waitForFirst}`, `${Math.round(pct * 100)}%`);
             } else if (ready && !capture) {
               ui.setStreamStatus(`后台补全校园建筑 ${completed}/${ctxFiles.length}`);
-              // Yield one frame (16ms) between background context parts so skyline fills rapidly without freezing input.
-              await new Promise(r => setTimeout(r, 16));
+              // Short yield so the browser stays responsive while filling the outer skyline smoothly.
+              await new Promise(r => setTimeout(r, isPremergedCtx ? 8 : 16));
             }
             if (firstReadyResolve && completed >= waitForFirst) {
               firstReadyResolve();
@@ -1967,9 +2128,10 @@ async function start() {
         if (waitForFirst > 0) await firstReady;
       };
 
-      // Preload first 3 context parts for aerial overview so core campus skyline is immediate, then stream the rest gently.
+      // Start interactive scene IMMEDIATELY once global base geometry is ready (~10-15s)!
+      // Core Campus chunk #0 (prefetched in parallel from t=0) pops in right after Frame 1 with zero 50s shader stall!
       if (capture) await runAllContext(ctxFiles.length);
-      else if (onlineLite || camera.position.y > 72) await runAllContext(Math.min(3, ctxFiles.length));
+      else if (onlineLite) await runAllContext(Math.min(1, ctxFiles.length));
       else runAllContext(0);
     }
   }

@@ -6,6 +6,38 @@
 
 **当前本地建模从 [Blender 分区工作工程](modular-campus.md) 进入。** 根目录 [xingqing-campus.blend](../xingqing-campus.blend) 是含路线一、二的本地独立版，已打包分区与贴图。公开下载仍为 v0.1.3。早期版本效果见 [32 个机位与实拍对照](../gallery/x4/gallery.html) 或 [图录](../gallery/x4/catalog.md)。早期 15 秒演示片 `Xingqing.mp4` 及其制作中间素材未随本次整理保留。工程保留原有 432 帧相机时间轴。
 
+## 2026-12-27 · 路线 2 网页漫游同步、画质对齐（88–95% Cycles）与远景调色板合批
+
+- **根因定位与画质重大修复**：
+  - 逐机位并排对照（`gallery/review/campus-web-align/`）发现 `library-materials.js` 的 `optimizeMaterialForRealtime` 在将 `MeshPhysicalMaterial` 降级为 `MeshStandardMaterial` 时丢失了 `onBeforeCompile` 与 `customProgramCacheKey`，导致钱学森图书馆塔楼外墙、屋顶草坪、北馆台阶与圆环连桥的三平面投影/程序纹理全部丢失（呈现深褐混凝土与土黄草地）。
+  - 保留 `onBeforeCompile` / `customProgramCacheKey`（且**不**拷贝 `MeshPhysicalMaterial` 的 `PHYSICAL` define），同时为 `library-lighting.js` 的 Blender AgX 3D LUT 通道接入 `displayExposure` 并修复 D3D11 HLSL `X4000` 警告（`f_fetchColor`）。
+  - 复拍核验：控制台 **0 报错 0 警告**；图书馆 5 机位（`interior` / `north` ~**95%**、`exterior` / `roof` ~**90%**、`ground` ~**88%**）及南门护卫室、校园总览色彩与风化纹理均已高度对齐 Blender Cycles 基准。
+- **路线 2 同步与远景调色板图集优化**：
+  - 基于含路线 2 的最新 `engineering/campus-workspace/campus-assembly.blend`（34 分区 + 共享库 + 总装共 36 个 `.blend`）导出并发布 `campus-3d4318ff4462f2de`（269 个 USD 分卷，保留 `campus-a2b42205f8b78059` 与 `-fast` 可回退）。
+  - 提高 `export-campus-usd.py` 远景建筑减面保护下限（`min_ratio: 0.03 → 0.12`），消除远景高层尖刺畸变；修复 `optimize-campus-usd.py` 对复杂网格重复 `PlanarDissolve` 卡死的问题（改为快速 `COLLAPSE` + 树冠 NumPy 确定性抽样，全流程 **46.0s** 完成）。
+  - 新增 **32×32 程序材质调色板图集**（`surface-maps/context-palette.png`，666 个纯程序材质 → 381 色块，1,959 字节），拆分核心 4 格为独立 `ContextCell_*` 组，并将 `global` 压至 **61.40 MB**、`context` 由 **223.96 MB（16 卷）→ 142.18 MB（8 个径向分卷，-36.5%）**、远景静态合并网格 **925 个**。
+- **AMD Radeon(TM) 核显 D3D11 实测**：
+  - 冷启动首屏可交互：**28.06s**；二次访问（Cache API）：**17.31s**；`vite build` 通过（19.00s），92 个《时镜 · 交大记忆》资源就绪。
+  - 地面机位：`main-hall` **58.4 FPS / 212 DC**、`north-axis` **53.1 FPS / 214 DC**、`south-gate` **62.7 FPS / 77 DC**。
+  - 仍待下轮继续收尾：全校高空 `campus-overview`（因 `global` 约 384 组 + 阴影重绘双倍计数）及 `entrance`（四大发明广场地面 `tile-30-30` 与 `ContextCell` 切换瞬间仍有 Z-fighting）需继续把高空压至 ≤400 DC / 25+ FPS。
+
+## 2026-12-27 · 网页漫游导出层远景预合并与极速首屏优化
+
+- **定位根因**：
+  1. `export-campus-usd.py` 对远景建筑使用 `min_ratio=0.30` 硬下限，导致 100k–200k 面的空调外机、管线与阳台网格在 `context` 中仍保留 30k–112k 面（`context` 共 385.76 MB / 24 卷 / 1,381 份重复原型 / 161 个 `PointInstancer`，178 个 >10k 面原型占总面数 74.3%）。
+  2. `library.js` 每次解析 `.usdc` 都新建并销毁 LightUSD WASM Worker，且首屏同步阻塞在 3 个巨大远景分卷（53.8 MB）与 222 个远景 MaterialX 着色器编译上。
+- **导出层改造**：
+  - 修复 `engineering/scripts/export-campus-usd.py` 的远景 `simplify(..., min_ratio=0.03)` 上限并收紧超大 `global` 网格预算。
+  - 新增 `engineering/scripts/optimize-campus-usd.py` 并接入 `engineering/web-tour/scripts/build-campus.mjs`：对 `context` 执行平面溶并 + `min_ratio=0.18` 温和减面（保护墙体与锐边），仅保留 `≥4` 次复用的高频原型（60 个，含树木与重复设施）为 `PointInstancer`，其余建筑按径向分卷预合并为带去重顶点索引的单材质静态 USD 网格。
+  - 在 `campus-a2b42205f8b78059-fast` 实测：`global` 由 **76.84 MB → 59.93 MB（-22.0%）**；`context` 由 **385.76 MB（24 卷）→ 205.17 MB（10 个径向分卷，-46.8%）**，原型面数 **6,663,288 → 1,762,492（-72.5%）**。原始 `campus-a2b42205f8b78059` 完整保留可回退。
+- **加载器改造**：
+  - 新增 `engineering/web-tour/src/library-usd-pool.js` 持久化 LightUSD Worker 池（消除 24+ 次 WASM 重复初始化）；`sky.exr` 改走 Cache API 持久化缓存。
+  - `library.js` 并行预取 `tiles.json` 与核心远景分卷 #0，首帧在 `global` 就绪后立即可交互（不再阻塞等待远景着色器编译），预合并静态网格跳过前端重复合批并保留世界变换（`archGroup.attach`）。
+- **AMD Radeon(TM) 核显 Chromium 实测**：
+  - **冷启动首屏可交互**：**21.63s**（较前次阻塞 65.8s 提速 **3×**）；**二次访问（Cache API）**：**12.78s**（提速 **4.7×**）。
+  - **首屏帧率/DC**：**56 FPS / 246 DC / 985K 三角面**；**主楼地面**：**59.5 FPS / 158 DC**；**南门**：**38.2 FPS / 77 DC**；**0 报错**，`vite build` 通过。
+- **待继续推进**：全校 10 个预合并分卷全部加载后高空俯瞰仍在后台材质编译与多材质树实例处存在瓶颈（`aerial` 约 10–12 FPS / 2,706 DC）；下一步建议按 `144m` 子格拆出核心 4 格并进一步合并远景 `MaterialX` 材质变体/图集以将全校高空稳定推向 25+ FPS，以及按需重新从路线 2 总装导出网页资源。
+
 ## 2026-12-27 · 路线 2 合入本地正式工程
 
 用户确认采用阶段十一。正式源为 [校园总装](../engineering/campus-workspace/campus-assembly.blend)及其同级 zones、shared，34 个分区，35 个相对库。同步重建布局预览，独立版内嵌全部库。检查机位的冬季日照未写入正式灯光，保留原相机与时间轴。未改 GLB、网页导览或公开发布。阶段工程和实拍对照仅限本地。

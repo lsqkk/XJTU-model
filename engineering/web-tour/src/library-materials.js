@@ -346,6 +346,10 @@ export function optimizeMaterialForRealtime(material, category) {
     fog: material.fog,
   });
   std.userData = { ...material.userData };
+  // CRITICAL: Preserve custom GLSL hooks (triplanar/projective sampling, bias/gain, photo projection, foliage, bump, water ripples).
+  // Do NOT copy material.defines — MeshPhysicalMaterial has { PHYSICAL: '' } which breaks MeshStandardMaterial shaders!
+  if (material.onBeforeCompile) std.onBeforeCompile = material.onBeforeCompile;
+  if (material.customProgramCacheKey) std.customProgramCacheKey = material.customProgramCacheKey;
   return std;
 }
 
@@ -738,6 +742,7 @@ export function createSurfacePipeline(sources, assetRoot, { distant = false } = 
       }
       if (plan.surface.foliage) material.side = DoubleSide;
 
+      // CRITICAL: Check if material uses Blender procedural/projected shaders that rely on sRGB-decoded map!
       if (base || tile || custom.bump || custom.roughness || custom.foliage || alpha || category === 'water') {
         // Don't multiply a lightusd fallback image by a graph-derived gain.
         if (!(base || tile)) custom.values = { bias: [0,0,0], gain: [1,1,1] };
