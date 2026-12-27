@@ -4,7 +4,15 @@
 
 本文件保留版本演进、逐轮复核状态和后续核对范围。构建流程与脚本说明见 [制作与复核](production-and-review.md)，H2 细节见 [历史质感与摄影测量](history-texture-photogrammetry.md)，PR 照片真实感复核见 [照片真实感复核](photo-pass.md)。
 
-**当前本地建模从 [Blender 分区工作工程](modular-campus.md) 进入。** 根目录 [xingqing-campus.blend](../xingqing-campus.blend) 为可独立打开的 v0.1.2 发布工程，已打包贴图。早期版本效果见 [32 个机位与实拍对照](../gallery/x4/gallery.html) 或 [图录](../gallery/x4/catalog.md)。早期 15 秒演示片 `Xingqing.mp4` 及其制作中间素材未随本次整理保留。工程保留原有 432 帧相机时间轴。
+**当前本地建模从 [Blender 分区工作工程](modular-campus.md) 进入。** 根目录 [xingqing-campus.blend](../xingqing-campus.blend) 是含路线一、二的本地独立版，已打包分区与贴图。公开下载仍为 v0.1.3。早期版本效果见 [32 个机位与实拍对照](../gallery/x4/gallery.html) 或 [图录](../gallery/x4/catalog.md)。早期 15 秒演示片 `Xingqing.mp4` 及其制作中间素材未随本次整理保留。工程保留原有 432 帧相机时间轴。
+
+## 2026-12-27 · 路线 2 合入本地正式工程
+
+用户确认采用阶段十一。正式源为 [校园总装](../engineering/campus-workspace/campus-assembly.blend)及其同级 zones、shared，34 个分区，35 个相对库。同步重建布局预览，独立版内嵌全部库。检查机位的冬季日照未写入正式灯光，保留原相机与时间轴。未改 GLB、网页导览或公开发布。阶段工程和实拍对照仅限本地。
+
+[合入核验与文件哈希](../engineering/verification/route-two-promotion.json) · [独立版核验](../engineering/verification/x5.json) · [路线二交接](route-two-handoff.md) · [路线三任务提示词](route-three-prompt.md)
+
+回退使用 archive/historical-projects/campus-workspace-before-route-two-promotion 整套目录和同级 xingqing-campus-v0.1.3.blend。以下为合入前历史记录。
 
 ## 2026-12-27 · 路线 2 第三轮，阶段十一
 

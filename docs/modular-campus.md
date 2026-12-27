@@ -4,7 +4,7 @@
 
 ## 从哪个文件开始
 
-本地工作目录为 `engineering/campus-workspace/`。改模型时直接打开 `zones/` 里的源文件，Blender 会加载它引用的共享资源。快速看校园空间用 [布局预览](campus-preview-and-render.md)。换全校机位、检查交界、布置整场景灯光或出片时打开总装。根目录 `xingqing-campus.blend` 是 v0.1.2 的独立发布文件，也是这次迁移的对照基线。
+本地工作目录为 `engineering/campus-workspace/`。改模型时直接打开 `zones/` 里的源文件，Blender 会加载它引用的共享资源。快速看校园空间用 [布局预览](campus-preview-and-render.md)。换全校机位、检查交界、布置整场景灯光或出片时打开总装。根目录 `xingqing-campus.blend` 是路线二合入后的本地独立快照。正式工作区有 34 个分区和 1 个共享库。路线一、二的细节分区可能没有活动相机，可在总装中复核。[合入核验](../engineering/verification/route-two-promotion.json)
 
 | 本地入口 | 内容 |
 | --- | --- |
@@ -13,6 +13,8 @@
 | `zones/main-buildings.blend` | 主楼 A–E、文治路天桥和侧阶、主 E 环廊、幕墙及连桥。 |
 | `zones/campus-canteens.blend` | 康桥苑、梧桐苑和已识别的沿街、餐区、扶梯等改动。 |
 | `zones/teaching-buildings.blend` | 已识别的中一楼及数学楼、东一东二、教一楼及网信中心、逸夫科学馆和工程馆。 |
+| 路线二沿街 | zones 下的 wutong-west、wutong-shops、street-life、art-court、engineering-crossing、teaching-west。 |
+| 路线二北段与入口 | zones 下的 strength-east、west-two、centre-three、centre-hall、north-turn、entry-returns。 |
 | `zones/campus-core.blend` | 其他校园建筑、校内路面、沿道路和广场的通用设施、地形和混合历史批次。原场景根节点的公共模型纳入 `Campus base geometry`。 |
 | `zones/campus-south.blend` | `Film · South` 批次的南段运动场修整、胭脂坡和增补物件。南门、活动中心及其他既有南部对象仍按原集合归校园主体。 |
 | `zones/xingqing-palace.blend` | `Park survey` 实景复核组，含宫苑建筑、桥岸、近景植被及该批复核相机。 |
@@ -68,7 +70,7 @@ $assembly = 'engineering/campus-workspace/campus-assembly.blend'
 若从 v0.1.2 重建本地工作区，可运行下列命令。拆分脚本和共享迁移脚本各自输出新目录。共享迁移的输入为此前未共享的分区工程。日常更新应直接编辑现有分区文件，并用核验脚本检查有意变化之外的差异。
 
 ~~~powershell
-& $blender -b xingqing-campus.blend --python-exit-code 1 -P engineering/scripts/split-campus.py -- .cache/campus-unshared
+& $blender -b archive/historical-projects/xingqing-campus-v0.1.2.blend --python-exit-code 1 -P engineering/scripts/split-campus.py -- .cache/campus-unshared
 & $blender -b --python-exit-code 1 -P engineering/scripts/share-campus-assets.py -- .cache/campus-unshared .cache/campus-shared .cache/campus-sharing-sizes.json
-& $blender -b --python-exit-code 1 -P engineering/scripts/verify-modular-campus.py -- xingqing-campus.blend .cache/campus-shared/campus-assembly.blend .cache/campus-sharing-verification.json --render
+& $blender -b --python-exit-code 1 -P engineering/scripts/verify-modular-campus.py -- archive/historical-projects/xingqing-campus-v0.1.2.blend .cache/campus-shared/campus-assembly.blend .cache/campus-sharing-verification.json --render
 ~~~

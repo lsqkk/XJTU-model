@@ -21,7 +21,7 @@ The following large files stay in the working directory but are excluded from Gi
 
 | Path | Size | Handling |
 | --- | ---: | --- |
-| `xingqing-campus.blend` | 411.7 MiB | GitHub Release v0.1.3 |
+| `xingqing-campus.blend` | 499.8 MiB | Local Route 2 snapshot. Public release remains v0.1.3. |
 | `xingqing-campus.glb` | 1.1 GB | GitHub Release v0.1.0 |
 | `archive/historical-projects/*.blend` | 2.72 GiB (17 files) | historical snapshots; optional archive release |
 | `videos/raw/` | about 25.7 GB | local source footage / external archive |
@@ -107,6 +107,10 @@ The v0.1.2 `xingqing-campus.blend` is 326,562,446 bytes. SHA-256 is `0B252DB158F
 
 The v0.1.3 `xingqing-campus.blend` is 431,713,561 bytes (411.7 MiB). SHA-256 is `FFF1B186765AA5AFD79B5C0EE85D9ED6C797F74B5E5BBF7710F69162F215C973`. Exported via `engineering/scripts/snapshot-campus.py` from the promoted Route 1 modular workspace (`engineering/campus-workspace/`, 23 packed libraries, 25,567 objects). The previous v0.1.2 release file is archived in `archive/historical-projects/xingqing-campus-v0.1.2.blend`. The companion web bundle `campus-web-pages.zip` (289.54 MiB, `campus-a2b42205f8b78059`) is published under Release `web-tour-v2`.
 
+## Local Route 2 promotion · 2026-12-27
+
+The local standalone file is 524,067,169 bytes. SHA-256 is `BA19E6F35455C22A4218F1348110D069CB542F8587F07D57F44B1ADD66F6567E`. It embeds 35 libraries and includes 25,889 scene objects. See the [comparison and file manifest](../engineering/verification/route-two-promotion.json). The photo-derived content stays local. The v0.1.3 file is preserved at `archive/historical-projects/xingqing-campus-v0.1.3.blend`, with the previous modular directory at `archive/historical-projects/campus-workspace-before-route-two-promotion/`. The public release and GLB are unchanged.
+
 ## Local modular workspace
 
-`engineering/campus-workspace/` is the local authoring bundle with one scene assembly, editable zones and the linked asset library under `shared/`. All of its Blender files follow the existing ignore rules. The optional campus layout is generated from the assembly and can be rebuilt using [the layout workflow](campus-preview-and-render.md). Copy the directory as a unit for remote rendering, or export a frozen copy using [the modular workflow](modular-campus.md#动画云端及回退). The root standalone release remains the download and migration baseline. The Blender files in the local authoring bundle must be backed up independently of Git.
+`engineering/campus-workspace/` is the local authoring bundle with one scene assembly, editable zones and the linked asset library under `shared/`. All of its Blender files follow the existing ignore rules. The optional campus layout is generated from the assembly and can be rebuilt using [the layout workflow](campus-preview-and-render.md). Copy the directory as a unit for remote rendering, or export a frozen copy using [the modular workflow](modular-campus.md#动画云端及回退). The local root file is a frozen copy of the promoted workspace. The Blender files in the local authoring bundle must be backed up independently of Git.

@@ -113,7 +113,9 @@ if stage != "check":
     current = hashes(folder)
     assert base == backup and base.keys() == current.keys() and len(current) == 36
     prior = hashes(folder.with_name("before-route-two"))
-    daily = hashes(root / "engineering/campus-workspace")
+    # After promotion the Route 1 workspace lives in the rollback archive.
+    rollback = folder.with_name("campus-workspace-before-route-two-promotion")
+    daily = hashes(rollback if rollback.is_dir() else root / "engineering/campus-workspace")
     assert all(daily[k] == v for k, v in prior.items())
     zones = {
         c.name: len(c.objects) for c in s.collection.children if c.name.startswith("R2")

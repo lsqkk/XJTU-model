@@ -1,5 +1,6 @@
 """Compare an X5 modular assembly or portable snapshot with its standalone source."""
 from array import array
+from collections import Counter
 from hashlib import sha256
 import json
 from pathlib import Path
@@ -51,13 +52,20 @@ def snapshot(path):
             continue
         for obj in collection.objects:
             collections_by_object.setdefault(obj, []).append(name)
+    # Blender scopes object names to each linked library. Packing changes
+    # relative paths, so qualify collisions by the zone filename.
+    counts = Counter(obj.name for obj in scene.objects)
     for obj in scene.objects:
-        if obj.name in object_signatures:
-            raise RuntimeError(f"Duplicate scene object {obj.name}.")
+        key = obj.name
+        if counts[key] > 1:
+            library = Path(bpy.path.abspath(obj.library.filepath, library=obj.library.parent)).name if obj.library else "<local>"
+            key = f"{library}::{obj.name}"
+        if key in object_signatures:
+            raise RuntimeError(f"Duplicate scene object {key}.")
         mesh = obj.data if obj.type == "MESH" else None
         if mesh and mesh not in mesh_signatures:
             mesh_signatures[mesh] = digest_mesh(mesh)
-        object_signatures[obj.name] = (
+        object_signatures[key] = (
             obj.type, matrix(obj), obj.hide_render, obj.hide_viewport,
             obj in layer_objects and obj.hide_get(view_layer=layer),
             [slot.material.name if slot.material else None for slot in obj.material_slots],

@@ -2,9 +2,13 @@
 
 2026-12-27 开工。以已晋升的路线 1 工作区为准，24 个生产文件备份至 archive/historical-projects/before-route-two。仅在副本制作。按 0127 LRF 连续转向定位，MP4 核查楼牌、窗格与铺装，OSM 与校图定东西，0846、0850、0901 等交叉检查屋面与遮挡。先存道路与树阵，再存沿街各区。验收检查链接、打包、原机位与时间轴，再以 Cycles 对照实拍逐点记录差距。前两轮目标为 85%，第三轮目标为 90%。
 
+## 2026-12-27 · 已合入本地正式工程
+
+**新工作从 [engineering/campus-workspace](../engineering/campus-workspace/) 整套复制。** 该目录已合入 route-two-parallax 的全部 36 个生产文件并更新布局预览。根目录独立版已同步。保留 [20 机位复核](../gallery/review/route-two-parallax/index.html)、[合入核验](../engineering/verification/route-two-promotion.json)和[路线三提示词](route-three-prompt.md)。用户确认采用当前版本，第三轮列出的视觉差距仍然有效。未发布。
+
 ## 2026-12-27 · 第三轮复核与交接
 
-**续作从[阶段十一总装](../archive/historical-projects/route-two-parallax/campus-assembly.blend)整套复制，保留 zones 和 shared。** [本地复核页](../gallery/review/route-two-parallax/index.html)保留阶段八的全部 18 个虚拟机位，另加 100 和 120 秒。键盘左右换机位，空格切换阶段。保留同级 route-two、route-two-check 和 route-two-winter 目录。90% 是主观目标，本轮未通过，未将任何副本晋升为日常工程。
+**本轮存档为[阶段十一总装](../archive/historical-projects/route-two-parallax/campus-assembly.blend)及同级 zones 和 shared。** [本地复核页](../gallery/review/route-two-parallax/index.html)保留阶段八的全部 18 个虚拟机位，另加 100 和 120 秒。键盘左右换机位，空格切换阶段。保留同级 route-two、route-two-check 和 route-two-winter 目录。90% 是主观目标，本轮未通过视觉目标，后续合入情况见上方记录。
 
 ### 分区存档与依据
 
