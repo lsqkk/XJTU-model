@@ -6,7 +6,21 @@
 
 **当前本地建模从 [Blender 分区工作工程](modular-campus.md) 进入。** 根目录 [xingqing-campus.blend](../xingqing-campus.blend) 为可独立打开的 v0.1.2 发布工程，已打包贴图。早期版本效果见 [32 个机位与实拍对照](../gallery/x4/gallery.html) 或 [图录](../gallery/x4/catalog.md)。早期 15 秒演示片 `Xingqing.mp4` 及其制作中间素材未随本次整理保留。工程保留原有 432 帧相机时间轴。
 
+## 2026-12-27 · 路线 2 第三轮，阶段十一
+
+从 [route-two-parallax 总装](../archive/historical-projects/route-two-parallax/campus-assembly.blend)整套复制续作。[交接记录](route-two-handoff.md) · [18 个原机位与 2 个补视](../gallery/review/route-two-parallax/index.html) · [核验](../engineering/verification/route-two-parallax.json)。继承阶段八并保存三个完整阶段。修订雕像体量、工程馆西墙浮雕、入口分层与墙脚、窗反射、冬季枝冠和车辆。日照只用于复核。雕像背面、被遮浮雕、可进入室内与光度标定仍缺依据，未通过 90% 主观验收。日常分区及发布版未改。
+
+## 2026-12-27 · 路线 2 第二轮，阶段八
+
+本地续作入口为 [route-two-check](../archive/historical-projects/route-two-check/campus-assembly.blend)。详见[路线 2 交接](route-two-handoff.md)和[18 机位对照](../gallery/review/route-two-check/index.html)。阶段五至八补艺术庭院、连廊与转角、北段沿街面、入口及街景。相对库和使用中贴图通过重开检查。雕像背面、东墙长浮雕、门内空间、冬季树冠及光照仍待核，未通过 85% 视觉验收。路线 1 日常工程及独立发布文件保持原状。
+
 [早期分区导览，供定位](../gallery/review/zone-guide.jpg)
+
+## 2026-12-27 · 路线 2 梧桐西道至中心三楼
+
+[交接与实拍时间码](route-two-handoff.md) · [阶段四分区总装](../archive/historical-projects/route-two-portals/campus-assembly.blend) · [本地十机位复核](../gallery/review/route-two/index.html)
+
+继承路线 1 晋升后的分区。0127 原片 340 秒楼牌确认为西二楼，380 秒为中心三楼。八个新分区在独立总装复核，保留开工备份和四阶段存档。形体、材质、树阵和遮挡仍需继续核实，未通过 85% 视觉验收，未回写日常工作区或发布。
 
 ## 2026-12-27 · 核显网页渲染深度优化（静态合批、半分辨率 SSAO 与高空 HLOD）
 

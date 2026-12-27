@@ -1,0 +1,25 @@
+{
+  "objects": 25776,
+  "active": "X5 · YifuAir",
+  "frames": [
+    1,
+    432
+  ],
+  "cameras": 185,
+  "libraries": 33,
+  "missing": 0,
+  "unpacked": 0,
+  "packed": 498,
+  "zones": {
+    "R2 · wutong-west": 142,
+    "R2 · wutong-shops": 4,
+    "R2 · art-court": 23,
+    "R2 · teaching-west": 1,
+    "R2 · strength-east": 8,
+    "R2 · west-two": 5,
+    "R2 · centre-three": 9,
+    "R2 · centre-hall": 1,
+    "R2 · engineering-crossing": 8,
+    "R2 · north-turn": 8
+  }
+}

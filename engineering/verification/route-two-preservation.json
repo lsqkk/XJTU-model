@@ -1,0 +1,24 @@
+[
+  [
+    "archive\\historical-projects\\before-route-two-detail",
+    "archive\\historical-projects\\route-two-portals",
+    32,
+    []
+  ],
+  [
+    "archive\\historical-projects\\before-route-two",
+    "engineering\\campus-workspace",
+    24,
+    []
+  ],
+  [
+    "archive\\historical-projects\\before-route-two",
+    "archive\\historical-projects\\route-two-check",
+    24,
+    [
+      "campus-assembly.blend",
+      "zones/campus-core.blend",
+      "zones/perimeter-vegetation.blend"
+    ]
+  ]
+]
